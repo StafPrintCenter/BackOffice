@@ -1,4 +1,4 @@
-import { LayoutDashboard, Wrench, FolderKanban, FileText, MessagesSquare, Tags, BarChart3, HelpCircle, Link2, ClipboardClock, Form, Inbox, ShieldAlert, CalendarClock, GraduationCap, UserRoundPen, UserCheck, UserStar, UserCog, Mailbox, Flag, BriefcaseBusiness, Building2, MessageSquareDiff, Group, Bell, UserCircle, UsersRoundIcon, Shield, MonitorSmartphone, HeartPulse, LibraryBig } from "lucide-react";
+import { LayoutDashboard, Wrench, FolderKanban, FileText, MessagesSquare, Tags, BarChart3, HelpCircle, Link2, ClipboardClock, Form, Inbox, ShieldAlert, CalendarClock, GraduationCap, UserRoundPen, UserCheck, UserStar, UserCog, Mailbox, Flag, BriefcaseBusiness, Building2, MessageSquareDiff, Group, Bell, UserCircle, UsersRoundIcon, Shield, MonitorSmartphone, HeartPulse, LibraryBig, CreditCard } from "lucide-react";
 
 export type NavItem = {
   to: string;
@@ -45,6 +45,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Interactions",
     items: [
+      { to: "/payments/transactions", label: "Paiement", icon: CreditCard, matchPrefixes: ["/payments"] },
       { to: "/appointments/liste", label: "Rendez-vous", icon: CalendarClock, matchPrefixes: ["/appointments"] },
       { to: "/reports/site", label: "Signalements", icon: ShieldAlert, matchPrefixes: ["/reports"] },
       { to: "/reviews/forms", label: "Formulaires d'avis", icon: Form, matchPrefixes: ["/reviews"] },

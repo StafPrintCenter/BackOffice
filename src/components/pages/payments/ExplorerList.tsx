@@ -16,6 +16,7 @@ type Props<T extends FedaPayListItem> = {
   resource: FedaPayResource;
   title: string;
   description: string;
+  actions?: ReactNode;
   columns: Column<T>[];
   onSelect: (row: T) => void;
 };
@@ -24,6 +25,7 @@ export function FedaPayExplorerList<T extends FedaPayListItem>({
   resource,
   title,
   description,
+  actions,
   columns,
   onSelect,
 }: Props<T>) {
@@ -32,7 +34,7 @@ export function FedaPayExplorerList<T extends FedaPayListItem>({
 
   return (
     <>
-      <PageHeader title={title} description={description} />
+      <PageHeader title={title} description={description} actions={actions} />
 
       {isError ? (
         <div className="rounded-2xl border bg-card p-12 text-center text-destructive">

@@ -1,5 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Users } from "lucide-react";
 import { FedaPayExplorerList } from "@/components/pages/payments/ExplorerList";
+import { Button } from "@/components/ui/button";
 import {
   formatFedaPayAmount,
   formatFedaPayDate,
@@ -25,6 +27,13 @@ function FedaPayTransactions() {
       resource="transactions"
       title="Transactions FedaPay"
       description="Transactions traitées par FedaPay et leur correspondance locale."
+      actions={
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={() => navigate({ to: "/payments/customers" })}>
+            <Users className="h-4 w-4" /> Voir les clients
+          </Button>
+        </div>
+      }
       onSelect={(transaction) =>
         navigate({
           to: "/payments/transactions/$id",

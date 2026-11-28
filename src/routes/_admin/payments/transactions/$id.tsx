@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { FedaPayExplorerDetail } from "@/components/pages/payments/FedaPayExplorerDetail";
+import { FedaPayExplorerDetail } from "@/components/pages/payments/ExplorerDetail";
 import { SITE } from "@/data/site";
 
 export const Route = createFileRoute("/_admin/payments/transactions/$id")({

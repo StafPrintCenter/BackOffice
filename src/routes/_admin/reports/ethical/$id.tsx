@@ -1,39 +1,14 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  Calendar,
-  Clock,
-  FileText,
-  Loader2,
-  Mail,
-  Pencil,
-  Save,
-  ShieldCheck,
-  UserRound,
-  X,
-} from "lucide-react";
+import { ArrowLeft, Calendar, Clock, FileText, Loader2, Mail, Pencil, Save, ShieldCheck, UserRound, X } from "lucide-react";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/error";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  REPORT_STATUS_BADGES,
-  REPORT_STATUS_LABELS,
-  type ReportStatus,
-} from "@/data/reports";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { REPORT_STATUS_BADGES, REPORT_STATUS_LABELS, type ReportStatus } from "@/data/reports";
 import { SITE } from "@/data/site";
-import {
-  useAdminEthicalReportDetail,
-  useUpdateAdminEthicalReportStatus,
-} from "@/stores/useEthicalReportsStore";
+import { useAdminEthicalReportDetail, useUpdateAdminEthicalReportStatus } from "@/stores/useEthicalReportsStore";
 
 export const Route = createFileRoute("/_admin/reports/ethical/$id")({
   head: () => ({

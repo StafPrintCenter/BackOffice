@@ -82,6 +82,10 @@ import { Route as AdminNewsletterCampaignsIndexRouteImport } from './routes/_adm
 import { Route as AdminNewsletterCampaignsIdRouteImport } from './routes/_admin/newsletter/campaigns/$id'
 import { Route as AdminNewsletterSubscribersIndexRouteImport } from './routes/_admin/newsletter/subscribers/index'
 import { Route as AdminNewsletterSubscribersIdRouteImport } from './routes/_admin/newsletter/subscribers/$id'
+import { Route as AdminPaymentsCustomersIndexRouteImport } from './routes/_admin/payments/customers/index'
+import { Route as AdminPaymentsCustomersIdRouteImport } from './routes/_admin/payments/customers/$id'
+import { Route as AdminPaymentsTransactionsIndexRouteImport } from './routes/_admin/payments/transactions/index'
+import { Route as AdminPaymentsTransactionsIdRouteImport } from './routes/_admin/payments/transactions/$id'
 import { Route as AdminReportsEthicalIndexRouteImport } from './routes/_admin/reports/ethical/index'
 import { Route as AdminReportsEthicalIdRouteImport } from './routes/_admin/reports/ethical/$id'
 import { Route as AdminReportsSiteIndexRouteImport } from './routes/_admin/reports/site/index'
@@ -486,6 +490,30 @@ const AdminNewsletterSubscribersIdRoute =
     path: '/newsletter/subscribers/$id',
     getParentRoute: () => AdminRoute,
   } as any)
+const AdminPaymentsCustomersIndexRoute =
+  AdminPaymentsCustomersIndexRouteImport.update({
+    id: '/payments/customers/',
+    path: '/payments/customers/',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminPaymentsCustomersIdRoute =
+  AdminPaymentsCustomersIdRouteImport.update({
+    id: '/payments/customers/$id',
+    path: '/payments/customers/$id',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminPaymentsTransactionsIndexRoute =
+  AdminPaymentsTransactionsIndexRouteImport.update({
+    id: '/payments/transactions/',
+    path: '/payments/transactions/',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminPaymentsTransactionsIdRoute =
+  AdminPaymentsTransactionsIdRouteImport.update({
+    id: '/payments/transactions/$id',
+    path: '/payments/transactions/$id',
+    getParentRoute: () => AdminRoute,
+  } as any)
 const AdminReportsEthicalIndexRoute =
   AdminReportsEthicalIndexRouteImport.update({
     id: '/reports/ethical/',
@@ -657,6 +685,8 @@ export interface FileRoutesByFullPath {
   '/members/users/$id': typeof AdminMembersUsersIdRoute
   '/newsletter/campaigns/$id': typeof AdminNewsletterCampaignsIdRoute
   '/newsletter/subscribers/$id': typeof AdminNewsletterSubscribersIdRoute
+  '/payments/customers/$id': typeof AdminPaymentsCustomersIdRoute
+  '/payments/transactions/$id': typeof AdminPaymentsTransactionsIdRoute
   '/reports/ethical/$id': typeof AdminReportsEthicalIdRoute
   '/reports/site/$id': typeof AdminReportsSiteIdRoute
   '/reviews/forms/$id': typeof AdminReviewsFormsIdRoute
@@ -680,6 +710,8 @@ export interface FileRoutesByFullPath {
   '/members/users/': typeof AdminMembersUsersIndexRoute
   '/newsletter/campaigns/': typeof AdminNewsletterCampaignsIndexRoute
   '/newsletter/subscribers/': typeof AdminNewsletterSubscribersIndexRoute
+  '/payments/customers/': typeof AdminPaymentsCustomersIndexRoute
+  '/payments/transactions/': typeof AdminPaymentsTransactionsIndexRoute
   '/reports/ethical/': typeof AdminReportsEthicalIndexRoute
   '/reports/site/': typeof AdminReportsSiteIndexRoute
   '/reviews/forms/': typeof AdminReviewsFormsIndexRoute
@@ -750,6 +782,8 @@ export interface FileRoutesByTo {
   '/members/users/$id': typeof AdminMembersUsersIdRoute
   '/newsletter/campaigns/$id': typeof AdminNewsletterCampaignsIdRoute
   '/newsletter/subscribers/$id': typeof AdminNewsletterSubscribersIdRoute
+  '/payments/customers/$id': typeof AdminPaymentsCustomersIdRoute
+  '/payments/transactions/$id': typeof AdminPaymentsTransactionsIdRoute
   '/reports/ethical/$id': typeof AdminReportsEthicalIdRoute
   '/reports/site/$id': typeof AdminReportsSiteIdRoute
   '/reviews/forms/$id': typeof AdminReviewsFormsIdRoute
@@ -773,6 +807,8 @@ export interface FileRoutesByTo {
   '/members/users': typeof AdminMembersUsersIndexRoute
   '/newsletter/campaigns': typeof AdminNewsletterCampaignsIndexRoute
   '/newsletter/subscribers': typeof AdminNewsletterSubscribersIndexRoute
+  '/payments/customers': typeof AdminPaymentsCustomersIndexRoute
+  '/payments/transactions': typeof AdminPaymentsTransactionsIndexRoute
   '/reports/ethical': typeof AdminReportsEthicalIndexRoute
   '/reports/site': typeof AdminReportsSiteIndexRoute
   '/reviews/forms': typeof AdminReviewsFormsIndexRoute
@@ -846,6 +882,8 @@ export interface FileRoutesById {
   '/_admin/members/users/$id': typeof AdminMembersUsersIdRoute
   '/_admin/newsletter/campaigns/$id': typeof AdminNewsletterCampaignsIdRoute
   '/_admin/newsletter/subscribers/$id': typeof AdminNewsletterSubscribersIdRoute
+  '/_admin/payments/customers/$id': typeof AdminPaymentsCustomersIdRoute
+  '/_admin/payments/transactions/$id': typeof AdminPaymentsTransactionsIdRoute
   '/_admin/reports/ethical/$id': typeof AdminReportsEthicalIdRoute
   '/_admin/reports/site/$id': typeof AdminReportsSiteIdRoute
   '/_admin/reviews/forms/$id': typeof AdminReviewsFormsIdRoute
@@ -869,6 +907,8 @@ export interface FileRoutesById {
   '/_admin/members/users/': typeof AdminMembersUsersIndexRoute
   '/_admin/newsletter/campaigns/': typeof AdminNewsletterCampaignsIndexRoute
   '/_admin/newsletter/subscribers/': typeof AdminNewsletterSubscribersIndexRoute
+  '/_admin/payments/customers/': typeof AdminPaymentsCustomersIndexRoute
+  '/_admin/payments/transactions/': typeof AdminPaymentsTransactionsIndexRoute
   '/_admin/reports/ethical/': typeof AdminReportsEthicalIndexRoute
   '/_admin/reports/site/': typeof AdminReportsSiteIndexRoute
   '/_admin/reviews/forms/': typeof AdminReviewsFormsIndexRoute
@@ -941,6 +981,8 @@ export interface FileRouteTypes {
     | '/members/users/$id'
     | '/newsletter/campaigns/$id'
     | '/newsletter/subscribers/$id'
+    | '/payments/customers/$id'
+    | '/payments/transactions/$id'
     | '/reports/ethical/$id'
     | '/reports/site/$id'
     | '/reviews/forms/$id'
@@ -964,6 +1006,8 @@ export interface FileRouteTypes {
     | '/members/users/'
     | '/newsletter/campaigns/'
     | '/newsletter/subscribers/'
+    | '/payments/customers/'
+    | '/payments/transactions/'
     | '/reports/ethical/'
     | '/reports/site/'
     | '/reviews/forms/'
@@ -1034,6 +1078,8 @@ export interface FileRouteTypes {
     | '/members/users/$id'
     | '/newsletter/campaigns/$id'
     | '/newsletter/subscribers/$id'
+    | '/payments/customers/$id'
+    | '/payments/transactions/$id'
     | '/reports/ethical/$id'
     | '/reports/site/$id'
     | '/reviews/forms/$id'
@@ -1057,6 +1103,8 @@ export interface FileRouteTypes {
     | '/members/users'
     | '/newsletter/campaigns'
     | '/newsletter/subscribers'
+    | '/payments/customers'
+    | '/payments/transactions'
     | '/reports/ethical'
     | '/reports/site'
     | '/reviews/forms'
@@ -1129,6 +1177,8 @@ export interface FileRouteTypes {
     | '/_admin/members/users/$id'
     | '/_admin/newsletter/campaigns/$id'
     | '/_admin/newsletter/subscribers/$id'
+    | '/_admin/payments/customers/$id'
+    | '/_admin/payments/transactions/$id'
     | '/_admin/reports/ethical/$id'
     | '/_admin/reports/site/$id'
     | '/_admin/reviews/forms/$id'
@@ -1152,6 +1202,8 @@ export interface FileRouteTypes {
     | '/_admin/members/users/'
     | '/_admin/newsletter/campaigns/'
     | '/_admin/newsletter/subscribers/'
+    | '/_admin/payments/customers/'
+    | '/_admin/payments/transactions/'
     | '/_admin/reports/ethical/'
     | '/_admin/reports/site/'
     | '/_admin/reviews/forms/'
@@ -1686,6 +1738,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminNewsletterSubscribersIdRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/payments/customers/': {
+      id: '/_admin/payments/customers/'
+      path: '/payments/customers'
+      fullPath: '/payments/customers/'
+      preLoaderRoute: typeof AdminPaymentsCustomersIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/payments/customers/$id': {
+      id: '/_admin/payments/customers/$id'
+      path: '/payments/customers/$id'
+      fullPath: '/payments/customers/$id'
+      preLoaderRoute: typeof AdminPaymentsCustomersIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/payments/transactions/': {
+      id: '/_admin/payments/transactions/'
+      path: '/payments/transactions'
+      fullPath: '/payments/transactions/'
+      preLoaderRoute: typeof AdminPaymentsTransactionsIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/payments/transactions/$id': {
+      id: '/_admin/payments/transactions/$id'
+      path: '/payments/transactions/$id'
+      fullPath: '/payments/transactions/$id'
+      preLoaderRoute: typeof AdminPaymentsTransactionsIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_admin/reports/ethical/': {
       id: '/_admin/reports/ethical/'
       path: '/reports/ethical'
@@ -1880,6 +1960,8 @@ interface AdminRouteChildren {
   AdminMembersUsersIdRoute: typeof AdminMembersUsersIdRoute
   AdminNewsletterCampaignsIdRoute: typeof AdminNewsletterCampaignsIdRoute
   AdminNewsletterSubscribersIdRoute: typeof AdminNewsletterSubscribersIdRoute
+  AdminPaymentsCustomersIdRoute: typeof AdminPaymentsCustomersIdRoute
+  AdminPaymentsTransactionsIdRoute: typeof AdminPaymentsTransactionsIdRoute
   AdminReportsEthicalIdRoute: typeof AdminReportsEthicalIdRoute
   AdminReportsSiteIdRoute: typeof AdminReportsSiteIdRoute
   AdminReviewsFormsIdRoute: typeof AdminReviewsFormsIdRoute
@@ -1903,6 +1985,8 @@ interface AdminRouteChildren {
   AdminMembersUsersIndexRoute: typeof AdminMembersUsersIndexRoute
   AdminNewsletterCampaignsIndexRoute: typeof AdminNewsletterCampaignsIndexRoute
   AdminNewsletterSubscribersIndexRoute: typeof AdminNewsletterSubscribersIndexRoute
+  AdminPaymentsCustomersIndexRoute: typeof AdminPaymentsCustomersIndexRoute
+  AdminPaymentsTransactionsIndexRoute: typeof AdminPaymentsTransactionsIndexRoute
   AdminReportsEthicalIndexRoute: typeof AdminReportsEthicalIndexRoute
   AdminReportsSiteIndexRoute: typeof AdminReportsSiteIndexRoute
   AdminReviewsFormsIndexRoute: typeof AdminReviewsFormsIndexRoute
@@ -1969,6 +2053,8 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminMembersUsersIdRoute: AdminMembersUsersIdRoute,
   AdminNewsletterCampaignsIdRoute: AdminNewsletterCampaignsIdRoute,
   AdminNewsletterSubscribersIdRoute: AdminNewsletterSubscribersIdRoute,
+  AdminPaymentsCustomersIdRoute: AdminPaymentsCustomersIdRoute,
+  AdminPaymentsTransactionsIdRoute: AdminPaymentsTransactionsIdRoute,
   AdminReportsEthicalIdRoute: AdminReportsEthicalIdRoute,
   AdminReportsSiteIdRoute: AdminReportsSiteIdRoute,
   AdminReviewsFormsIdRoute: AdminReviewsFormsIdRoute,
@@ -1992,6 +2078,8 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminMembersUsersIndexRoute: AdminMembersUsersIndexRoute,
   AdminNewsletterCampaignsIndexRoute: AdminNewsletterCampaignsIndexRoute,
   AdminNewsletterSubscribersIndexRoute: AdminNewsletterSubscribersIndexRoute,
+  AdminPaymentsCustomersIndexRoute: AdminPaymentsCustomersIndexRoute,
+  AdminPaymentsTransactionsIndexRoute: AdminPaymentsTransactionsIndexRoute,
   AdminReportsEthicalIndexRoute: AdminReportsEthicalIndexRoute,
   AdminReportsSiteIndexRoute: AdminReportsSiteIndexRoute,
   AdminReviewsFormsIndexRoute: AdminReviewsFormsIndexRoute,

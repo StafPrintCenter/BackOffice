@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { FedaPayExplorerList } from "@/components/pages/payments/FedaPayExplorerList";
+import { FedaPayExplorerList } from "@/components/pages/payments/ExplorerList";
 import {
   formatFedaPayAmount,
   formatFedaPayDate,

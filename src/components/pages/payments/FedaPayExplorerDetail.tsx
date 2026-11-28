@@ -71,7 +71,7 @@ export function FedaPayExplorerDetail({ resource, id, title, onBack }: Props) {
             <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               {formatLabel(key)}
             </h2>
-            <pre className="whitespace-pre-wrap break-words font-sans text-sm">
+            <pre className="whitespace-pre-wrap wrap-break-word font-sans text-sm">
               {formatValue(value)}
             </pre>
           </section>

@@ -3,23 +3,11 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ConfirmDelete } from "@/components/site";
 import { useAdminCategoriesList } from "@/stores/useCategoriesStore";
-import {
-  fetchAdminTrainingById,
-  useAdminTrainingsList,
-  useCreateAdminTraining,
-  useDeleteAdminTraining,
-  useUpdateAdminTraining,
-} from "@/stores/useTrainingsStore";
+import { fetchAdminTrainingById, useAdminTrainingsList, useCreateAdminTraining, useDeleteAdminTraining, useUpdateAdminTraining } from "@/stores/useTrainingsStore";
 import { getApiErrorMessage } from "@/lib/api/error";
 import { sanitizeTrainingPayload, type APIAdminTrainingListItem, type AdminTrainingPayload } from "@/data/trainings";
 import { SITE } from "@/data/site";
-import {
-  TrainingCatalogHeader,
-  TrainingCatalogTable,
-  TrainingCreateModal,
-  emptyTrainingForm,
-  trainingFormSchema,
-} from "@/components/pages/trainings/catalogs";
+import { TrainingCatalogHeader, TrainingCatalogTable, TrainingCreateModal, emptyTrainingForm, trainingFormSchema } from "@/components/pages/trainings/catalogs";
 import { toPayload } from "@/components/pages/trainings/detail";
 
 export const Route = createFileRoute("/_admin/trainings/catalogs/")({

@@ -13,6 +13,7 @@ import {
   REPORT_STATUS_LABELS as COMMUNITY_REPORT_STATUS_LABELS,
   TARGET_TYPE_LABELS,
 } from "@/data/communityAdmin";
+import { JOB_EDUCATION_LEVEL_LABELS } from "@/data/jobOffers";
 
 const choices = (labels: Record<string, string>) =>
   Object.entries(labels).map(([value, label]) => ({ value, label }));
@@ -90,6 +91,46 @@ export const JOB_OFFER_STATUS_OPTIONS = choices({
   draft: "Brouillon",
   published: "Publiée",
   disabled: "Désactivée",
+});
+
+export const ARTICLE_FEEDBACK_VOTE_OPTIONS = choices({
+  up: "Utile",
+  down: "Pas utile",
+});
+
+export const JOB_OFFER_WORK_MODE_OPTIONS = choices({
+  presentiel: "Présentiel",
+  hybride: "Hybride",
+  teletravail: "Télétravail",
+});
+
+export const JOB_OFFER_CONTRACT_OPTIONS = choices({
+  cdi: "CDI",
+  cdd: "CDD",
+  stage: "Stage",
+  freelance: "Freelance",
+  alternance: "Alternance",
+});
+
+export const JOB_APPLICATION_EDUCATION_LEVEL_OPTIONS = Object.entries(
+  JOB_EDUCATION_LEVEL_LABELS,
+).map(([value, label]) => ({ value, label }));
+
+export const ADMIN_LEVEL_OPTIONS = choices({
+  default: "Standard",
+  super_admin: "Super administrateur",
+  editor: "Éditeur",
+});
+
+export const USER_ROLE_OPTIONS = choices({
+  user: "Utilisateur",
+  admin: "Administrateur",
+  super_admin: "Super administrateur",
+});
+
+export const MEMBER_SORT_OPTIONS = choices({
+  last_activity: "Dernière activité",
+  registration: "Date d'inscription",
 });
 
 export const CONTACT_STATUS_OPTIONS = choices({

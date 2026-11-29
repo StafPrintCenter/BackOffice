@@ -1,4 +1,4 @@
-import type { AdminListFilterConfig } from "./list-filter-types";
+import type { AdminListFilterConfig } from "../admin/list-filter-types";
 import {
   ANNOUNCEMENT_TYPE_OPTIONS,
   ARTICLE_SORT_OPTIONS,
@@ -10,7 +10,7 @@ import {
   SHORTLINK_CATEGORY_OPTIONS,
   SORT_DIRECTION_OPTIONS,
   TRAINING_LEVEL_OPTIONS,
-} from "./list-filter-options";
+} from "../admin/list-filter-options";
 
 export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
   "/announces": {

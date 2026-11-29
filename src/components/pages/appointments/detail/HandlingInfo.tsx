@@ -1,5 +1,5 @@
 import { Clock, UserCheck } from "lucide-react";
-import { formatDate } from "../shared/utils";
+import { formatShortDate } from "@/lib/formatDate";
 
 interface AppointmentHandlingInfoProps {
   handledBy?: string | null;
@@ -20,7 +20,7 @@ export function AppointmentHandlingInfo({ handledBy, handledAt }: AppointmentHan
       {handledAt && (
         <div className="flex items-center gap-1.5">
           <Clock className="h-4 w-4 text-primary" />
-          <span>Le : <b className="text-foreground">{formatDate(handledAt)}</b></span>
+          <span>Le : <b className="text-foreground">{formatShortDate(handledAt)}</b></span>
         </div>
       )}
     </div>

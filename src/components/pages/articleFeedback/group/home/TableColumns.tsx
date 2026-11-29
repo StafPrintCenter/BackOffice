@@ -1,8 +1,5 @@
 import type { APIAdminArticleFeedbackGroup } from "@/data/articleFeedback";
-
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString("fr-FR");
-}
+import { formatShortDate } from "@/lib/formatDate";
 
 type FeedbackGroupRow = APIAdminArticleFeedbackGroup & { id: string };
 
@@ -45,7 +42,7 @@ export function getFeedbackGroupColumns() {
     {
       key: "lastFeedbackAt" as keyof FeedbackGroupRow,
       label: "Dernier retour",
-      render: (r: FeedbackGroupRow) => <span className="text-xs text-muted-foreground">{formatDate(r.lastFeedbackAt)}</span>,
+      render: (r: FeedbackGroupRow) => <span className="text-xs text-muted-foreground">{formatShortDate(r.lastFeedbackAt)}</span>,
     },
   ];
 }

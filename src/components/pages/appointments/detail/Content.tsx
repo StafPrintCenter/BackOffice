@@ -1,6 +1,6 @@
 import { Calendar, Clock, MessageCircle, User } from "lucide-react";
 import { type APIAdminAppointment } from "@/data/appointments";
-import { formatDate } from "../shared/utils";
+import { formatShortDate } from "@/lib/formatDate";
 
 interface AppointmentDetailContentProps {
   appointment: APIAdminAppointment;
@@ -20,7 +20,7 @@ export function AppointmentDetailContent({ appointment: a }: AppointmentDetailCo
         </div>
         <div className="flex items-center gap-2">
           <Calendar className="h-4 w-4 text-primary" />
-          <span>Créneau : <b className="text-foreground">{formatDate(a.scheduledAt)}</b></span>
+          <span>Créneau : <b className="text-foreground">{formatShortDate(a.scheduledAt)}</b></span>
         </div>
         {a.whatsapp && (
           <div className="flex items-center gap-2">
@@ -30,7 +30,7 @@ export function AppointmentDetailContent({ appointment: a }: AppointmentDetailCo
         )}
         <div className="flex items-center gap-2">
           <Clock className="h-4 w-4 text-primary" />
-          <span>Reçu le : <b className="text-foreground">{formatDate(a.createdAt)}</b></span>
+          <span>Reçu le : <b className="text-foreground">{formatShortDate(a.createdAt)}</b></span>
         </div>
       </div>
 

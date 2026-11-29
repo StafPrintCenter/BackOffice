@@ -1,11 +1,7 @@
 import { BarChart3, ThumbsUp, ThumbsDown, MessageSquare, Scale, Percent } from "lucide-react";
 import { SITE_LINK } from "@/data/site";
 import type { APIAdminArticleFeedbackGroup } from "@/data/articleFeedback";
-
-function formatDate(dateStr?: string | null): string {
-  if (!dateStr) return "-";
-  return new Date(dateStr).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-}
+import { formatShortDate } from "@/lib/formatDate";
 
 export function FeedbackGroupDocCard({ group, articleKey }: { group: APIAdminArticleFeedbackGroup; articleKey: string }) {
   const currentKey = group?.articleKey ?? articleKey;
@@ -122,11 +118,11 @@ export function FeedbackGroupTimestampCard({ group }: { group: APIAdminArticleFe
       <div className="space-y-2 text-xs">
         <div className="flex flex-col gap-0.5 rounded-lg bg-background/50 p-3 border">
           <span className="text-muted-foreground font-medium">Premier retour</span>
-          <span className="font-semibold text-foreground">{formatDate(group.firstFeedbackAt)}</span>
+          <span className="font-semibold text-foreground">{formatShortDate(group.firstFeedbackAt)}</span>
         </div>
         <div className="flex flex-col gap-0.5 rounded-lg bg-background/50 p-3 border">
           <span className="text-muted-foreground font-medium">Dernier retour</span>
-          <span className="font-semibold text-foreground">{formatDate(group.lastFeedbackAt)}</span>
+          <span className="font-semibold text-foreground">{formatShortDate(group.lastFeedbackAt)}</span>
         </div>
       </div>
     </div>

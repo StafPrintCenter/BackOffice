@@ -1,11 +1,7 @@
 import { ThumbsUp, Clock, Calendar } from "lucide-react";
 import { getArticleFeedbackVoteBadge, getArticleFeedbackVoteLabel } from "@/data/articleFeedback";
 import type { APIAdminArticleFeedback } from "@/data/articleFeedback";
-
-function formatDate(dateStr?: string | null): string {
-  if (!dateStr) return "-";
-  return new Date(dateStr).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-}
+import { formatShortDate } from "@/lib/formatDate";
 
 export function FeedbackUniqueSidebarVote({ feedback }: { feedback: APIAdminArticleFeedback }) {
   return (
@@ -41,14 +37,14 @@ export function FeedbackUniqueSidebarTimestamp({ feedback }: { feedback: APIAdmi
           <Calendar className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
           <div>
             <span className="block font-medium text-foreground">Date de réception</span>
-            <span className="text-muted-foreground">{formatDate(feedback.createdAt)}</span>
+            <span className="text-muted-foreground">{formatShortDate(feedback.createdAt)}</span>
           </div>
         </div>
         <div className="flex items-start gap-3 border-t pt-3">
           <Calendar className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
           <div>
             <span className="block font-medium text-foreground">Dernière mise à jour</span>
-            <span className="text-muted-foreground">{formatDate(feedback.updatedAt)}</span>
+            <span className="text-muted-foreground">{formatShortDate(feedback.updatedAt)}</span>
           </div>
         </div>
       </div>

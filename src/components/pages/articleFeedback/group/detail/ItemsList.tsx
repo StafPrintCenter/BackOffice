@@ -1,11 +1,7 @@
 import { MessageSquare, Calendar } from "lucide-react";
 import { getArticleFeedbackVoteBadge, getArticleFeedbackVoteLabel } from "@/data/articleFeedback";
 import type { APIAdminArticleFeedback } from "@/data/articleFeedback";
-
-function formatDate(dateStr?: string | null): string {
-  if (!dateStr) return "-";
-  return new Date(dateStr).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-}
+import { formatShortDate } from "@/lib/formatDate";
 
 export function FeedbackGroupItemsList({ feedbacks }: { feedbacks: APIAdminArticleFeedback[] }) {
   return (
@@ -33,7 +29,7 @@ export function FeedbackGroupItemsList({ feedbacks }: { feedbacks: APIAdminArtic
                 </span>
                 <span className="text-xs text-muted-foreground flex items-center gap-1">
                   <Calendar className="h-3 w-3" />
-                  {formatDate(f.createdAt)}
+                  {formatShortDate(f.createdAt)}
                 </span>
               </div>
 

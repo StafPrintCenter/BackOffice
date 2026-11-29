@@ -3,17 +3,24 @@ import {
   APPOINTMENT_MODE_OPTIONS,
   APPOINTMENT_STATUS_OPTIONS,
   CONTACT_STATUS_OPTIONS,
+  ADMIN_LEVEL_OPTIONS,
   ECOSYSTEM_CATEGORY_OPTIONS,
   ECOSYSTEM_STATUS_OPTIONS,
   ETHICAL_CATEGORY_OPTIONS,
   INTERNSHIP_STATUS_OPTIONS,
+  JOB_APPLICATION_EDUCATION_LEVEL_OPTIONS,
   JOB_APPLICATION_STATUS_OPTIONS,
+  JOB_OFFER_CONTRACT_OPTIONS,
   JOB_OFFER_STATUS_OPTIONS,
+  JOB_OFFER_WORK_MODE_OPTIONS,
+  MEMBER_SORT_OPTIONS,
   REPORT_STATUS_OPTIONS,
   REPORTABLE_TYPE_OPTIONS,
   REVIEW_FORM_STATUS_OPTIONS,
   REVIEW_INVITATION_STATUS_OPTIONS,
   REVIEW_PUBLICATION_STATUS_OPTIONS,
+  SORT_DIRECTION_OPTIONS,
+  USER_ROLE_OPTIONS,
   WAITLIST_PLATFORM_OPTIONS,
 } from "./options";
 
@@ -38,13 +45,21 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
     resourceKey: "internship-requests",
     fields: [
       { name: "status", label: "Statut", type: "select", options: INTERNSHIP_STATUS_OPTIONS },
+      { name: "institution", label: "Établissement" },
+      { name: "field_of_study", label: "Domaine d'étude" },
       { name: "query", label: "Recherche" },
     ],
   },
   "/jobs/applications": {
     resourceKey: "job-applications",
     fields: [
-      { name: "job_offer_id", label: "Offre d'emploi" },
+      { name: "job_offer_id", label: "Offre d'emploi", type: "select" },
+      {
+        name: "education_level",
+        label: "Niveau d'étude",
+        type: "select",
+        options: JOB_APPLICATION_EDUCATION_LEVEL_OPTIONS,
+      },
       {
         name: "status",
         label: "Statut",
@@ -58,13 +73,29 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
     resourceKey: "job-offers",
     fields: [
       { name: "status", label: "Statut", type: "select", options: JOB_OFFER_STATUS_OPTIONS },
+      { name: "work_mode", label: "Mode de travail", type: "select", options: JOB_OFFER_WORK_MODE_OPTIONS },
+      { name: "contract_type", label: "Contrat", type: "select", options: JOB_OFFER_CONTRACT_OPTIONS },
+      {
+        name: "sortBy",
+        label: "Trier par",
+        type: "select",
+        options: [
+          { value: "default", label: "Par défaut" },
+          { value: "num_positions", label: "Nombre de postes" },
+          { value: "applications_count", label: "Nombre de candidatures" },
+        ],
+      },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
       { name: "query", label: "Recherche", placeholder: "Titre de l'offre…" },
     ],
   },
   "/members/admins": {
     resourceKey: "admins",
     fields: [
+      { name: "level", label: "Rôle", type: "select", options: ADMIN_LEVEL_OPTIONS },
       { name: "blocked", label: "Compte bloqué", type: "boolean" },
+      { name: "sortBy", label: "Trier par", type: "select", options: MEMBER_SORT_OPTIONS },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
       { name: "query", label: "Recherche" },
     ],
   },
@@ -74,6 +105,8 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
       { name: "blocked", label: "Compte bloqué", type: "boolean" },
       { name: "category_id", label: "ID catégorie" },
       { name: "training_id", label: "ID formation" },
+      { name: "sortBy", label: "Trier par", type: "select", options: MEMBER_SORT_OPTIONS },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
       { name: "query", label: "Recherche" },
     ],
   },
@@ -81,13 +114,18 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
     resourceKey: "students",
     fields: [
       { name: "blocked", label: "Compte bloqué", type: "boolean" },
+      { name: "sortBy", label: "Trier par", type: "select", options: MEMBER_SORT_OPTIONS },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
       { name: "query", label: "Recherche" },
     ],
   },
   "/members/users": {
     resourceKey: "users",
     fields: [
+      { name: "role", label: "Rôle", type: "select", options: USER_ROLE_OPTIONS },
       { name: "blocked", label: "Compte bloqué", type: "boolean" },
+      { name: "sortBy", label: "Trier par", type: "select", options: MEMBER_SORT_OPTIONS },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
       { name: "query", label: "Recherche" },
     ],
   },
@@ -154,6 +192,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
   "/reviews/forms": {
     resourceKey: "review-forms",
     fields: [
+      { name: "category_id", label: "Catégorie", type: "select" },
       { name: "status", label: "Statut", type: "select", options: REVIEW_FORM_STATUS_OPTIONS },
       { name: "query", label: "Recherche", placeholder: "Titre du formulaire…" },
     ],
@@ -189,7 +228,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
   "/stats": {
     resourceKey: "stats",
     supportsPagination: false,
-    fields: [],
+    fields: [{ name: "query", label: "Recherche", placeholder: "Clé ou libellé…" }],
   },
   "/waitlist": {
     resourceKey: "waitlist",

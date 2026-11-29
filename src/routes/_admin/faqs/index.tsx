@@ -70,6 +70,7 @@ function AdminFaqs() {
         data={sorted}
         isLoading={isLoading}
         searchKeys={["question", "answer", "category"]}
+        createLabel="Nouvelle FAQ"
         filterOptions={{
           category: categories.map((category) => ({
             value: category.slug,

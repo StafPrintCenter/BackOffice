@@ -80,6 +80,7 @@ function AdminProjects() {
         data={items}
         isLoading={isLoading}
         searchKeys={["title", "category", "client"]}
+        createLabel="Nouveau projet"
         filterOptions={{
           category: categories.map((category) => ({
             value: category.slug,

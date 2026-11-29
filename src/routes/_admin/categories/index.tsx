@@ -73,6 +73,7 @@ function AdminCategories() {
         data={items}
         isLoading={isLoading}
         searchKeys={["name", "slug"]}
+        createLabel="Nouvelle catégorie"
         onCreate={handleOpenCreate}
         onEdit={handleOpenEdit}
         onDelete={(r) => setToDelete(r)}

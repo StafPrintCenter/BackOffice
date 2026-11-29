@@ -64,11 +64,16 @@ function AdminStats() {
 
   return (
     <>
-      <PageHeader title="Statistiques vitrine" description="Chiffres affichés en front (projets, clients, années...)." />
+      <PageHeader
+        title="Statistiques vitrine"
+        description="Chiffres affichés en front (projets, clients, années...)."
+      />
+
       <DataTable<APIAdminStat>
         data={items}
         isLoading={isLoading}
         searchKeys={["key", "label"]}
+        createLabel="Nouvelle statistique"
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/stats/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}

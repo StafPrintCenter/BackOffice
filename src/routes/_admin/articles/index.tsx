@@ -38,6 +38,7 @@ function AdminArticles() {
         data={items}
         isLoading={isLoading}
         searchKeys={["title", "category", "author"]}
+        createLabel="Nouvel article"
         filterOptions={{
           category: categories
             .filter((category) => category.isArticleCategory)

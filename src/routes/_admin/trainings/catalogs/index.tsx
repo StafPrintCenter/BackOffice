@@ -120,7 +120,8 @@ function AdminTrainings() {
 
   return (
     <>
-      <PageHeader title="Formations"
+      <PageHeader
+        title="Formations"
         description="Programmes proposés au public."
         actions={
           <div className="flex flex-wrap gap-2">
@@ -144,6 +145,7 @@ function AdminTrainings() {
         data={items}
         isLoading={isLoading}
         searchKeys={["title", "theme"]}
+        createLabel="Nouvelle formation"
         filterOptions={{
           category: themes.map((theme) => ({ value: theme.slug, label: theme.name })),
         }}

@@ -132,12 +132,16 @@ function AdminServices() {
 
   return (
     <>
-      <PageHeader title="Services" description="Gérez les prestations affichées sur le site." />
+      <PageHeader
+        title="Services"
+        description="Gérez les prestations affichées sur le site."
+      />
 
       <DataTable<APIAdminServiceListItem>
         data={items}
         isLoading={isLoading}
         searchKeys={["title", "category", "short"]}
+        createLabel="Nouveau service"
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/services/$id", params: { id: r.id } })}
         onEdit={openEdit}

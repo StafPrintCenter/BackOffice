@@ -69,6 +69,7 @@ function AdminTestimonials() {
         data={items}
         isLoading={isLoading}
         searchKeys={["name", "role"]}
+        createLabel="Nouveau témoignage"
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/testimonials/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}

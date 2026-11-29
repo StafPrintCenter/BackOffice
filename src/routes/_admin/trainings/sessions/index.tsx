@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { PageHeader } from "@/components/site";
+import { Button } from "@/components/ui/button";
 import { GraduationCap, ClipboardClock, UserRoundPlus, Wallet } from "lucide-react";
 import { SITE } from "@/data/site";
 import { useReviewRequests } from "@/stores/useTrainingSessionsStore";
@@ -82,38 +83,23 @@ function SessionsPage() {
       <PageHeader
         title="Sessions"
         description={`Sessions de toutes les formations${trainingId ? " (filtrées sur une formation)" : "."}`}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={() => navigate({ to: "/trainings/catalogs" })}>
+              <GraduationCap className="h-4 w-4" /> Catalogue des formations
+            </Button>
+            <Button variant="outline" onClick={() => navigate({ to: "/trainings/reviews" })}>
+              <ClipboardClock className="h-4 w-4" /> Soumissions en attente
+            </Button>
+            <Button variant="outline" onClick={() => navigate({ to: "/trainings/registrations" })}>
+              <UserRoundPlus className="h-4 w-4" /> Inscriptions
+            </Button>
+            <Button variant="outline" onClick={() => navigate({ to: "/trainings/payments" })}>
+              <Wallet className="h-4 w-4" /> Paiements
+            </Button>
+          </div>
+        }
       />
-
-      {/* Raccourci */}
-      <div className="flex items-center gap-6 mb-4">
-        <Link
-          to="/trainings/catalogs"
-          className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
-        >
-          <GraduationCap className="h-4 w-4" /> Voir le catalogue des formations
-        </Link>
-
-        <Link
-          to="/trainings/reviews"
-          className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
-        >
-          <ClipboardClock className="h-4 w-4" /> Voir les soumissions en attente
-        </Link>
-
-        <Link
-          to="/trainings/registrations"
-          className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
-        >
-          <UserRoundPlus className="h-4 w-4" /> Voir les inscriptions
-        </Link>
-
-        <Link
-          to="/trainings/payments"
-          className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
-        >
-          <Wallet className="h-4 w-4" /> Voir les paiements
-        </Link>
-      </div>
 
       <div className="mb-6 flex gap-1 border-b">
         <button className={tabClass(tab === "sessions")} onClick={() => go("sessions")}>

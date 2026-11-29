@@ -110,13 +110,13 @@ export const communityListFilterConfigs: Record<string, AdminListFilterConfig> =
     resourceKey: "fedapay-transactions",
     queryKey: ["fedapay", "transactions", "list"],
     defaultPerPage: 12,
-    fields: [],
+    fields: [{ name: "query", label: "Recherche", placeholder: "Référence, description ou statut…" }],
   },
   "/payments/customers": {
     resourceKey: "fedapay-customers",
     queryKey: ["fedapay", "customers", "list"],
     defaultPerPage: 12,
-    fields: [],
+    fields: [{ name: "query", label: "Recherche", placeholder: "Nom, e-mail ou téléphone…" }],
   },
   "/trainings/registrations": {
     resourceKey: "training-registrations",

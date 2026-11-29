@@ -11,11 +11,13 @@ import {
 } from "@/stores/useTrainingRegistrationsStore";
 import type { AdminTrainingRegistrationStatusPayload } from "@/data/trainingRegistrations";
 import { SITE } from "@/data/site";
-import { TrainingRegistrationDetailHeader } from "@/components/pages/trainings/registrations/DetailHeader";
-import { CandidateCard } from "@/components/pages/trainings/registrations/CandidateCard";
-import { RegistrationSubmissionCard } from "@/components/pages/trainings/registrations/SubmissionCard";
-import { RegistrationReviewHistoryCard } from "@/components/pages/trainings/registrations/ReviewHistoryCard";
-import { RegistrationStatusSidebar } from "@/components/pages/trainings/registrations/StatusSidebar";
+import {
+  TrainingRegistrationDetailHeader,
+  CandidateCard,
+  RegistrationSubmissionCard,
+  RegistrationReviewHistoryCard,
+  RegistrationStatusSidebar,
+} from "@/components/pages/trainings/registrations";
 
 export const Route = createFileRoute("/_admin/trainings/registrations/$id")({
   head: () => ({

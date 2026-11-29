@@ -12,8 +12,7 @@ import {
 import { useAdminCategoriesList } from "@/stores/useCategoriesStore";
 import type { APIAdminFaq } from "@/data/faqs";
 import { SITE } from "@/data/site";
-import { FaqCreateModal } from "@/components/pages/faqs/home/CreateModal";
-import { getFaqTableColumns } from "@/components/pages/faqs/home/TableColumns";
+import { FaqCreateModal, getFaqTableColumns } from "@/components/pages/faqs/home";
 
 export const Route = createFileRoute("/_admin/faqs/")({
   head: () => ({

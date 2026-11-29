@@ -1,11 +1,13 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AddPaymentDialog } from "@/components/pages/trainings/payments/AddDialog";
-import { PaymentSummaryCard } from "@/components/pages/trainings/payments/PaymentSummaryCard";
-import { PaymentBalanceCard } from "@/components/pages/trainings/payments/BalanceCard";
-import { PaymentHistoryCard } from "@/components/pages/trainings/payments/HistoryCard";
-import { PaymentDetailSidebar } from "@/components/pages/trainings/payments/DetailSidebar";
+import {
+  AddPaymentDialog,
+  PaymentSummaryCard,
+  PaymentBalanceCard,
+  PaymentHistoryCard,
+  PaymentDetailSidebar,
+} from "@/components/pages/trainings/payments";
 import { useTrainingPaymentDetail } from "@/stores/useTrainingPaymentsStore";
 import { SITE } from "@/data/site";
 

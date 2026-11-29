@@ -6,19 +6,12 @@ import { z } from "zod";
 import { PageHeader, ConfirmDelete, DataTable } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { useAdminCategoriesList } from "@/stores/useCategoriesStore";
-import {
-  useAdminTrainingDetail,
-  useAdminTrainingsList,
-  useCreateAdminTraining,
-  useUpdateAdminTraining,
-  useDeleteAdminTraining,
-} from "@/stores/useTrainingsStore";
+import { useAdminTrainingDetail, useAdminTrainingsList, useCreateAdminTraining, useUpdateAdminTraining, useDeleteAdminTraining } from "@/stores/useTrainingsStore";
 import { getApiErrorMessage } from "@/lib/api/error";
 import { sanitizeTrainingPayload } from "@/data/trainings";
 import type { APIAdminTrainingListItem, AdminTrainingPayload } from "@/data/trainings";
 import { SITE } from "@/data/site";
-import { TrainingCreateModal } from "@/components/pages/trainings/catalogs/CreateModal";
-import { getTrainingTableColumns } from "@/components/pages/trainings/catalogs/TableColumns";
+import { TrainingCreateModal, getTrainingTableColumns } from "@/components/pages/trainings/catalogs";
 import { toPayload } from "@/components/pages/trainings/detail";
 
 export const Route = createFileRoute("/_admin/trainings/catalogs/")({

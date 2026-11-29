@@ -47,12 +47,12 @@ import type {
 } from "@/data/contentReviews";
 import type { ContentReviewDecision } from "@/data/contentReviews";
 import { SITE } from "@/data/site";
-import { ReviewsToolbar } from "@/components/pages/trainings/reviews/Toolbar";
-import { REVIEW_SORT_OPTIONS } from "@/components/pages/trainings/reviews/options";
 import {
+  ReviewsToolbar,
+  REVIEW_SORT_OPTIONS,
   ReviewDecisionDialog,
   type ReviewTarget,
-} from "@/components/pages/trainings/reviews/DecisionDialog";
+} from "@/components/pages/trainings/reviews";
 import { getAdminListPage, getAdminListString, useAdminListFilters } from "@/lib/filters/list";
 
 export const Route = createFileRoute("/_admin/trainings/reviews/")({

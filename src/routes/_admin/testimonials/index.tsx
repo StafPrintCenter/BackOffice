@@ -11,8 +11,7 @@ import {
 } from "@/stores/useTestimonialsStore";
 import type { APIAdminTestimonial } from "@/data/testimonials";
 import { SITE } from "@/data/site";
-import { TestimonialCreateModal } from "@/components/pages/testimonials/home/CreateModal";
-import { testimonialTableColumns } from "@/components/pages/testimonials/home/TableColumns";
+import { TestimonialCreateModal, testimonialTableColumns } from "@/components/pages/testimonials/home";
 
 export const Route = createFileRoute("/_admin/testimonials/")({
   head: () => ({

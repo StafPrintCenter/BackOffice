@@ -3,17 +3,11 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/error";
 import { PageHeader, ConfirmDelete, DataTable } from "@/components/site";
-import {
-  useAdminProjectsList,
-  useCreateAdminProject,
-  useDeleteAdminProject,
-  useUpdateAdminProject,
-} from "@/stores/useProjectsStore";
+import { useAdminProjectsList, useCreateAdminProject, useDeleteAdminProject, useUpdateAdminProject } from "@/stores/useProjectsStore";
 import { useAdminCategoriesList } from "@/stores/useCategoriesStore";
 import type { APIAdminProject } from "@/data/projects";
 import { SITE } from "@/data/site";
-import { ProjectCreateModal } from "@/components/pages/projects/home/CreateModal";
-import { getProjectTableColumns } from "@/components/pages/projects/home/TableColumns";
+import { ProjectCreateModal, getProjectTableColumns } from "@/components/pages/projects/home";
 
 export const Route = createFileRoute("/_admin/projects/")({
   head: () => ({
@@ -60,12 +54,12 @@ function AdminProjects() {
     }
 
     createMutation.mutate(payload, {
-          onSuccess: () => {
-            toast.success("Projet créé");
-            setOpen(false);
-          },
-          onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de la création")),
-        });
+      onSuccess: () => {
+        toast.success("Projet créé");
+        setOpen(false);
+      },
+      onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de la création")),
+    });
   };
 
   return (

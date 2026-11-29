@@ -4,7 +4,7 @@ import { GraduationCap, ClipboardClock, Wallet, Speech } from "lucide-react";
 import { PageHeader, DataTable } from "@/components/site";
 import { useAdminTrainingRegistrationsList } from "@/stores/useTrainingRegistrationsStore";
 import { type APIAdminTrainingRegistration } from "@/data/trainingRegistrations";
-import { trainingRegistrationTableColumns } from "@/components/pages/trainings/registrations/TableColumns";
+import { trainingRegistrationTableColumns } from "@/components/pages/trainings/registrations";
 import { SITE } from "@/data/site";
 
 export const Route = createFileRoute("/_admin/trainings/registrations/")({

@@ -5,9 +5,9 @@ import { GraduationCap, ClipboardClock, UserRoundPlus, Speech } from "lucide-rea
 import {
   PaymentsFilters,
   type PaymentsFiltersValue,
-} from "@/components/pages/trainings/payments/Filters";
-import { PaymentsSummary } from "@/components/pages/trainings/payments/Summary";
-import { trainingPaymentTableColumns } from "@/components/pages/trainings/payments/TableColumns";
+  PaymentsSummary,
+  trainingPaymentTableColumns,
+} from "@/components/pages/trainings/payments";
 import { APIPaymentListItem, PAYMENT_METHODS } from "@/data/trainingPayments";
 import { useTrainingPaymentsList } from "@/stores/useTrainingPaymentsStore";
 import { useAdminListFilters } from "@/lib/filters/list";

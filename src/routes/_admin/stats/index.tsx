@@ -11,13 +11,13 @@ import {
 } from "@/stores/useStatsStore";
 import type { APIAdminStat, AdminStatPayload } from "@/data/stats";
 import { SITE } from "@/data/site";
-import { StatFormDialog } from "@/components/pages/stats/home/FormDialog";
 import {
+  StatFormDialog,
   emptyStatForm,
   statFormSchema,
+  statTableColumns,
   type StatFormValues,
-} from "@/components/pages/stats/home/FormSchema";
-import { statTableColumns } from "@/components/pages/stats/home/TableColumns";
+} from "@/components/pages/stats/home";
 
 export const Route = createFileRoute("/_admin/stats/")({
   head: () => ({

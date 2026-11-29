@@ -1,9 +1,6 @@
 import { getArticleFeedbackVoteBadge, getArticleFeedbackVoteLabel } from "@/data/articleFeedback";
 import type { APIAdminArticleFeedback } from "@/data/articleFeedback";
-
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-}
+import { formatShortDate } from "@/lib/formatDate";
 
 export function getFeedbackUniqueColumns() {
   return [
@@ -41,7 +38,7 @@ export function getFeedbackUniqueColumns() {
       label: "Reçu le",
       render: (r: APIAdminArticleFeedback) => (
         <span className="text-xs text-muted-foreground whitespace-nowrap">
-          {formatDate(r.createdAt)}
+          {formatShortDate(r.createdAt)}
         </span>
       ),
     },

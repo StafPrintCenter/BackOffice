@@ -2,17 +2,10 @@ import type { ReactNode } from "react";
 import { CalendarArrowDown, CalendarArrowUp, CalendarPlus, Info, Mail, Shield, UserCheck, XCircle } from "lucide-react";
 import { UserAvatar } from "@/components/site";
 import { ADMIN_LEVEL_BADGES, ADMIN_LEVEL_LABELS, type APIAdminAdminDetail } from "@/data/admins";
+import { formatShortDate } from "@/lib/formatDate";
 
 interface AdminProfileCardProps {
   admin: APIAdminAdminDetail;
-}
-
-function formatDateTime(date: string) {
-  const value = new Date(date);
-  return `${value.toLocaleDateString("fr-FR")} à ${value.toLocaleTimeString([], {
-    hour: "2-digit",
-    minute: "2-digit",
-  })}`;
 }
 
 export function AdminProfileCard({ admin }: AdminProfileCardProps) {

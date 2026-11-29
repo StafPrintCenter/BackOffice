@@ -6,3 +6,13 @@ export function formatShortDate(dateString: string): string {
     timeStyle: "short",
   });
 }
+
+function formatDateTime(date: string) {
+  const value = new Date(date);
+  return `
+  ${value.toLocaleDateString("fr-FR")}
+   à ${value.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  })}`;
+}

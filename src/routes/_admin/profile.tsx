@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Calendar, CheckCircle2, Clock, LogOut, Mail, Pencil, Shield, ShieldAlert, User as UserIcon, XCircle } from "lucide-react";
-import { ConfirmDisconnect, FilePreviewModal, PageHeader } from "@/components/site";
+import { ConfirmDisconnect, FilePreviewModal, PageHeader, UserAvatar } from "@/components/site";
 import { EmailChangeDialog } from "@/components/pages/profile/EmailChangeDialog";
 import { ChangePasswordCard } from "@/components/pages/security/ChangePasswordCard";
 import { ProfileEditDialog } from "@/components/pages/profile/ProfileEditDialog";

@@ -14,7 +14,7 @@ import {
   TRAINING_REVIEW_SORT_OPTIONS,
   TRAINING_SESSION_MODALITY_OPTIONS,
   TRAINING_SESSION_STATUS_OPTIONS,
-} from "./list-filter-options";
+} from "./options";
 
 export const communityListFilterConfigs: Record<string, AdminListFilterConfig> = {
   "/notifications": {

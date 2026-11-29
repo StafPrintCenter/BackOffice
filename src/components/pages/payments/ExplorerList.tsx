@@ -1,10 +1,10 @@
-import { useState } from "react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/site";
 import { getApiErrorMessage } from "@/lib/api/error";
 import type { FedaPayListItem, FedaPayResource } from "@/data/fedapayPayments";
 import { useFedaPayExplorerList } from "@/stores/useFedaPayExplorerStore";
+import { getAdminListPage, useAdminListFilters } from "@/lib/admin/list-filters";
 
 type Column<T> = {
   key: string;
@@ -29,8 +29,14 @@ export function FedaPayExplorerList<T extends FedaPayListItem>({
   columns,
   onSelect,
 }: Props<T>) {
-  const [page, setPage] = useState(1);
-  const { items, meta, isLoading, isError, error } = useFedaPayExplorerList<T>(resource, page);
+  const listFilters = useAdminListFilters(`fedapay-${resource}`);
+  const page = getAdminListPage(listFilters.values, "page");
+  const perPage = getAdminListPage(listFilters.values, "perPage", 12);
+  const { items, meta, isLoading, isError, error } = useFedaPayExplorerList<T>(
+    resource,
+    page,
+    perPage,
+  );
 
   return (
     <>
@@ -89,7 +95,7 @@ export function FedaPayExplorerList<T extends FedaPayListItem>({
                   variant="outline"
                   size="sm"
                   disabled={page <= 1 || isLoading}
-                  onClick={() => setPage((current) => Math.max(1, current - 1))}
+                  onClick={() => listFilters.update({ page: Math.max(1, page - 1) })}
                 >
                   Précédent
                 </Button>
@@ -97,7 +103,7 @@ export function FedaPayExplorerList<T extends FedaPayListItem>({
                   variant="outline"
                   size="sm"
                   disabled={page >= meta.lastPage || isLoading}
-                  onClick={() => setPage((current) => current + 1)}
+                  onClick={() => listFilters.update({ page: page + 1 })}
                 >
                   Suivant
                 </Button>

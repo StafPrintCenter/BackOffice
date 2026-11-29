@@ -3,9 +3,9 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { ConfirmDelete, DataTable, PageHeader } from "@/components/site";
 import { ResourceCreateModal, getResourceTableColumns } from "@/components/pages/resources/home";
-import type { APIAdminResourceListItem } from "@/data/resources";
+import type { APIAdminResource, APIAdminResourceListItem } from "@/data/resources";
 import { SITE } from "@/data/site";
-import { useAdminResourcesList, useDeleteAdminResource } from "@/stores/useResourcesStore";
+import { fetchAdminResourceById, useAdminResourcesList, useDeleteAdminResource } from "@/stores/useResourcesStore";
 
 export const Route = createFileRoute("/_admin/ressources/")({
   head: () => ({
@@ -22,7 +22,7 @@ function AdminResources() {
   const { items, isLoading } = useAdminResourcesList({ perPage: 100 });
   const removeMutation = useDeleteAdminResource();
   const [createOpen, setCreateOpen] = useState(false);
-  const [editingResourceId, setEditingResourceId] = useState<string>();
+  const [editingResource, setEditingResource] = useState<APIAdminResource>();
   const [toDelete, setToDelete] = useState<APIAdminResourceListItem | null>(null);
   const columns = useMemo(() => getResourceTableColumns(), []);
 
@@ -34,14 +34,23 @@ function AdminResources() {
         isLoading={isLoading}
         searchKeys={["title", "category", "status", "short"]}
         onCreate={() => {
-          setEditingResourceId(undefined);
+          setEditingResource(undefined);
           setCreateOpen(true);
         }}
         createLabel="Nouvelle ressource"
         onView={(resource) => navigate({ to: "/ressources/$id", params: { id: resource.id } })}
-        onEdit={(resource) => {
-          setEditingResourceId(resource.id);
-          setCreateOpen(true);
+        onEdit={async (resource) => {
+          try {
+            const detail = await fetchAdminResourceById(resource.id);
+            if (!detail) {
+              toast.error("Ressource introuvable.");
+              return;
+            }
+            setEditingResource(detail);
+            setCreateOpen(true);
+          } catch (error) {
+            toast.error(error instanceof Error ? error.message : "Impossible de charger la ressource.");
+          }
         }}
         onDelete={setToDelete}
         columns={columns}
@@ -49,10 +58,10 @@ function AdminResources() {
 
       <ResourceCreateModal
         open={createOpen}
-        resourceId={editingResourceId}
+        resource={editingResource}
         onOpenChange={(open) => {
           setCreateOpen(open);
-          if (!open) setEditingResourceId(undefined);
+          if (!open) setEditingResource(undefined);
         }}
       />
       <ConfirmDelete

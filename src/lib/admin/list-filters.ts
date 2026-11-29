@@ -1,5 +1,5 @@
 import { useLocation, useNavigate, useSearch } from "@tanstack/react-router";
-import { getAdminListFilterConfig } from "../filters/list-filter-config";
+import { getAdminListFilterConfig } from "../filters/config";
 import type { AdminListFilterValue } from "./list-filter-types";
 
 export type {

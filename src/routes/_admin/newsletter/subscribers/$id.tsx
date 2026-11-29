@@ -12,6 +12,7 @@ import { useAdminNewsletterSubscriberDetail, useDeleteAdminNewsletterSubscriber,
 import { SITE } from "@/data/site";
 import { getNewsletterSubscriberSourceLabel } from "@/data/newsletterSubscriber";
 import { initials } from "@/components/site/UserAvatar";
+import { formatShortDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/newsletter/subscribers/$id")({
   head: () => ({
@@ -90,15 +91,6 @@ function SubscriberDetail() {
     });
   };
 
-  const formatDate = (dateStr?: string | null) => {
-    if (!dateStr) return "-";
-    const cleaned = dateStr.includes("T") ? dateStr.replace("Z", "") : dateStr;
-    return new Date(cleaned).toLocaleString("fr-FR", {
-      dateStyle: "medium",
-      timeStyle: "short",
-    });
-  };
-
   const categories = subscriber.categories ?? [];
 
   return (
@@ -154,8 +146,8 @@ function SubscriberDetail() {
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary font-display text-xl font-bold">
                 {initials(
                   `${subscriber.firstName ?? ""} ${subscriber.lastName ?? ""}`.trim() ||
-                    subscriber.email ||
-                    "A",
+                  subscriber.email ||
+                  "A",
                 )}
               </div>
               <div>
@@ -251,7 +243,7 @@ function SubscriberDetail() {
               <Calendar className="h-3.5 w-3.5 text-primary" /> Abonné le
             </div>
             <div className="text-sm font-semibold text-foreground">
-              {formatDate(subscriber.subscribedAt)}
+              {formatShortDate(subscriber.subscribedAt)}
             </div>
           </div>
 
@@ -261,7 +253,7 @@ function SubscriberDetail() {
                 <UserX className="h-3.5 w-3.5 text-amber-600" /> Désabonné le
               </div>
               <div className="text-sm font-semibold text-foreground">
-                {formatDate(subscriber.unsubscribedAt)}
+                {formatShortDate(subscriber.unsubscribedAt)}
               </div>
             </div>
           )}
@@ -272,7 +264,7 @@ function SubscriberDetail() {
                 <Ban className="h-3.5 w-3.5 text-destructive" /> Bloqué le
               </div>
               <div className="text-sm font-semibold text-foreground">
-                {formatDate(subscriber.blockedAt)}
+                {formatShortDate(subscriber.blockedAt)}
               </div>
             </div>
           )}
@@ -282,11 +274,11 @@ function SubscriberDetail() {
         <div className="rounded-2xl border bg-card p-4 text-xs text-muted-foreground flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5" />
-            <span>Créé le : <b className="text-foreground">{formatDate(subscriber.createdAt)}</b></span>
+            <span>Créé le : <b className="text-foreground">{formatShortDate(subscriber.createdAt)}</b></span>
           </div>
           <div className="flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5" />
-            <span>Dernière modification : <b className="text-foreground">{formatDate(subscriber.updatedAt)}</b></span>
+            <span>Dernière modification : <b className="text-foreground">{formatShortDate(subscriber.updatedAt)}</b></span>
           </div>
         </div>
       </div>

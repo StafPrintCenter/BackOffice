@@ -1,13 +1,9 @@
 import { AlertTriangle, MailCheck, UserCheck } from "lucide-react";
 import type { APIAdminInstructor } from "@/data/instructors";
+import { formatShortDate } from "@/lib/formatDate";
 
 interface InstructorStatusBannersProps {
   instructor: APIAdminInstructor;
-}
-
-function formatDate(date?: string | null) {
-  if (!date) return "-";
-  return new Date(date).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
 }
 
 export function InstructorStatusBanners({ instructor }: InstructorStatusBannersProps) {
@@ -21,7 +17,7 @@ export function InstructorStatusBanners({ instructor }: InstructorStatusBannersP
           <div className="text-sm">
             <p className="font-semibold">Ce compte instructeur est actuellement bloqué.</p>
             <p className="mt-0.5 text-xs text-destructive/80">
-              Bloqué le {formatDate(instructor.blockedAt)}.
+              Bloqué le {formatShortDate(instructor.blockedAt)}.
               {instructor.blockedReason && ` Motif : "${instructor.blockedReason}"`}
             </p>
           </div>
@@ -34,7 +30,7 @@ export function InstructorStatusBanners({ instructor }: InstructorStatusBannersP
           <div className="text-sm">
             <p className="font-semibold">Invitation en attente de réponse.</p>
             <p className="mt-0.5 text-xs text-sky-700/80">
-              Invité le {formatDate(instructor.invitedAt)}. Il n'a pas encore accepté l'invitation.
+              Invité le {formatShortDate(instructor.invitedAt)}. Il n'a pas encore accepté l'invitation.
             </p>
           </div>
         </div>

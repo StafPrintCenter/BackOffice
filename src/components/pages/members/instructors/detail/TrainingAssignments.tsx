@@ -3,16 +3,13 @@ import { GraduationCap, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TRAINING_INSTRUCTOR_ROLE_LABELS } from "@/data/trainingInstructors";
 import type { APIAdminInstructor, APIAdminInstructorTrainingAssignment } from "@/data/instructors";
+import { formatShortDate } from "@/lib/formatDate";
 
 interface TrainingAssignmentsProps {
   instructor: APIAdminInstructor;
   isEligibleForAssignment: boolean;
   onAssign: () => void;
   onRemove: (assignment: APIAdminInstructorTrainingAssignment) => void;
-}
-
-function formatDate(date: string) {
-  return new Date(date).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
 }
 
 export function InstructorTrainingAssignments({
@@ -71,7 +68,7 @@ export function InstructorTrainingAssignments({
                   <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium">
                     {TRAINING_INSTRUCTOR_ROLE_LABELS[training.role]}
                   </span>
-                  <span>Assigné le {formatDate(training.assignedAt)}</span>
+                  <span>Assigné le {formatShortDate(training.assignedAt)}</span>
                 </div>
               </div>
               <Button

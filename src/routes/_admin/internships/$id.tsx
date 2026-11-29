@@ -14,6 +14,7 @@ import type { AdminInternshipRequestStatusPayload, InternshipRequestManualStatus
 import { INTERNSHIP_REQUEST_STATUS_LABELS, getInternshipRequestStatusBadge } from "@/data/internshipRequests";
 import { SITE } from "@/data/site";
 import { resolveStorageUrl } from "@/lib/api/file";
+import { formatShortDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/internships/$id")({
   head: () => ({
@@ -24,11 +25,6 @@ export const Route = createFileRoute("/_admin/internships/$id")({
   }),
   component: InternshipRequestDetail,
 });
-
-function formatDate(dateStr?: string | null): string {
-  if (!dateStr) return "-";
-  return new Date(dateStr).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-}
 
 function InternshipRequestDetail() {
   const { id } = Route.useParams();
@@ -189,7 +185,7 @@ function InternshipRequestDetail() {
                   </div>
                   <div className="flex items-center gap-2 sm:col-span-2">
                     <Calendar className="h-4 w-4 text-primary" />
-                    <span>Reçue le : <b className="text-foreground">{formatDate(req.createdAt)}</b></span>
+                    <span>Reçue le : <b className="text-foreground">{formatShortDate(req.createdAt)}</b></span>
                   </div>
                 </div>
 
@@ -257,7 +253,7 @@ function InternshipRequestDetail() {
                   {req.reviewedAt && (
                     <div className="flex items-center gap-1.5">
                       <Clock className="h-4 w-4 text-primary" />
-                      <span>Le : <b className="text-foreground">{formatDate(req.reviewedAt)}</b></span>
+                      <span>Le : <b className="text-foreground">{formatShortDate(req.reviewedAt)}</b></span>
                     </div>
                   )}
                 </div>

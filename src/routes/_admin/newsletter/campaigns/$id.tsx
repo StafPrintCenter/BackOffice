@@ -14,6 +14,7 @@ import { useAdminCategoriesList } from "@/stores/useCategoriesStore";
 import { type AdminNewsletterCampaignPayload, NEWSLETTER_CAMPAIGN_STATUS_MAP, NEWSLETTER_CAMPAIGN_STATUS_LABELS, } from "@/data/newsletterCampaigns";
 import { getNewsletterSubscriberSourceLabel, NEWSLETTER_SUBSCRIBER_SOURCES } from "@/data/newsletterSubscriber";
 import { SITE } from "@/data/site";
+import { formatShortDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/newsletter/campaigns/$id")({
   head: () => ({
@@ -138,14 +139,6 @@ function CampaignDetail() {
     sendMutation.mutate(campaign.id, {
       onSuccess: () => toast.success("Campagne envoyée"),
       onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de l'envoi")),
-    });
-  };
-
-  const formatDate = (dateStr?: string | null) => {
-    if (!dateStr) return "-";
-    return new Date(dateStr.replace("Z", "")).toLocaleString("fr-FR", {
-      dateStyle: "medium",
-      timeStyle: "short",
     });
   };
 
@@ -299,7 +292,7 @@ function CampaignDetail() {
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <CalendarClock className="h-3.5 w-3.5 text-amber-600" /> Programmée pour le
                 </div>
-                <div className="font-semibold text-foreground">{formatDate(campaign.scheduledAt)}</div>
+                <div className="font-semibold text-foreground">{formatShortDate(campaign.scheduledAt)}</div>
               </div>
             )}
             {campaign.sentAt && (
@@ -307,7 +300,7 @@ function CampaignDetail() {
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <Calendar className="h-3.5 w-3.5 text-emerald-600" /> Envoyée le
                 </div>
-                <div className="font-semibold text-foreground">{formatDate(campaign.sentAt)}</div>
+                <div className="font-semibold text-foreground">{formatShortDate(campaign.sentAt)}</div>
               </div>
             )}
           </div>

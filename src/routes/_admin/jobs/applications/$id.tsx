@@ -13,6 +13,7 @@ import type { AdminJobApplicationStatusPayload, JobApplicationManualStatus } fro
 import { JOB_APPLICATION_STATUS_LABELS, getJobApplicationStatusBadge } from "@/data/jobApplications";
 import { SITE } from "@/data/site";
 import { resolveStorageUrl } from "@/lib/api/file";
+import { formatShortDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/jobs/applications/$id")({
   head: () => ({
@@ -23,11 +24,6 @@ export const Route = createFileRoute("/_admin/jobs/applications/$id")({
   }),
   component: JobApplicationDetail,
 });
-
-function formatDate(dateStr?: string | null): string {
-  if (!dateStr) return "-";
-  return new Date(dateStr).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-}
 
 function JobApplicationDetail() {
   const { id } = Route.useParams();
@@ -167,7 +163,7 @@ function JobApplicationDetail() {
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-primary" />
                     <span>
-                      Reçue le : <b className="text-foreground">{formatDate(app.createdAt)}</b>
+                      Reçue le : <b className="text-foreground">{formatShortDate(app.createdAt)}</b>
                     </span>
                   </div>
                 </div>
@@ -272,7 +268,7 @@ function JobApplicationDetail() {
                     <div className="flex items-center gap-1.5">
                       <Clock className="h-4 w-4 text-primary" />
                       <span>
-                        Le : <b className="text-foreground">{formatDate(app.reviewedAt)}</b>
+                        Le : <b className="text-foreground">{formatShortDate(app.reviewedAt)}</b>
                       </span>
                     </div>
                   )}

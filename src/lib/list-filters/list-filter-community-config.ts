@@ -1,4 +1,4 @@
-import type { AdminListFilterConfig } from "./list-filter-types";
+import type { AdminListFilterConfig } from "../admin/list-filter-types";
 import {
   COMMUNITY_REPORT_LEVEL_OPTIONS,
   COMMUNITY_REPORT_REASON_OPTIONS,
@@ -14,7 +14,7 @@ import {
   TRAINING_REVIEW_SORT_OPTIONS,
   TRAINING_SESSION_MODALITY_OPTIONS,
   TRAINING_SESSION_STATUS_OPTIONS,
-} from "./list-filter-options";
+} from "../admin/list-filter-options";
 
 export const communityListFilterConfigs: Record<string, AdminListFilterConfig> = {
   "/notifications": {

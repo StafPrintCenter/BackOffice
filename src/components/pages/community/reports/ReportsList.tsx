@@ -7,7 +7,7 @@ import {
   getAdminListPage,
   getAdminListString,
   useAdminListFilters,
-} from "@/lib/admin/list-filters";
+} from "@/lib/filters/list";
 import {
   REPORT_LEVEL_LABELS,
   REPORT_STATUS_LABELS,

@@ -7,7 +7,7 @@ import {
   getAdminListPage,
   getAdminListString,
   useAdminListFilters,
-} from "@/lib/admin/list-filters";
+} from "@/lib/filters/list";
 import {
   MODALITY_LABELS,
   SESSION_STATUS_LABELS,

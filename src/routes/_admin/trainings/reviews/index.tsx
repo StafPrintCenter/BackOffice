@@ -71,7 +71,7 @@ import {
   getAdminListPage,
   getAdminListString,
   useAdminListFilters,
-} from "@/lib/admin/list-filters";
+} from "@/lib/filters/list";
 
 export const Route = createFileRoute("/_admin/trainings/reviews/")({
   head: () => ({

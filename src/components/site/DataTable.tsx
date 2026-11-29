@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { EmptyState } from "@/components/site/States";
-import { useAdminListFilters } from "@/lib/admin/list-filters";
+import { useAdminListFilters } from "@/lib/filters/list";
 import { AdminListSearch } from "@/components/site/AdminListSearch";
 import type { AdminListFilterOption } from "@/lib/filters/types";
 

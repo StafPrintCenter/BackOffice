@@ -5,7 +5,7 @@ import {
   getAdminListPage,
   getAdminListString,
   useAdminListFilters,
-} from "@/lib/admin/list-filters";
+} from "@/lib/filters/list";
 import { Pager, ReviewRequestCard } from ".";
 
 export function ReviewRequestsTab({ trainingId }: { trainingId?: string }) {

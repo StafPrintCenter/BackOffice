@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { adminFetch } from "@/lib/api/resolve-url";
 import { parseApiError } from "@/lib/api/error";
-import { useAdminListFilters } from "@/lib/admin/list-filters";
+import { useAdminListFilters } from "@/lib/filters/list";
 import type {
   APIPaymentDetailResponse, APIPaymentListItem, APIPaymentsSummary,
   CreatePaymentPayload, PaymentsListParams,

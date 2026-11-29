@@ -6,7 +6,7 @@ import {
   getAdminListBoolean,
   getAdminListPage,
   getAdminListString,
-} from "@/lib/admin/list-filters";
+} from "@/lib/filters/list";
 import {
   AUTHOR_ROLE_LABELS,
   POST_SORT_LABELS,

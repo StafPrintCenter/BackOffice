@@ -12,7 +12,7 @@ import { PaymentStatusBadge } from "@/components/pages/trainings/enrollments/Bad
 import { formatFcfa } from "@/data/trainingEnrollments";
 import { formatPaymentDate, APIPaymentListItem, PAYMENT_METHODS } from "@/data/trainingPayments";
 import { useTrainingPaymentsList } from "@/stores/useTrainingPaymentsStore";
-import { useAdminListFilters } from "@/lib/admin/list-filters";
+import { useAdminListFilters } from "@/lib/filters/list";
 import { SITE } from "@/data/site";
 
 export const Route = createFileRoute("/_admin/trainings/payments/")({

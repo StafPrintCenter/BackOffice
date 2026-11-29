@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/site";
 import { getApiErrorMessage } from "@/lib/api/error";
 import type { FedaPayListItem, FedaPayResource } from "@/data/fedapayPayments";
 import { useFedaPayExplorerList } from "@/stores/useFedaPayExplorerStore";
-import { getAdminListPage, useAdminListFilters } from "@/lib/admin/list-filters";
+import { getAdminListPage, useAdminListFilters } from "@/lib/filters/list";
 
 type Column<T> = {
   key: string;

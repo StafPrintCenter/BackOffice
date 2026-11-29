@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/error";
 import { z } from "zod";
@@ -7,8 +7,8 @@ import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogFo
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { useCreateAdminArticle } from "@/stores";
-import type { AdminArticlePayload } from "@/data/articles";
+import { useCreateAdminArticle, useUpdateAdminArticle } from "@/stores";
+import type { AdminArticlePayload, APIAdminArticleDetail } from "@/data/articles";
 
 const schema = z.object({
   title: z.string().trim().min(2, "Titre trop court").max(150),
@@ -38,18 +38,30 @@ interface ArticleCreateModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   categories: Array<{ id: string; name: string }>;
+  article?: APIAdminArticleDetail;
 }
 
-export function ArticleCreateModal({ open, onOpenChange, categories }: ArticleCreateModalProps) {
+export function ArticleCreateModal({ open, onOpenChange, categories, article }: ArticleCreateModalProps) {
   const createMutation = useCreateAdminArticle();
+  const updateMutation = useUpdateAdminArticle();
   const [form, setForm] = useState<FormValues>(emptyForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  useEffect(() => {
+    setForm(article ? {
+      title: article.title,
+      slug: article.slug,
+      body: article.body,
+      excerpt: article.excerpt,
+      author: article.author,
+      category_id: article.categoryId,
+      cover: article.cover,
+      published_at: article.date.slice(0, 10),
+    } : emptyForm);
+    setErrors({});
+  }, [article, open]);
+
   const handleOpenChange = (v: boolean) => {
-    if (v) {
-      setForm(emptyForm);
-      setErrors({});
-    }
     onOpenChange(v);
   };
 
@@ -63,7 +75,22 @@ export function ArticleCreateModal({ open, onOpenChange, categories }: ArticleCr
       setErrors(errs);
       return;
     }
-    createMutation.mutate(parsed.data as AdminArticlePayload, {
+    const payload = parsed.data as AdminArticlePayload;
+    if (article) {
+      updateMutation.mutate(
+        { id: article.id, payload },
+        {
+          onSuccess: () => {
+            toast.success("Article modifié");
+            onOpenChange(false);
+          },
+          onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de la modification")),
+        },
+      );
+      return;
+    }
+
+    createMutation.mutate(payload, {
       onSuccess: () => {
         toast.success("Article créé");
         onOpenChange(false);
@@ -76,7 +103,7 @@ export function ArticleCreateModal({ open, onOpenChange, categories }: ArticleCr
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Nouvel article</DialogTitle>
+          <DialogTitle>{article ? "Modifier l'article" : "Nouvel article"}</DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -143,8 +170,8 @@ export function ArticleCreateModal({ open, onOpenChange, categories }: ArticleCr
           <DialogClose asChild>
             <Button variant="outline">Annuler</Button>
           </DialogClose>
-          <Button onClick={submit} disabled={createMutation.isPending}>
-            Créer
+          <Button onClick={submit} disabled={createMutation.isPending || updateMutation.isPending}>
+            {article ? "Enregistrer" : "Créer"}
           </Button>
         </DialogFooter>
       </DialogContent>

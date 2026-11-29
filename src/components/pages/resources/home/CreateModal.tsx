@@ -5,15 +5,11 @@ import { Button } from "@/components/ui/button";
 import { ResourceFormFields, EMPTY_RESOURCE_FORM, type ResourceFormValues } from "./FormFields";
 import { adminResourcePayloadSchema } from "@/data/resources";
 import type { AdminResourcePayload, APIAdminResource } from "@/data/resources";
-import {
-  useAdminResourceDetail,
-  useCreateAdminResource,
-  useUpdateAdminResource,
-} from "@/stores/useResourcesStore";
+import { useCreateAdminResource, useUpdateAdminResource } from "@/stores/useResourcesStore";
 
 interface ResourceCreateModalProps {
   open: boolean;
-  resourceId?: string;
+  resource?: APIAdminResource;
   onOpenChange: (open: boolean) => void;
 }
 
@@ -61,17 +57,16 @@ function resourceToForm(resource: APIAdminResource): ResourceFormValues {
   };
 }
 
-export function ResourceCreateModal({ open, resourceId, onOpenChange }: ResourceCreateModalProps) {
+export function ResourceCreateModal({ open, resource, onOpenChange }: ResourceCreateModalProps) {
   const createMutation = useCreateAdminResource();
   const updateMutation = useUpdateAdminResource();
-  const { item: resource, isLoading: isLoadingResource, isError } = useAdminResourceDetail(resourceId);
   const [form, setForm] = useState<ResourceFormValues>(EMPTY_RESOURCE_FORM);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     setForm(resource ? resourceToForm(resource) : EMPTY_RESOURCE_FORM);
     setErrors({});
-  }, [open, resource, resourceId]);
+  }, [open, resource]);
 
   const submit = () => {
     const payload = toPayload(form);
@@ -82,7 +77,7 @@ export function ResourceCreateModal({ open, resourceId, onOpenChange }: Resource
         nextErrors[String(issue.path[0])] = issue.message;
       });
     }
-    if (!resourceId && !form.file) {
+    if (!resource && !form.file) {
       nextErrors.file = "Le fichier est requis.";
     }
     if (!parsed.success || Object.keys(nextErrors).length > 0) {
@@ -93,14 +88,14 @@ export function ResourceCreateModal({ open, resourceId, onOpenChange }: Resource
     setErrors({});
     const callbacks = {
       onSuccess: () => {
-        toast.success(resourceId ? "Ressource modifiée" : "Ressource créée");
+        toast.success(resource ? "Ressource modifiée" : "Ressource créée");
         onOpenChange(false);
       },
       onError: (error: Error) =>
         toast.error(error instanceof Error ? error.message : "Erreur lors de l'enregistrement"),
     };
-    if (resourceId) {
-      updateMutation.mutate({ id: resourceId, payload: parsed.data }, callbacks);
+    if (resource) {
+      updateMutation.mutate({ id: resource.id, payload: parsed.data }, callbacks);
     } else {
       createMutation.mutate(parsed.data, callbacks);
     }
@@ -109,36 +104,21 @@ export function ResourceCreateModal({ open, resourceId, onOpenChange }: Resource
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
-        <DialogHeader><DialogTitle>{resourceId ? "Modifier la ressource" : "Nouvelle ressource"}</DialogTitle></DialogHeader>
-        {resourceId && isLoadingResource ? (
-          <div className="py-12 text-center text-sm text-muted-foreground">Chargement de la ressource...</div>
-        ) : resourceId && (isError || !resource) ? (
-          <div className="py-12 text-center text-sm text-destructive">
-            Impossible de charger les détails de cette ressource.
-          </div>
-        ) : (
-          <ResourceFormFields
-            form={form}
-            onChange={setForm}
-            errors={errors}
-            fileRequired={!resourceId}
-            currentFileName={resource?.downloadFileName}
-            disabled={createMutation.isPending || updateMutation.isPending}
-          />
-        )}
+        <DialogHeader><DialogTitle>{resource ? "Modifier la ressource" : "Nouvelle ressource"}</DialogTitle></DialogHeader>
+        <ResourceFormFields
+          form={form}
+          onChange={setForm}
+          errors={errors}
+          fileRequired={!resource}
+          currentFileName={resource?.downloadFileName}
+          disabled={createMutation.isPending || updateMutation.isPending}
+        />
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Annuler</Button>
-          <Button
-            onClick={submit}
-            disabled={
-              createMutation.isPending ||
-              updateMutation.isPending ||
-              (Boolean(resourceId) && (isLoadingResource || isError || !resource))
-            }
-          >
+          <Button onClick={submit} disabled={createMutation.isPending || updateMutation.isPending}>
             {createMutation.isPending || updateMutation.isPending
               ? "Enregistrement..."
-              : resourceId ? "Enregistrer" : "Créer"}
+              : resource ? "Enregistrer" : "Créer"}
           </Button>
         </DialogFooter>
       </DialogContent>

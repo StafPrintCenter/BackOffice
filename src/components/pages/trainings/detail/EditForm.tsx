@@ -8,17 +8,18 @@ interface Props {
   form: AdminTrainingPayload;
   setForm: (f: AdminTrainingPayload) => void;
   themes: { id: string; name: string }[];
+  className?: string;
 }
 
 function Field({ label, className, children }: { label: string; className?: string; children: React.ReactNode }) {
   return <div className={className}><Label>{label}</Label>{children}</div>;
 }
 
-export function TrainingDetailEditForm({ form, setForm, themes }: Props) {
+export function TrainingDetailEditForm({ form, setForm, themes, className }: Props) {
   const set = <K extends keyof AdminTrainingPayload>(k: K, v: AdminTrainingPayload[K]) => setForm({ ...form, [k]: v });
 
   return (
-    <div className="max-w-4xl space-y-4 rounded-2xl border bg-card p-6">
+    <div className={className ?? "max-w-4xl space-y-4 rounded-2xl border bg-card p-6"}>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Titre" className="sm:col-span-2"><Input value={form.title} onChange={(e) => set("title", e.target.value)} /></Field>
         <Field label="Thème">

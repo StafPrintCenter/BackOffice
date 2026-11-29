@@ -9,7 +9,7 @@ interface ResourceDetailHeaderProps {
   onBack: () => void;
   onCancel: () => void;
   onSave: () => void;
-  onStartEdit: () => void;
+  onEdit: () => void;
   onDelete: () => void;
   onToggleVisibility: () => void;
 }
@@ -22,7 +22,7 @@ export function ResourceDetailHeader({
   onBack,
   onCancel,
   onSave,
-  onStartEdit,
+  onEdit,
   onDelete,
   onToggleVisibility,
 }: ResourceDetailHeaderProps) {
@@ -39,7 +39,7 @@ export function ResourceDetailHeader({
           </>
         ) : (
           <>
-            <Button variant="outline" size="sm" onClick={onStartEdit}><Pencil className="mr-1 h-4 w-4" /> Modifier</Button>
+            <Button variant="outline" size="sm" onClick={onEdit}><Pencil className="mr-1 h-4 w-4" /> Modifier</Button>
             <Button
               variant={isActive ? "outline" : "default"}
               size="sm"

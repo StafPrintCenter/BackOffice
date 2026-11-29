@@ -36,6 +36,11 @@ function FedaPayCustomers() {
           params: { id: String(customer.id) },
         })
       }
+      searchText={(customer) =>
+        [customer.firstname, customer.lastname, customer.email, customer.phoneNumber]
+          .filter(Boolean)
+          .join(" ")
+      }
       columns={[
         {
           key: "id",

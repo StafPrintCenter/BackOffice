@@ -1,0 +1,146 @@
+import type { AdminListFilterConfig } from "./list-filter-types";
+import {
+  ANNOUNCEMENT_TYPE_OPTIONS,
+  ARTICLE_SORT_OPTIONS,
+  CATEGORY_CONTEXT_OPTIONS,
+  NEWSLETTER_SOURCE_OPTIONS,
+  NEWSLETTER_STATUS_OPTIONS,
+  RESOURCE_CATEGORY_OPTIONS,
+  SERVICE_CATEGORY_OPTIONS,
+  SHORTLINK_CATEGORY_OPTIONS,
+  SORT_DIRECTION_OPTIONS,
+  TRAINING_LEVEL_OPTIONS,
+} from "./list-filter-options";
+
+export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
+  "/announces": {
+    resourceKey: "announcements",
+    fields: [
+      { name: "type", label: "Type", type: "select", options: ANNOUNCEMENT_TYPE_OPTIONS },
+      { name: "is_enabled", label: "Activée", type: "boolean" },
+      { name: "query", label: "Recherche", placeholder: "Titre ou contenu…" },
+    ],
+  },
+  "/articles": {
+    resourceKey: "articles",
+    fields: [
+      {
+        name: "category",
+        label: "Catégorie",
+        type: "select",
+      },
+      { name: "sortBy", label: "Trier par", type: "select", options: ARTICLE_SORT_OPTIONS },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
+      { name: "query", label: "Recherche", placeholder: "Titre, extrait ou auteur…" },
+    ],
+  },
+  "/articlefeedback/unique": {
+    resourceKey: "article-feedback",
+    fields: [
+      { name: "article_key", label: "Article" },
+      { name: "vote", label: "Vote" },
+      { name: "query", label: "Recherche" },
+    ],
+  },
+  "/articlefeedback/group": {
+    resourceKey: "article-feedback-groups",
+    queryKey: ["article-feedback-groups", "admin-list"],
+    fields: [{ name: "query", label: "Recherche", placeholder: "Clé d'article…" }],
+  },
+  "/categories": {
+    resourceKey: "categories",
+    fields: [
+      {
+        name: "context",
+        label: "Contexte",
+        type: "select",
+        allLabel: "Tous les contextes",
+        options: CATEGORY_CONTEXT_OPTIONS,
+      },
+      { name: "query", label: "Recherche", placeholder: "Nom de catégorie…" },
+    ],
+  },
+  "/faqs": {
+    resourceKey: "faqs",
+    fields: [
+      { name: "category", label: "Catégorie", type: "select" },
+      { name: "query", label: "Recherche", placeholder: "Question ou réponse…" },
+    ],
+  },
+  "/newsletter/subscribers": {
+    resourceKey: "newsletter-subscribers",
+    fields: [
+      { name: "source", label: "Source", type: "select", options: NEWSLETTER_SOURCE_OPTIONS },
+      { name: "status", label: "Statut", type: "select", options: NEWSLETTER_STATUS_OPTIONS },
+      { name: "category", label: "Catégorie", type: "select" },
+      { name: "query", label: "Recherche", placeholder: "Nom ou email…" },
+    ],
+  },
+  "/newsletter/campaigns": {
+    resourceKey: "newsletter-campaigns",
+    defaultPerPage: 10,
+    fields: [],
+  },
+  "/ressources": {
+    resourceKey: "resources",
+    fields: [
+      { name: "category", label: "Catégorie", type: "select", options: RESOURCE_CATEGORY_OPTIONS },
+      { name: "isActive", label: "Actif", type: "boolean" },
+      { name: "query", label: "Recherche" },
+    ],
+  },
+  "/services": {
+    resourceKey: "services",
+    fields: [
+      { name: "category", label: "Catégorie", type: "select", options: SERVICE_CATEGORY_OPTIONS },
+      {
+        name: "sortBy",
+        label: "Trier par",
+        type: "select",
+        options: [
+          { value: "default", label: "Par défaut" },
+          { value: "alpha", label: "Alphabétique" },
+          { value: "featured", label: "Mis en avant" },
+        ],
+      },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
+      { name: "query", label: "Recherche", placeholder: "Titre ou description…" },
+    ],
+  },
+  "/shortlinks": {
+    resourceKey: "shortlinks",
+    fields: [
+      { name: "category", label: "Catégorie", type: "select", options: SHORTLINK_CATEGORY_OPTIONS },
+      {
+        name: "sortBy",
+        label: "Trier par",
+        type: "select",
+        options: [
+          { value: "default", label: "Par défaut" },
+          { value: "clicks", label: "Nombre de clics" },
+          { value: "alpha", label: "Alphabétique" },
+        ],
+      },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
+      { name: "query", label: "Recherche" },
+    ],
+  },
+  "/trainings/catalogs": {
+    resourceKey: "trainings",
+    fields: [
+      {
+        name: "category",
+        label: "Thème",
+        type: "select",
+      },
+      { name: "level", label: "Niveau", type: "select", options: TRAINING_LEVEL_OPTIONS },
+      { name: "has_seat_limit", label: "Places limitées", type: "boolean" },
+      { name: "availableOnly", label: "Places disponibles", type: "boolean" },
+      { name: "query", label: "Recherche", placeholder: "Titre ou description…" },
+    ],
+  },
+  "/testimonials": {
+    resourceKey: "testimonials",
+    fields: [{ name: "query", label: "Recherche" }],
+  },
+};

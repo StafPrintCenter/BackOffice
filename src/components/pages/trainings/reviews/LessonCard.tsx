@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { getContentCreator, getContentStatusBadgeClass, getContentStatusLabel, getLessonKindIcon, LESSON_KIND_LABELS } from "@/data/trainingModules";
 import type { ContentReviewDecision, PendingReviewLesson } from "@/data/contentReviews";
 import type { ReviewTarget } from "./DecisionDialog";
-import { formatReviewDate } from "@/lib/formatDate";
+import { formatShortDate } from "@/lib/formatDate";
 
 type Props = {
   lesson: PendingReviewLesson;
@@ -32,7 +32,7 @@ export function ReviewLessonCard({ lesson, onReview }: Props) {
             <span>· Ordre {lesson.sortOrder}</span>
             {lesson.durationMinutes != null && <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> {lesson.durationMinutes} min</span>}
             {creator && <span>Soumise par {creator.label} ({creator.role === "admin" ? "Admin" : "Instructeur"})</span>}
-            <span className="inline-flex items-center gap-1"><Calendar className="h-3 w-3" /> {formatReviewDate(lesson.createdAt)}</span>
+            <span className="inline-flex items-center gap-1"><Calendar className="h-3 w-3" /> {formatShortDate(lesson.createdAt)}</span>
           </div>
         </div>
         {lesson.status === "pending_review" && (
@@ -59,7 +59,7 @@ export function ReviewLessonCard({ lesson, onReview }: Props) {
                 {quiz.passScore != null && <span className="inline-flex items-center gap-1"><Award className="h-3 w-3" /> Score requis : {quiz.passScore}%</span>}
                 {quiz.maxAttempts != null && <span>{quiz.maxAttempts} tentative(s) max</span>}
                 {quizCreator && <span>Créé par {quizCreator.label}</span>}
-                <span className="inline-flex items-center gap-1"><Calendar className="h-3 w-3" /> {formatReviewDate(quiz.createdAt)}</span>
+                <span className="inline-flex items-center gap-1"><Calendar className="h-3 w-3" /> {formatShortDate(quiz.createdAt)}</span>
               </div>
             </div>
             {quiz.status === "pending_review" && (

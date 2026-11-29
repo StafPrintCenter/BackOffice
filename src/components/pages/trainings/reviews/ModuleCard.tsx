@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { getContentCreator, getContentStatusBadgeClass, getContentStatusLabel } from "@/data/trainingModules";
 import type { ContentReviewDecision, PendingReviewModule } from "@/data/contentReviews";
 import type { ReviewTarget } from "./DecisionDialog";
-import { formatReviewDate } from "@/lib/formatDate";
+import { formatShortDate } from "@/lib/formatDate";
 import { ReviewLessonCard } from "./LessonCard";
 
 export function ReviewModuleCard({
@@ -33,7 +33,7 @@ export function ReviewModuleCard({
           <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground pl-6">
             <span>{module.lessons.length} leçon{module.lessons.length !== 1 ? "s" : ""} · Ordre {module.sortOrder}</span>
             {creator && <span>Soumis par {creator.label} ({creator.role === "admin" ? "Admin" : "Instructeur"})</span>}
-            <span className="inline-flex items-center gap-1"><Calendar className="h-3 w-3" /> {formatReviewDate(module.createdAt)}</span>
+            <span className="inline-flex items-center gap-1"><Calendar className="h-3 w-3" /> {formatShortDate(module.createdAt)}</span>
           </div>
         </div>
         {module.status === "pending_review" && (

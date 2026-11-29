@@ -23,6 +23,3 @@ export function toPayload(t: TrainingDetailItem): AdminTrainingPayload {
     cover_color: t.coverColor ?? "", status: t.status ?? "draft",
   };
 }
-
-export const formatAssignedAt = (d: string) => new Date(d).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
-export const formatDate = (d?: string | null) => (d ? new Date(d).toLocaleDateString("fr-FR") : "-");

@@ -12,7 +12,7 @@ import { useTrainingInstructorsList, useAssignAdminTrainingInstructor, useRemove
 import { useAdminInstructorsList } from "@/stores/useInstructorsStore";
 import { TRAINING_INSTRUCTOR_ROLE_LABELS } from "@/data/trainingInstructors";
 import type { TrainingInstructorRole } from "@/data/trainingInstructors";
-import { formatAssignedAt } from "./form";
+import { formatShortDate } from "@/lib/formatDate";
 
 export function TrainingDetailInstructorsSection({ trainingId, mainColor }: { trainingId: string; mainColor: string }) {
   const { assignments, isLoading } = useTrainingInstructorsList(trainingId);
@@ -55,7 +55,7 @@ export function TrainingDetailInstructorsSection({ trainingId, mainColor }: { tr
                       {a.instructorIsBlocked && <span className="inline-flex shrink-0 items-center rounded-full bg-destructive/10 px-2 py-0.5 text-[10px] font-medium text-destructive">Bloqué</span>}
                     </div>
                     <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground"><Mail className="h-3 w-3" /> {a.instructorEmail}</div>
-                    <div className="mt-0.5 text-[11px] text-muted-foreground/70">Assigné le {formatAssignedAt(a.assignedAt)} par {a.assignedBy}</div>
+                    <div className="mt-0.5 text-[11px] text-muted-foreground/70">Assigné le {formatShortDate(a.assignedAt)} par {a.assignedBy}</div>
                   </div>
                   <Button type="button" variant="ghost" size="sm" className="shrink-0 text-destructive hover:bg-destructive/10"
                     onClick={(e) => { e.preventDefault(); e.stopPropagation(); setToRemove(a.assignmentId); }}>

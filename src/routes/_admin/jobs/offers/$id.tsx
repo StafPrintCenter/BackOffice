@@ -13,6 +13,7 @@ import type { AdminJobOfferUpdatePayload, APIAdminJobOffer, JobOfferWorkMode, Jo
 import { JOB_OFFER_CONTRACT_LABELS, JOB_OFFER_WORK_MODE_LABELS, JOB_EDUCATION_LEVEL_LABELS, JOB_OFFER_STATUS_LABELS, getJobOfferStatusBadge, } from "@/data/jobOffers";
 import { JOB_APPLICATION_STATUS_LABELS, getJobApplicationStatusBadge } from "@/data/jobApplications";
 import { SITE } from "@/data/site";
+import { formatShortDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/jobs/offers/$id")({
   head: () => ({
@@ -50,11 +51,6 @@ function toEditForm(o: APIAdminJobOffer): EditForm {
     educationLevel: o.educationLevel ?? "",
     expiresAt: o.expiresAt ? o.expiresAt.slice(0, 16) : "",
   };
-}
-
-function formatDate(dateStr?: string | null): string {
-  if (!dateStr) return "-";
-  return new Date(dateStr).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
 }
 
 function JobOfferDetail() {
@@ -439,21 +435,21 @@ function JobOfferDetail() {
                 <div className="border-t pt-3 space-y-2.5 text-xs text-muted-foreground">
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Créée le :</span>
-                    <span className="font-medium text-foreground">{formatDate(offer.createdAt)}</span>
+                    <span className="font-medium text-foreground">{formatShortDate(offer.createdAt)}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> Modifiée le :</span>
-                    <span className="font-medium text-foreground">{formatDate(offer.updatedAt)}</span>
+                    <span className="font-medium text-foreground">{formatShortDate(offer.updatedAt)}</span>
                   </div>
                   {offer.publishedAt && (
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5" /> Publiée le :</span>
-                      <span className="font-medium text-foreground">{formatDate(offer.publishedAt)}</span>
+                      <span className="font-medium text-foreground">{formatShortDate(offer.publishedAt)}</span>
                     </div>
                   )}
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Expire le :</span>
-                    <span className="font-medium text-foreground">{formatDate(offer.expiresAt)}</span>
+                    <span className="font-medium text-foreground">{formatShortDate(offer.expiresAt)}</span>
                   </div>
                 </div>
               </div>

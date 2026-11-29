@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { SITE } from "@/data/site";
 import { resolveStorageUrl } from "@/lib/api/file";
-import { UserAvatar } from "@/components/site/UserAvatar";
+import { formatFullDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/profile")({
   head: () => ({
@@ -40,17 +40,7 @@ function ProfilePage() {
     "Administrateur";
   const photoUrl = resolveStorageUrl(user?.photo);
 
-  const formatDate = (value?: string | null) => {
-    if (!value) return "Non renseigné";
-    const date = new Date(value);
-    return Number.isNaN(date.getTime())
-      ? "Non renseigné"
-      : date.toLocaleDateString("fr-FR", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      });
-  };
+
 
   const handleLogout = async () => {
     try {
@@ -111,7 +101,7 @@ function ProfilePage() {
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5 text-primary" />
-                    Inscrit le {formatDate(user?.created_at)}
+                    Inscrit le {formatFullDate(user?.created_at)}
                   </span>
                 </div>
               </div>
@@ -205,7 +195,7 @@ function ProfilePage() {
                   <div className="flex items-center gap-1 font-semibold">
                     <ShieldAlert className="h-3.5 w-3.5" /> Compte restreint
                   </div>
-                  <div>Bloqué le {formatDate(user.blocked_at)}</div>
+                  <div>Bloqué le {formatFullDate(user.blocked_at)}</div>
                   {user.blocked_reason && <div>Motif : {user.blocked_reason}</div>}
                 </div>
               )}
@@ -218,10 +208,10 @@ function ProfilePage() {
               <h3 className="font-display text-sm font-semibold">Dates système</h3>
             </div>
             <div className="space-y-3 text-xs text-muted-foreground">
-              <DateRow label="Date d'inscription" value={formatDate(user?.created_at)} />
-              <DateRow label="Dernière mise à jour" value={formatDate(user?.updated_at)} />
+              <DateRow label="Date d'inscription" value={formatFullDate(user?.created_at)} />
+              <DateRow label="Dernière mise à jour" value={formatFullDate(user?.updated_at)} />
               {user?.accepted_at && (
-                <DateRow label="Invitation acceptée" value={formatDate(user.accepted_at)} />
+                <DateRow label="Invitation acceptée" value={formatFullDate(user.accepted_at)} />
               )}
             </div>
           </section>

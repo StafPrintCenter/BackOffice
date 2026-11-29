@@ -1,6 +1,7 @@
 import { Award, CalendarClock, ListChecks, PercentCircle, Palette, Users, Wallet } from "lucide-react";
 import { getTrainingEnrollmentStatusBadge } from "@/data/trainings";
-import { formatDate, type TrainingDetailItem } from "./form";
+import type { TrainingDetailItem } from "./form";
+import { formatShortDate } from "@/lib/formatDate";
 
 export function TrainingDetailSidebar({ training, mainColor }: { training: TrainingDetailItem; mainColor: string }) {
   const badge = getTrainingEnrollmentStatusBadge(training.enrollmentStatus);
@@ -35,9 +36,9 @@ export function TrainingDetailSidebar({ training, mainColor }: { training: Train
         </div>
 
         <div className="mt-4 space-y-1.5 border-t pt-4 text-xs text-muted-foreground">
-          <div>Inscriptions jusqu'au : {formatDate(training.registrationDeadline)}</div>
-          <div>Début : {formatDate(training.startDate)}</div>
-          <div>Fin : {formatDate(training.endDate)}</div>
+          <div>Inscriptions jusqu'au : {formatShortDate(training.registrationDeadline)}</div>
+          <div>Début : {formatShortDate(training.startDate)}</div>
+          <div>Fin : {formatShortDate(training.endDate)}</div>
           <div>Liste d'attente : {training.waitingListEnabled ? "Activée" : "Désactivée"}</div>
         </div>
 

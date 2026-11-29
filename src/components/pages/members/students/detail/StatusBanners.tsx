@@ -1,12 +1,9 @@
 import { AlertTriangle, MailCheck } from "lucide-react";
 import type { APIAdminStudentDetail } from "@/data/students";
+import { formatShortDate } from "@/lib/formatDate";
 
 interface StudentStatusBannersProps {
   student: APIAdminStudentDetail;
-}
-
-function formatDate(date: string | null) {
-  return date ? new Date(date).toLocaleString("fr-FR") : "-";
 }
 
 export function StudentStatusBanners({ student }: StudentStatusBannersProps) {
@@ -18,7 +15,7 @@ export function StudentStatusBanners({ student }: StudentStatusBannersProps) {
           <div className="text-sm">
             <p className="font-semibold">Ce compte apprenant est actuellement bloqué.</p>
             <p className="mt-0.5 text-xs text-destructive/80">
-              Bloqué le {formatDate(student.blockedAt)}.
+              Bloqué le {formatShortDate(student.blockedAt)}.
               {student.blockedReason && ` Motif : "${student.blockedReason}"`}
             </p>
           </div>

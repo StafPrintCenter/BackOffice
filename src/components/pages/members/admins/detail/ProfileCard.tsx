@@ -97,14 +97,14 @@ export function AdminProfileCard({ admin }: AdminProfileCardProps) {
             <AdminInfoItem
               icon={<CalendarArrowUp className="h-5 w-5" />}
               label="Invité le"
-              value={formatDateTime(admin.invitedAt)}
+              value={formatShortDateTime(admin.invitedAt)}
             />
           )}
           {admin.invitationRevokedAt && (
             <AdminInfoItem
               icon={<XCircle className="h-5 w-5 text-destructive" />}
               label="Invitation révoquée le"
-              value={formatDateTime(admin.invitationRevokedAt)}
+              value={formatShortDateTime(admin.invitationRevokedAt)}
               destructive
             />
           )}
@@ -112,13 +112,13 @@ export function AdminProfileCard({ admin }: AdminProfileCardProps) {
             <AdminInfoItem
               icon={<CalendarArrowDown className="h-5 w-5" />}
               label="Invitation acceptée le"
-              value={formatDateTime(admin.acceptedAt)}
+              value={formatShortDateTime(admin.acceptedAt)}
             />
           )}
           <AdminInfoItem
             icon={<CalendarPlus className="h-5 w-5" />}
             label="Ajouté le"
-            value={formatDateTime(admin.createdAt)}
+            value={formatShortDateTime(admin.createdAt)}
             className="sm:col-span-2"
           />
         </div>

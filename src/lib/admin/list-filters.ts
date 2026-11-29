@@ -1,5 +1,5 @@
 import { useLocation, useNavigate, useSearch } from "@tanstack/react-router";
-import { getAdminListFilterConfig } from "./list-filter-config";
+import { getAdminListFilterConfig } from "../filters/list-filter-config";
 import type { AdminListFilterValue } from "./list-filter-types";
 
 export type {
@@ -69,9 +69,9 @@ export function useAdminListFilters(resourceKey?: string) {
           page: changes.page ?? 1,
           ...(supportsPagination
             ? {
-                [pageSizeParam]:
-                  changes[pageSizeParam] ?? search[pageSizeParam] ?? config?.defaultPerPage ?? 10,
-              }
+              [pageSizeParam]:
+                changes[pageSizeParam] ?? search[pageSizeParam] ?? config?.defaultPerPage ?? 10,
+            }
             : {}),
         };
         for (const [key, value] of Object.entries(changes)) {

@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { adminFetch } from "@/lib/api/resolve-url";
 import { parseApiError } from "@/lib/api/error";
+import { useAdminListFilters } from "@/lib/admin/list-filters";
 import type {
   APIPaymentDetailResponse, APIPaymentListItem, APIPaymentsSummary,
   CreatePaymentPayload, PaymentsListParams,
@@ -13,15 +14,22 @@ async function ensureOk(response: Response, fallback: string): Promise<void> {
 }
 
 export function useTrainingPaymentsList(params: PaymentsListParams = {}) {
+  const { params: searchParams } = useAdminListFilters("training-payments");
+  const listParams = { ...params, ...searchParams };
   const q = useQuery({
-    queryKey: ["trainings", "payments", "list", params],
+    queryKey: ["trainings", "payments", "list", listParams],
     staleTime: 15_000,
     queryFn: async () => {
       const qp = new URLSearchParams();
-      for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") qp.append(k, String(v));
+      for (const [k, v] of Object.entries(listParams))
+        if (v !== undefined && v !== "") qp.append(k, String(v));
       const response = await adminFetch(`/api/admin/trainings/payments/list?${qp.toString()}`);
       await ensureOk(response, "Erreur lors du chargement des paiements.");
-      return (await response.json()) as { data: APIPaymentListItem[]; summary: APIPaymentsSummary; meta: Meta };
+      return (await response.json()) as {
+        data: APIPaymentListItem[];
+        summary: APIPaymentsSummary;
+        meta: Meta;
+      };
     },
   });
   return {
@@ -51,14 +59,23 @@ export function useTrainingPaymentDetail(id: string | undefined) {
 export function useCreateTrainingPayment() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ enrollmentId, payload }: { enrollmentId: string; payload: CreatePaymentPayload }) => {
+    mutationFn: async ({
+      enrollmentId,
+      payload,
+    }: {
+      enrollmentId: string;
+      payload: CreatePaymentPayload;
+    }) => {
       const fd = new FormData();
       fd.append("amount", String(payload.amount));
       fd.append("method", payload.method);
       if (payload.reference) fd.append("reference", payload.reference);
       fd.append("paid_at", payload.paid_at);
 
-      const response = await adminFetch(`/api/admin/trainings/${enrollmentId}/payments/create`, { method: "POST", body: fd });
+      const response = await adminFetch(`/api/admin/trainings/${enrollmentId}/payments/create`, {
+        method: "POST",
+        body: fd,
+      });
       await ensureOk(response, "Impossible d'enregistrer le paiement.");
       return response.json().catch(() => null);
     },

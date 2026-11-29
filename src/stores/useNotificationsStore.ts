@@ -2,20 +2,33 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { adminFetch } from "@/lib/api/resolve-url";
 import { parseApiError } from "@/lib/api/error";
 import type {
-  APINotificationDetail, APINotificationListItem, APINotificationPreference,
-  APINotificationsMeta, DeliveryMode, NotificationCategory, NotificationAction, APICleanupSettings
+  APINotificationDetail,
+  APINotificationListItem,
+  APINotificationPreference,
+  APINotificationsMeta,
+  DeliveryMode,
+  NotificationCategory,
+  NotificationAction,
+  APICleanupSettings,
 } from "@/data/notifications";
 
 async function ensureOk(response: Response, fallback: string): Promise<void> {
   if (!response.ok) throw await parseApiError(response, fallback);
 }
 
-export interface NotificationsListParams { page?: number; perPage?: number }
+export interface NotificationsListParams {
+  page?: number;
+  perPage?: number;
+  category?: NotificationCategory;
+  unreadOnly?: boolean;
+}
 
 async function fetchList(params: NotificationsListParams) {
   const qp = new URLSearchParams();
   if (params.page) qp.append("page", String(params.page));
   if (params.perPage) qp.append("perPage", String(params.perPage));
+  if (params.category) qp.append("category", params.category);
+  if (params.unreadOnly) qp.append("unreadOnly", "true");
   const response = await adminFetch(`/api/notifications/manage/list?${qp.toString()}`);
   await ensureOk(response, "Erreur lors du chargement des notifications.");
   return (await response.json()) as { data: APINotificationListItem[]; meta: APINotificationsMeta };
@@ -28,7 +41,13 @@ export function useNotificationsList(params: NotificationsListParams = {}, enabl
     enabled,
     staleTime: 15_000,
   });
-  return { items: q.data?.data ?? [], meta: q.data?.meta ?? null, isLoading: q.isLoading, isError: q.isError, refetch: q.refetch };
+  return {
+    items: q.data?.data ?? [],
+    meta: q.data?.meta ?? null,
+    isLoading: q.isLoading,
+    isError: q.isError,
+    refetch: q.refetch,
+  };
 }
 
 /** Badge : rafraîchi toutes les 60 s */
@@ -81,9 +100,14 @@ export function useMarkAsRead() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const response = await adminFetch(`/api/notifications/manage/${id}/read`, { method: "PATCH" });
+      const response = await adminFetch(`/api/notifications/manage/${id}/read`, {
+        method: "PATCH",
+      });
       await ensureOk(response, "Impossible de marquer la notification comme lue.");
-      return ((await response.json()) as { message?: string }).message ?? "Notification marquée comme lue.";
+      return (
+        ((await response.json()) as { message?: string }).message ??
+        "Notification marquée comme lue."
+      );
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["notifications"] }),
   });
@@ -95,7 +119,10 @@ export function useMarkAllAsRead() {
     mutationFn: async () => {
       const response = await adminFetch(`/api/notifications/manage/read-all`, { method: "PATCH" });
       await ensureOk(response, "Impossible de tout marquer comme lu.");
-      return ((await response.json()) as { message?: string }).message ?? "Notifications marquées comme lues.";
+      return (
+        ((await response.json()) as { message?: string }).message ??
+        "Notifications marquées comme lues."
+      );
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["notifications"] }),
   });
@@ -119,7 +146,7 @@ export interface UpdatePreferenceParams {
   deliveryMode: DeliveryMode;
   scheduleDays?: number[];
   scheduleStartTime?: string; // HH:mm
-  scheduleEndTime?: string;   // HH:mm
+  scheduleEndTime?: string; // HH:mm
 }
 
 export function useUpdatePreference() {
@@ -140,12 +167,23 @@ export function useUpdatePreference() {
 
 export function useUpdateActionPreference() {
   return useMutation({
-    mutationFn: async ({ category, action, enabled }: { category: NotificationCategory; action: NotificationAction; enabled: boolean }) => {
-      const response = await adminFetch(`/api/notifications/preferences/${category}/actions/${action}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ enabled }),
-      });
+    mutationFn: async ({
+      category,
+      action,
+      enabled,
+    }: {
+      category: NotificationCategory;
+      action: NotificationAction;
+      enabled: boolean;
+    }) => {
+      const response = await adminFetch(
+        `/api/notifications/preferences/${category}/actions/${action}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ enabled }),
+        },
+      );
       await ensureOk(response, "Impossible d'enregistrer la préférence.");
       return ((await response.json()) as { message?: string }).message ?? "Préférence mise à jour.";
     },
@@ -156,7 +194,9 @@ export function useDeleteNotification() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const response = await adminFetch(`/api/notifications/manage/${id}/delete`, { method: "DELETE" });
+      const response = await adminFetch(`/api/notifications/manage/${id}/delete`, {
+        method: "DELETE",
+      });
       await ensureOk(response, "Impossible de supprimer la notification.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["notifications"] }),
@@ -178,10 +218,15 @@ export function useBulkDeleteNotifications() {
         if (params.category) qp.append("category", params.category);
         if (params.readOnly) qp.append("readOnly", "1");
       }
-      const response = await adminFetch(`/api/notifications/manage/delete?${qp.toString()}`, { method: "DELETE" });
+      const response = await adminFetch(`/api/notifications/manage/delete?${qp.toString()}`, {
+        method: "DELETE",
+      });
       await ensureOk(response, "Impossible de supprimer les notifications.");
       const json = (await response.json()) as { message?: string; data?: { deleted: number } };
-      return { message: json.message ?? "Notifications supprimées.", deleted: json.data?.deleted ?? 0 };
+      return {
+        message: json.message ?? "Notifications supprimées.",
+        deleted: json.data?.deleted ?? 0,
+      };
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["notifications"] }),
   });

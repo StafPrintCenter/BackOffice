@@ -2,17 +2,35 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { ConfirmDelete } from "@/components/site";
-import { type NotificationCategory } from "@/data/notifications";
-import { useMarkAllAsRead, useNotificationsList, useBulkDeleteNotifications } from "@/stores/useNotificationsStore";
+import { NOTIFICATION_CATEGORIES, type NotificationCategory } from "@/data/notifications";
+import {
+  useMarkAllAsRead,
+  useNotificationsList,
+  useBulkDeleteNotifications,
+} from "@/stores/useNotificationsStore";
 import { DeleteAllDialog } from "@/components/pages/notifications/shared";
-import { NotificationsHeader, NotificationsFilterBar, NotificationsList } from "@/components/pages/notifications/home";
+import {
+  NotificationsHeader,
+  NotificationsFilterBar,
+  NotificationsList,
+} from "@/components/pages/notifications/home";
 import { SITE } from "@/data/site";
+import {
+  getAdminListBoolean,
+  getAdminListPage,
+  getAdminListString,
+  useAdminListFilters,
+} from "@/lib/admin/list-filters";
 
 export const Route = createFileRoute("/_admin/notifications/")({
   head: () => ({
     meta: [
       { title: `${SITE.tool} - Notifications | ${SITE.name}` },
-      { name: "description", content: "Consultez les notifications liées à vos formations, vos activités et vos travaux." },
+      {
+        name: "description",
+        content:
+          "Consultez les notifications liées à vos formations, vos activités et vos travaux.",
+      },
     ],
   }),
   component: NotificationsPage,
@@ -20,11 +38,20 @@ export const Route = createFileRoute("/_admin/notifications/")({
 
 function NotificationsPage() {
   const navigate = useNavigate();
-  const [page, setPage] = useState(1);
-  const [category, setCategory] = useState<NotificationCategory | "all">("all");
-  const [unreadOnly, setUnreadOnly] = useState(false);
+  const listFilters = useAdminListFilters("notifications");
+  const page = getAdminListPage(listFilters.values, "page");
+  const perPage = getAdminListPage(listFilters.values, "perPage", 20);
+  const categoryValue = getAdminListString(listFilters.values, "category");
+  const category: NotificationCategory | "all" =
+    NOTIFICATION_CATEGORIES.find((value) => value === categoryValue) ?? "all";
+  const unreadOnly = getAdminListBoolean(listFilters.values, "unreadOnly");
 
-  const { items, meta, isLoading } = useNotificationsList({ page, perPage: 20 });
+  const { items, meta, isLoading } = useNotificationsList({
+    page,
+    perPage,
+    category: category === "all" ? undefined : category,
+    unreadOnly,
+  });
   const markAll = useMarkAllAsRead();
 
   const filtered = useMemo(
@@ -45,8 +72,7 @@ function NotificationsPage() {
   const toggleSelect = (id: string) =>
     setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   const allVisibleSelected = filtered.length > 0 && filtered.every((n) => selected.includes(n.id));
-  const toggleAllVisible = () =>
-    setSelected(allVisibleSelected ? [] : filtered.map((n) => n.id));
+  const toggleAllVisible = () => setSelected(allVisibleSelected ? [] : filtered.map((n) => n.id));
 
   return (
     <div className="mx-auto max-w-4xl pb-16 space-y-6 px-4 sm:px-0">
@@ -65,9 +91,9 @@ function NotificationsPage() {
 
       <NotificationsFilterBar
         category={category}
-        setCategory={setCategory}
+        setCategory={(next) => listFilters.update({ category: next === "all" ? undefined : next })}
         unreadOnly={unreadOnly}
-        setUnreadOnly={setUnreadOnly}
+        setUnreadOnly={(value) => listFilters.update({ unreadOnly: value ? true : undefined })}
         allVisibleSelected={allVisibleSelected}
         toggleAllVisible={toggleAllVisible}
         hasFilteredItems={filtered.length > 0}
@@ -83,7 +109,11 @@ function NotificationsPage() {
         onItemClick={(id) => navigate({ to: "/notifications/$id", params: { id } })}
         meta={meta}
         page={page}
-        setPage={setPage}
+        setPage={(nextPage) =>
+          listFilters.update({
+            page: typeof nextPage === "function" ? nextPage(page) : nextPage,
+          })
+        }
       />
 
       <ConfirmDelete
@@ -109,7 +139,10 @@ function NotificationsPage() {
         open={deleteAllOpen}
         onOpenChange={setDeleteAllOpen}
         defaultCategory={category === "all" ? "" : category}
-        onDone={() => { setSelected([]); setPage(1); }}
+        onDone={() => {
+          setSelected([]);
+          listFilters.update({ page: 1 });
+        }}
       />
     </div>
   );

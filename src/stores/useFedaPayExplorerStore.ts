@@ -8,19 +8,18 @@ import type {
   FedaPayResource,
 } from "@/data/fedapayPayments";
 
-const PER_PAGE = 12;
-
 export function useFedaPayExplorerList<T extends FedaPayListItem>(
   resource: FedaPayResource,
   page: number,
+  perPage: number,
 ) {
   const query = useQuery({
-    queryKey: ["fedapay", resource, "list", page],
+    queryKey: ["fedapay", resource, "list", page, perPage],
     staleTime: 15_000,
     queryFn: async () => {
       const params = new URLSearchParams({
         page: String(page),
-        perPage: String(PER_PAGE),
+        perPage: String(perPage),
       });
       const response = await adminFetch(`/api/admin/payments/${resource}?${params}`);
       if (!response.ok) {

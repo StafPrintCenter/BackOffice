@@ -1,21 +1,77 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/error";
-import { Loader2, CheckCircle2, XCircle, Clock, Calendar, UserRoundPlus, GraduationCap, Search, ChevronLeft, ChevronRight, ShieldCheck, ShieldOff, ArrowUpDown, FolderKanban, ExternalLink, Timer, Award, FileQuestion, Wallet, Speech } from "lucide-react";
+import {
+  Loader2,
+  CheckCircle2,
+  XCircle,
+  Clock,
+  Calendar,
+  UserRoundPlus,
+  GraduationCap,
+  Search,
+  ChevronLeft,
+  ChevronRight,
+  ShieldCheck,
+  ShieldOff,
+  ArrowUpDown,
+  FolderKanban,
+  ExternalLink,
+  Timer,
+  Award,
+  FileQuestion,
+  Wallet,
+  Speech,
+} from "lucide-react";
 import { PageHeader } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
-import { usePendingContentReviews, useCreateAdminContentReview } from "@/stores/useContentReviewsStore";
-import { getLessonKindIcon, LESSON_KIND_LABELS, getContentCreator, getContentStatusBadgeClass, getContentStatusLabel } from "@/data/trainingModules";
-import { getTrainingLevelBadgeClass, getTrainingStatusBadgeClass, getTrainingStatusLabel } from "@/data/trainings";
-import type { PendingReviewModule, PendingReviewLesson, PendingReviewsParams } from "@/data/contentReviews";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import {
+  usePendingContentReviews,
+  useCreateAdminContentReview,
+} from "@/stores/useContentReviewsStore";
+import {
+  getLessonKindIcon,
+  LESSON_KIND_LABELS,
+  getContentCreator,
+  getContentStatusBadgeClass,
+  getContentStatusLabel,
+} from "@/data/trainingModules";
+import {
+  getTrainingLevelBadgeClass,
+  getTrainingStatusBadgeClass,
+  getTrainingStatusLabel,
+} from "@/data/trainings";
+import type {
+  PendingReviewModule,
+  PendingReviewLesson,
+  PendingReviewsParams,
+} from "@/data/contentReviews";
 import type { ContentReviewableType, ContentReviewDecision } from "@/data/contentReviews";
 import { SITE } from "@/data/site";
+import {
+  getAdminListPage,
+  getAdminListString,
+  useAdminListFilters,
+} from "@/lib/admin/list-filters";
 
 export const Route = createFileRoute("/_admin/trainings/reviews/")({
   head: () => ({
@@ -45,21 +101,32 @@ const SORT_BY_LABELS: Record<NonNullable<PendingReviewsParams["sort_by"]>, strin
 
 function AdminContentReviews() {
   const navigate = useNavigate();
-  const [search, setSearch] = useState("");
-  const [sortBy, setSortBy] = useState<NonNullable<PendingReviewsParams["sort_by"]>>("created_at");
-  const [sortOrder, setSortOrder] = useState<NonNullable<PendingReviewsParams["sort_order"]>>("desc");
-  const [page, setPage] = useState(1);
+  const listFilters = useAdminListFilters("content-reviews");
+  const search = getAdminListString(listFilters.values, "query");
+  const sortByValue = getAdminListString(listFilters.values, "sort_by", "created_at");
+  const sortByValues = Object.keys(SORT_BY_LABELS) as NonNullable<
+    PendingReviewsParams["sort_by"]
+  >[];
+  const sortBy = sortByValues.find((value) => value === sortByValue) ?? "created_at";
+  const sortOrderValue = getAdminListString(listFilters.values, "sort_order", "desc");
+  const sortOrder = sortOrderValue === "asc" ? "asc" : "desc";
+  const page = getAdminListPage(listFilters.values, "page");
+  const perPage = getAdminListPage(listFilters.values, "per_page", 15);
 
   const { trainingGroups, meta, isLoading } = usePendingContentReviews({
     query: search || undefined,
     sort_by: sortBy,
     sort_order: sortOrder,
-    per_page: 15,
+    per_page: perPage,
     page,
   });
   const reviewMutation = useCreateAdminContentReview();
 
-  const [dialog, setDialog] = useState<{ open: boolean; target?: ReviewTarget; decision?: ContentReviewDecision }>({ open: false });
+  const [dialog, setDialog] = useState<{
+    open: boolean;
+    target?: ReviewTarget;
+    decision?: ContentReviewDecision;
+  }>({ open: false });
   const [comment, setComment] = useState("");
 
   const openReview = (target: ReviewTarget, decision: ContentReviewDecision) => {
@@ -81,17 +148,19 @@ function AdminContentReviews() {
           toast.success(dialog.decision === "approved" ? "Contenu approuvé" : "Contenu rejeté");
           setDialog({ open: false });
         },
-        onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de l'enregistrement de la décision")),
-      }
+        onError: (error) =>
+          toast.error(getApiErrorMessage(error, "Erreur lors de l'enregistrement de la décision")),
+      },
     );
   };
 
-  const toggleSortOrder = () => setSortOrder((o) => (o === "asc" ? "desc" : "asc"));
+  const toggleSortOrder = () =>
+    listFilters.update({ sort_order: sortOrder === "asc" ? "desc" : "asc" });
 
   const totalModules = trainingGroups.reduce((acc, g) => acc + g.modules.length, 0);
   const totalLessons = trainingGroups.reduce(
     (acc, g) => acc + g.modules.reduce((lacc, m) => lacc + m.lessons.length, 0),
-    0
+    0,
   );
   const totalQuizzes = trainingGroups.reduce(
     (acc, g) =>
@@ -99,10 +168,13 @@ function AdminContentReviews() {
       g.modules.reduce(
         (macc, m) =>
           macc +
-          m.lessons.reduce((lacc, l) => lacc + (l.quiz && l.quiz.status === "pending_review" ? 1 : 0), 0),
-        0
+          m.lessons.reduce(
+            (lacc, l) => lacc + (l.quiz && l.quiz.status === "pending_review" ? 1 : 0),
+            0,
+          ),
+        0,
       ),
-    0
+    0,
   );
 
   return (
@@ -136,25 +208,40 @@ function AdminContentReviews() {
             className="pl-8"
             placeholder="Rechercher une formation, un module, une leçon ou un quiz..."
             value={search}
-            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            onChange={(e) => listFilters.update({ query: e.target.value })}
           />
         </div>
 
-        <Select value={sortBy} onValueChange={(v) => { setSortBy(v as NonNullable<PendingReviewsParams["sort_by"]>); setPage(1); }}>
-          <SelectTrigger className="w-50"><SelectValue /></SelectTrigger>
+        <Select
+          value={sortBy}
+          onValueChange={(v) =>
+            listFilters.update({
+              sort_by: v as NonNullable<PendingReviewsParams["sort_by"]>,
+            })
+          }
+        >
+          <SelectTrigger className="w-50">
+            <SelectValue />
+          </SelectTrigger>
           <SelectContent>
-            {Object.entries(SORT_BY_LABELS).map(([k, l]) => (<SelectItem key={k} value={k}>{l}</SelectItem>))}
+            {Object.entries(SORT_BY_LABELS).map(([k, l]) => (
+              <SelectItem key={k} value={k}>
+                {l}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
 
-        <Button variant="outline" size="sm" onClick={() => { toggleSortOrder(); setPage(1); }}>
+        <Button variant="outline" size="sm" onClick={toggleSortOrder}>
           <ArrowUpDown className="h-3.5 w-3.5 mr-1" />
           {sortOrder === "asc" ? "Croissant" : "Décroissant"}
         </Button>
 
         {meta && (
           <span className="ml-auto text-xs text-muted-foreground shrink-0">
-            {totalModules} module{totalModules !== 1 ? "s" : ""} · {totalLessons} leçon{totalLessons !== 1 ? "s" : ""} · {totalQuizzes} quiz en attente sur {meta.total} formation{meta.total !== 1 ? "s" : ""}
+            {totalModules} module{totalModules !== 1 ? "s" : ""} · {totalLessons} leçon
+            {totalLessons !== 1 ? "s" : ""} · {totalQuizzes} quiz en attente sur {meta.total}{" "}
+            formation{meta.total !== 1 ? "s" : ""}
           </span>
         )}
       </div>
@@ -191,17 +278,22 @@ function AdminContentReviews() {
                       <ExternalLink className="h-3.5 w-3.5 opacity-70 transition-opacity group-hover:opacity-100 shrink-0" />
                     </Link>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
-                      <span className={`inline-flex items-center rounded-full border px-2 py-0.5 font-medium ${getTrainingLevelBadgeClass(group.training.level)}`}>
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2 py-0.5 font-medium ${getTrainingLevelBadgeClass(group.training.level)}`}
+                      >
                         {group.training.level}
                       </span>
-                      <span className={`inline-flex items-center rounded-full border px-2 py-0.5 font-medium ${getTrainingStatusBadgeClass(group.training.status)}`}>
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2 py-0.5 font-medium ${getTrainingStatusBadgeClass(group.training.status)}`}
+                      >
                         {getTrainingStatusLabel(group.training.status)}
                       </span>
                     </div>
                   </div>
                 </div>
                 <span className="text-xs text-muted-foreground">
-                  {group.modules.length} module{group.modules.length !== 1 ? "s" : ""} dans cette section
+                  {group.modules.length} module{group.modules.length !== 1 ? "s" : ""} dans cette
+                  section
                 </span>
               </div>
 
@@ -214,20 +306,45 @@ function AdminContentReviews() {
                         <div className="flex flex-wrap items-center gap-2">
                           <FolderKanban className="h-4 w-4 shrink-0 text-primary" />
                           <span className="font-semibold">{m.title}</span>
-                          <span className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${getContentStatusBadgeClass(m.status)}`}>
+                          <span
+                            className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${getContentStatusBadgeClass(m.status)}`}
+                          >
                             {getContentStatusLabel(m.status)}
                           </span>
-                          <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${m.isEnabled ? "bg-emerald-500/10 text-emerald-600" : "bg-muted text-muted-foreground"}`}>
-                            {m.isEnabled ? <ShieldCheck className="h-2.5 w-2.5" /> : <ShieldOff className="h-2.5 w-2.5" />}
+                          <span
+                            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${m.isEnabled ? "bg-emerald-500/10 text-emerald-600" : "bg-muted text-muted-foreground"}`}
+                          >
+                            {m.isEnabled ? (
+                              <ShieldCheck className="h-2.5 w-2.5" />
+                            ) : (
+                              <ShieldOff className="h-2.5 w-2.5" />
+                            )}
                             {m.isEnabled ? "Activé" : "Désactivé"}
                           </span>
                         </div>
-                        {m.description && <p className="mt-0.5 text-xs text-muted-foreground line-clamp-2 pl-6">{m.description}</p>}
+                        {m.description && (
+                          <p className="mt-0.5 text-xs text-muted-foreground line-clamp-2 pl-6">
+                            {m.description}
+                          </p>
+                        )}
                         <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground pl-6">
-                          <span>{m.lessons.length} leçon{m.lessons.length !== 1 ? "s" : ""} · Ordre {m.sortOrder}</span>
+                          <span>
+                            {m.lessons.length} leçon{m.lessons.length !== 1 ? "s" : ""} · Ordre{" "}
+                            {m.sortOrder}
+                          </span>
                           {(() => {
-                            const creator = getContentCreator(m.createdByAdmin, m.createdByInstructor);
-                            return creator && <span>Soumis par {creator.label} ({creator.role === "admin" ? "Admin" : "Instructeur"})</span>;
+                            const creator = getContentCreator(
+                              m.createdByAdmin,
+                              m.createdByInstructor,
+                            );
+                            return (
+                              creator && (
+                                <span>
+                                  Soumis par {creator.label} (
+                                  {creator.role === "admin" ? "Admin" : "Instructeur"})
+                                </span>
+                              )
+                            );
                           })()}
                           <span className="inline-flex items-center gap-1">
                             <Calendar className="h-3 w-3" /> {formatDate(m.createdAt)}
@@ -238,14 +355,21 @@ function AdminContentReviews() {
                       {/* Boutons d'action : uniquement si status === 'pending_review' */}
                       {m.status === "pending_review" && (
                         <div className="flex shrink-0 gap-2">
-                          <Button size="sm" onClick={() => openReview({ type: "module", id: m.id, title: m.title }, "approved")}>
+                          <Button
+                            size="sm"
+                            onClick={() =>
+                              openReview({ type: "module", id: m.id, title: m.title }, "approved")
+                            }
+                          >
                             <CheckCircle2 className="h-3.5 w-3.5 mr-1" /> Approuver Module
                           </Button>
                           <Button
                             size="sm"
                             variant="outline"
                             className="text-destructive hover:bg-destructive/10"
-                            onClick={() => openReview({ type: "module", id: m.id, title: m.title }, "rejected")}
+                            onClick={() =>
+                              openReview({ type: "module", id: m.id, title: m.title }, "rejected")
+                            }
                           >
                             <XCircle className="h-3.5 w-3.5 mr-1" /> Rejeter Module
                           </Button>
@@ -258,9 +382,14 @@ function AdminContentReviews() {
                       <div className="mt-3 space-y-3 border-l-2 border-primary/20 pl-4 ml-2">
                         {m.lessons.map((l: PendingReviewLesson) => {
                           const LessonIcon = getLessonKindIcon(l.kind);
-                          const creator = getContentCreator(l.createdByAdmin, l.createdByInstructor);
+                          const creator = getContentCreator(
+                            l.createdByAdmin,
+                            l.createdByInstructor,
+                          );
                           const q = l.quiz;
-                          const qCreator = q ? getContentCreator(q.createdByAdmin, q.createdByInstructor) : null;
+                          const qCreator = q
+                            ? getContentCreator(q.createdByAdmin, q.createdByInstructor)
+                            : null;
 
                           return (
                             <div key={l.id} className="rounded-lg border bg-muted/10 p-3 space-y-2">
@@ -271,21 +400,41 @@ function AdminContentReviews() {
                                       <LessonIcon className="h-3.5 w-3.5" />
                                     </div>
                                     <span className="text-sm font-medium">{l.title}</span>
-                                    {l.isMandatory && <span className="text-destructive text-xs font-bold" title="Obligatoire">*</span>}
-                                    <span className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${getContentStatusBadgeClass(l.status)}`}>
+                                    {l.isMandatory && (
+                                      <span
+                                        className="text-destructive text-xs font-bold"
+                                        title="Obligatoire"
+                                      >
+                                        *
+                                      </span>
+                                    )}
+                                    <span
+                                      className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${getContentStatusBadgeClass(l.status)}`}
+                                    >
                                       {getContentStatusLabel(l.status)}
                                     </span>
                                   </div>
-                                  {l.brief && <p className="mt-1 text-xs text-muted-foreground line-clamp-2 pl-7">{l.brief}</p>}
+                                  {l.brief && (
+                                    <p className="mt-1 text-xs text-muted-foreground line-clamp-2 pl-7">
+                                      {l.brief}
+                                    </p>
+                                  )}
                                   <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground pl-7">
-                                    <span className="font-medium text-foreground/80">{LESSON_KIND_LABELS[l.kind] ?? l.kind}</span>
+                                    <span className="font-medium text-foreground/80">
+                                      {LESSON_KIND_LABELS[l.kind] ?? l.kind}
+                                    </span>
                                     <span>· Ordre {l.sortOrder}</span>
                                     {l.durationMinutes != null && (
                                       <span className="inline-flex items-center gap-1">
                                         <Clock className="h-3 w-3" /> {l.durationMinutes} min
                                       </span>
                                     )}
-                                    {creator && <span>Soumise par {creator.label} ({creator.role === "admin" ? "Admin" : "Instructeur"})</span>}
+                                    {creator && (
+                                      <span>
+                                        Soumise par {creator.label} (
+                                        {creator.role === "admin" ? "Admin" : "Instructeur"})
+                                      </span>
+                                    )}
                                     <span className="inline-flex items-center gap-1">
                                       <Calendar className="h-3 w-3" /> {formatDate(l.createdAt)}
                                     </span>
@@ -295,14 +444,27 @@ function AdminContentReviews() {
                                 {/* Boutons pour la leçon uniquement si status === 'pending_review' */}
                                 {l.status === "pending_review" && (
                                   <div className="flex shrink-0 gap-2">
-                                    <Button size="sm" onClick={() => openReview({ type: "lesson", id: l.id, title: l.title }, "approved")}>
+                                    <Button
+                                      size="sm"
+                                      onClick={() =>
+                                        openReview(
+                                          { type: "lesson", id: l.id, title: l.title },
+                                          "approved",
+                                        )
+                                      }
+                                    >
                                       <CheckCircle2 className="h-3.5 w-3.5 mr-1" /> Approuver Leçon
                                     </Button>
                                     <Button
                                       size="sm"
                                       variant="outline"
                                       className="text-destructive hover:bg-destructive/10"
-                                      onClick={() => openReview({ type: "lesson", id: l.id, title: l.title }, "rejected")}
+                                      onClick={() =>
+                                        openReview(
+                                          { type: "lesson", id: l.id, title: l.title },
+                                          "rejected",
+                                        )
+                                      }
                                     >
                                       <XCircle className="h-3.5 w-3.5 mr-1" /> Rejeter Leçon
                                     </Button>
@@ -320,22 +482,28 @@ function AdminContentReviews() {
                                         <span className="text-xs font-semibold uppercase tracking-wider text-amber-900 dark:text-amber-300">
                                           Quiz associé ({q.mode})
                                         </span>
-                                        <span className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${getContentStatusBadgeClass(q.status)}`}>
+                                        <span
+                                          className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${getContentStatusBadgeClass(q.status)}`}
+                                        >
                                           {getContentStatusLabel(q.status)}
                                         </span>
                                       </div>
                                       <div className="mt-1 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground pl-6">
                                         {q.timeLimitSec != null && (
                                           <span className="inline-flex items-center gap-1">
-                                            <Timer className="h-3 w-3" /> {Math.round(q.timeLimitSec / 60)} min
+                                            <Timer className="h-3 w-3" />{" "}
+                                            {Math.round(q.timeLimitSec / 60)} min
                                           </span>
                                         )}
                                         {q.passScore != null && (
                                           <span className="inline-flex items-center gap-1">
-                                            <Award className="h-3 w-3" /> Score requis : {q.passScore}%
+                                            <Award className="h-3 w-3" /> Score requis :{" "}
+                                            {q.passScore}%
                                           </span>
                                         )}
-                                        {q.maxAttempts != null && <span>{q.maxAttempts} tentative(s) max</span>}
+                                        {q.maxAttempts != null && (
+                                          <span>{q.maxAttempts} tentative(s) max</span>
+                                        )}
                                         {qCreator && <span>Créé par {qCreator.label}</span>}
                                         <span className="inline-flex items-center gap-1">
                                           <Calendar className="h-3 w-3" /> {formatDate(q.createdAt)}
@@ -349,7 +517,16 @@ function AdminContentReviews() {
                                         <Button
                                           size="sm"
                                           className="bg-amber-600 hover:bg-amber-700 text-white"
-                                          onClick={() => openReview({ type: "quiz", id: q.id, title: `Quiz de ${l.title}` }, "approved")}
+                                          onClick={() =>
+                                            openReview(
+                                              {
+                                                type: "quiz",
+                                                id: q.id,
+                                                title: `Quiz de ${l.title}`,
+                                              },
+                                              "approved",
+                                            )
+                                          }
                                         >
                                           <CheckCircle2 className="h-3 w-3 mr-1" /> Approuver Quiz
                                         </Button>
@@ -357,7 +534,16 @@ function AdminContentReviews() {
                                           size="sm"
                                           variant="outline"
                                           className="text-destructive hover:bg-destructive/10 border-amber-500/30"
-                                          onClick={() => openReview({ type: "quiz", id: q.id, title: `Quiz de ${l.title}` }, "rejected")}
+                                          onClick={() =>
+                                            openReview(
+                                              {
+                                                type: "quiz",
+                                                id: q.id,
+                                                title: `Quiz de ${l.title}`,
+                                              },
+                                              "rejected",
+                                            )
+                                          }
                                         >
                                           <XCircle className="h-3 w-3 mr-1" /> Rejeter Quiz
                                         </Button>
@@ -388,7 +574,7 @@ function AdminContentReviews() {
                   variant="outline"
                   size="sm"
                   disabled={meta.currentPage <= 1}
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  onClick={() => listFilters.update({ page: Math.max(1, page - 1) })}
                 >
                   <ChevronLeft className="h-4 w-4 mr-1" /> Précédent
                 </Button>
@@ -396,7 +582,7 @@ function AdminContentReviews() {
                   variant="outline"
                   size="sm"
                   disabled={meta.currentPage >= meta.lastPage}
-                  onClick={() => setPage((p) => p + 1)}
+                  onClick={() => listFilters.update({ page: page + 1 })}
                 >
                   Suivant <ChevronRight className="h-4 w-4 ml-1" />
                 </Button>
@@ -431,7 +617,9 @@ function AdminContentReviews() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDialog({ open: false })}>Annuler</Button>
+            <Button variant="outline" onClick={() => setDialog({ open: false })}>
+              Annuler
+            </Button>
             <Button
               variant={dialog.decision === "rejected" ? "destructive" : "default"}
               onClick={submitReview}

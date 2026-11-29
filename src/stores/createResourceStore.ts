@@ -1,8 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { adminFetch } from "@/lib/api/resolve-url";
 import { parseApiError } from "@/lib/api/error";
+import { useAdminListFilters } from "@/lib/admin/list-filters";
 
-export type AdminListParams = Record<string, string | number | undefined>;
+export type AdminListParams = Record<string, string | number | boolean | undefined>;
 
 interface ListResponse<T> {
   data: T[];
@@ -44,14 +45,19 @@ export function createResourceStore<T extends { id: string }, TPayload = Record<
     }
 
     const response = await adminFetch(`/api/admin/${basePath}/list?${qp.toString()}`);
-    if (!response.ok) throw await parseApiError(response, `Erreur lors de la récupération de "${resourceKey}"`);
+    if (!response.ok)
+      throw await parseApiError(response, `Erreur lors de la récupération de "${resourceKey}"`);
     return response.json();
   }
 
   async function fetchById(id: string): Promise<T | null> {
     const response = await adminFetch(`/api/admin/${basePath}/${id}`);
     if (response.status === 404) return null;
-    if (!response.ok) throw await parseApiError(response, `Erreur lors de la récupération de l'élément "${resourceKey}"`);
+    if (!response.ok)
+      throw await parseApiError(
+        response,
+        `Erreur lors de la récupération de l'élément "${resourceKey}"`,
+      );
     const json: DetailResponse<T> = await response.json();
     return json.data;
   }
@@ -61,7 +67,8 @@ export function createResourceStore<T extends { id: string }, TPayload = Record<
       method: "POST",
       body: buildFormData(payload as Record<string, unknown>),
     });
-    if (!response.ok) throw await parseApiError(response, `Erreur lors de la création de "${resourceKey}"`);
+    if (!response.ok)
+      throw await parseApiError(response, `Erreur lors de la création de "${resourceKey}"`);
     const json: DetailResponse<T> = await response.json();
     return json.data;
   }
@@ -71,7 +78,8 @@ export function createResourceStore<T extends { id: string }, TPayload = Record<
       method: "PUT",
       body: buildFormData(payload as Record<string, unknown>),
     });
-    if (!response.ok) throw await parseApiError(response, `Erreur lors de la modification de "${resourceKey}"`);
+    if (!response.ok)
+      throw await parseApiError(response, `Erreur lors de la modification de "${resourceKey}"`);
     const json: DetailResponse<T> = await response.json();
     return json.data;
   }
@@ -84,9 +92,11 @@ export function createResourceStore<T extends { id: string }, TPayload = Record<
   }
 
   function useList(params: AdminListParams = {}) {
+    const { params: searchParams } = useAdminListFilters(resourceKey);
+    const listParams = { ...params, ...searchParams };
     const query = useQuery({
-      queryKey: [resourceKey, "admin-list", params],
-      queryFn: () => fetchList(params),
+      queryKey: [resourceKey, "admin-list", listParams],
+      queryFn: () => fetchList(listParams),
       staleTime: 1000 * 30,
     });
     return {
@@ -104,7 +114,12 @@ export function createResourceStore<T extends { id: string }, TPayload = Record<
       queryFn: () => fetchById(id as string),
       enabled: !!id,
     });
-    return { item: query.data ?? null, isLoading: query.isLoading, isError: query.isError, refetch: query.refetch };
+    return {
+      item: query.data ?? null,
+      isLoading: query.isLoading,
+      isError: query.isError,
+      refetch: query.refetch,
+    };
   }
 
   function useCreate() {
@@ -150,7 +165,15 @@ export function createResourceStore<T extends { id: string }, TPayload = Record<
   }
 
   return {
-    fetchList, fetchById, createItem, updateItem, removeItem,
-    useList, useDetail, useCreate, useUpdate, useRemove
+    fetchList,
+    fetchById,
+    createItem,
+    updateItem,
+    removeItem,
+    useList,
+    useDetail,
+    useCreate,
+    useUpdate,
+    useRemove,
   };
 }

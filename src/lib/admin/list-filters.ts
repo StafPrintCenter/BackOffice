@@ -61,7 +61,7 @@ const ADMIN_LIST_FILTERS: Record<string, AdminListFilterConfig> = {
     resourceKey: "categories",
     fields: [
       { name: "context", label: "Contexte" },
-      { name: "query", label: "Rechessssrche", placeholder: "Nom de catégorie…" },
+      { name: "query", label: "Recherche", placeholder: "Nom de catégorie…" },
     ],
   },
   "/ecosystem": {

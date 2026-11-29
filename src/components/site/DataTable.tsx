@@ -1,9 +1,18 @@
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Search, Plus, Pencil, Trash2, Eye } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { EmptyState } from "@/components/site/States";
+import { useAdminListFilters } from "@/lib/admin/list-filters";
 
 export interface Column<T> {
   key: keyof T | string;
@@ -21,6 +30,8 @@ export function DataTable<T extends { id: string }>({
   onDelete,
   createLabel = "Nouveau",
   isLoading,
+  showSearch = true,
+  showFilters = true,
 }: {
   data: T[];
   columns: Column<T>[];
@@ -31,48 +42,153 @@ export function DataTable<T extends { id: string }>({
   onDelete?: (row: T) => void;
   createLabel?: string;
   isLoading?: boolean;
+  showSearch?: boolean;
+  showFilters?: boolean;
 }) {
-
-  const [q, setQ] = useState("");
+  const listFilters = useAdminListFilters();
+  const queryClient = useQueryClient();
+  const listMeta = useMemo(() => {
+    if (!listFilters.queryKey) return undefined;
+    const listQueries = queryClient.getQueryCache().findAll({ queryKey: listFilters.queryKey });
+    const latestQuery = listQueries
+      .sort((left, right) => left.state.dataUpdatedAt - right.state.dataUpdatedAt)
+      .at(-1);
+    const data = latestQuery?.state.data as
+      | {
+          meta?: {
+            current_page?: number;
+            last_page?: number;
+            total?: number;
+            currentPage?: number;
+            lastPage?: number;
+          };
+        }
+      | undefined;
+    return data?.meta;
+  }, [listFilters.queryKey, queryClient]);
+  const [localQuery, setLocalQuery] = useState("");
+  const query = listFilters.supportsQuery ? String(listFilters.values.query ?? "") : localQuery;
+  const canSearch = showSearch && (listFilters.supportsQuery || !listFilters.resourceKey);
   const [page, setPage] = useState(1);
   const perPage = 10;
 
   const filtered = useMemo(() => {
-    if (!q) return data;
-    const needle = q.toLowerCase();
-    return data.filter((row) => searchKeys.some((k) => String(row[k] ?? "").toLowerCase().includes(needle)));
-  }, [data, q, searchKeys]);
+    if (!query || listFilters.supportsQuery) return data;
+    const needle = query.toLowerCase();
+    return data.filter((row) =>
+      searchKeys.some((k) =>
+        String(row[k] ?? "")
+          .toLowerCase()
+          .includes(needle),
+      ),
+    );
+  }, [data, listFilters.supportsQuery, query, searchKeys]);
 
-  const pages = Math.max(1, Math.ceil(filtered.length / perPage));
-  const currentPage = Math.min(page, pages);
-  const paged = filtered.slice((currentPage - 1) * perPage, currentPage * perPage);
+  const backendLastPage = listMeta?.last_page ?? listMeta?.lastPage;
+  const backendCurrentPage = listMeta?.current_page ?? listMeta?.currentPage;
+  const serverPagination = backendLastPage !== undefined && backendCurrentPage !== undefined;
+  const pages = serverPagination
+    ? Math.max(1, backendLastPage)
+    : Math.max(1, Math.ceil(filtered.length / perPage));
+  const currentPage = serverPagination ? backendCurrentPage : Math.min(page, pages);
+  const paged = serverPagination
+    ? filtered
+    : filtered.slice((currentPage - 1) * perPage, currentPage * perPage);
 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="relative w-full max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Rechercher..." value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} className="pl-9" />
-        </div>
+        {canSearch && (
+          <div className="relative w-full max-w-sm">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Rechercher..."
+              value={query}
+              onChange={(e) => {
+                if (listFilters.supportsQuery) listFilters.update({ query: e.target.value });
+                else setLocalQuery(e.target.value);
+                setPage(1);
+              }}
+              className="pl-9"
+            />
+          </div>
+        )}
         {onCreate && (
-          <Button onClick={onCreate}><Plus className="mr-1 h-4 w-4" /> {createLabel}</Button>
+          <Button onClick={onCreate}>
+            <Plus className="mr-1 h-4 w-4" /> {createLabel}
+          </Button>
         )}
       </div>
+
+      {showFilters && listFilters.fields.some((field) => field.name !== "query") && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {listFilters.fields
+            .filter((field) => field.name !== "query")
+            .map((field) => {
+              const value = listFilters.values[field.name];
+              if (field.type === "boolean") {
+                return (
+                  <Select
+                    key={field.name}
+                    value={value === undefined ? "all" : String(value)}
+                    onValueChange={(next) => {
+                      listFilters.update({ [field.name]: next === "all" ? undefined : next });
+                      setPage(1);
+                    }}
+                  >
+                    <SelectTrigger className="w-48">
+                      <SelectValue placeholder={field.label} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">Tous · {field.label}</SelectItem>
+                      <SelectItem value="true">Oui</SelectItem>
+                      <SelectItem value="false">Non</SelectItem>
+                    </SelectContent>
+                  </Select>
+                );
+              }
+
+              return (
+                <Input
+                  key={field.name}
+                  aria-label={field.label}
+                  placeholder={field.placeholder ?? field.label}
+                  type={field.type === "date" ? "date" : "text"}
+                  value={String(value ?? "")}
+                  onChange={(event) => {
+                    listFilters.update({ [field.name]: event.target.value });
+                    setPage(1);
+                  }}
+                  className="w-48"
+                />
+              );
+            })}
+        </div>
+      )}
 
       <div className="mt-4 rounded-xl border bg-card overflow-hidden">
         {isLoading ? (
           <div className="p-12 text-center text-sm text-muted-foreground">Chargement...</div>
         ) : paged.length === 0 ? (
           <div className="p-8">
-            <EmptyState title="Aucun résultat" description={q ? "Essayez une autre recherche." : "Créez votre premier élément."} />
+            <EmptyState
+              title="Aucun résultat"
+              description={query ? "Essayez une autre recherche." : "Créez votre premier élément."}
+            />
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-muted/50 text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
-                  {columns.map((c) => <th key={String(c.key)} className="px-4 py-3 text-left font-semibold">{c.label}</th>)}
-                  {(onView || onEdit || onDelete) && <th className="px-4 py-3 text-right font-semibold">Actions</th>}
+                  {columns.map((c) => (
+                    <th key={String(c.key)} className="px-4 py-3 text-left font-semibold">
+                      {c.label}
+                    </th>
+                  ))}
+                  {(onView || onEdit || onDelete) && (
+                    <th className="px-4 py-3 text-right font-semibold">Actions</th>
+                  )}
                 </tr>
               </thead>
 
@@ -85,26 +201,28 @@ export function DataTable<T extends { id: string }>({
                   >
                     {columns.map((c) => (
                       <td key={String(c.key)} className="px-4 py-3 align-middle">
-                        {c.render ? c.render(row) : String((row as Record<string, unknown>)[c.key as string] ?? "")}
+                        {c.render
+                          ? c.render(row)
+                          : String((row as Record<string, unknown>)[c.key as string] ?? "")}
                       </td>
                     ))}
 
                     {(onView || onEdit || onDelete) && (
                       <td
                         className="px-4 py-3 text-right whitespace-nowrap"
-                        onClick={(e) => e.stopPropagation()}>
-                        {
-                          onView &&
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        {onView && (
                           <button
                             onClick={() => onView(row)}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-accent cursor-pointer" aria-label="Voir"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-accent cursor-pointer"
+                            aria-label="Voir"
                             title="Consulter"
                           >
                             <Eye className="h-4 w-4" />
                           </button>
-                        }
-                        {
-                          onEdit &&
+                        )}
+                        {onEdit && (
                           <button
                             onClick={() => onEdit(row)}
                             className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-accent cursor-pointer"
@@ -113,17 +231,17 @@ export function DataTable<T extends { id: string }>({
                           >
                             <Pencil className="h-4 w-4" />
                           </button>
-                        }
-                        {
-                          onDelete &&
+                        )}
+                        {onDelete && (
                           <button
                             onClick={() => onDelete(row)}
                             className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-destructive hover:bg-destructive/10 cursor-pointer"
                             aria-label="Supprimer"
-                            title="Suppprimer">
+                            title="Suppprimer"
+                          >
                             <Trash2 className="h-4 w-4" />
                           </button>
-                        }
+                        )}
                       </td>
                     )}
                   </tr>
@@ -136,10 +254,32 @@ export function DataTable<T extends { id: string }>({
 
       {pages > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm">
-          <div className="text-muted-foreground">{filtered.length} résultats · Page {currentPage} / {pages}</div>
+          <div className="text-muted-foreground">
+            {listMeta?.total ?? filtered.length} résultats · Page {currentPage} / {pages}
+          </div>
           <div className="flex gap-1">
-            <Button variant="outline" size="sm" disabled={currentPage === 1} onClick={() => setPage((p) => p - 1)}>Précédent</Button>
-            <Button variant="outline" size="sm" disabled={currentPage === pages} onClick={() => setPage((p) => p + 1)}>Suivant</Button>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={currentPage === 1}
+              onClick={() => {
+                if (serverPagination) listFilters.update({ page: currentPage - 1 });
+                else setPage((current) => current - 1);
+              }}
+            >
+              Précédent
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={currentPage === pages}
+              onClick={() => {
+                if (serverPagination) listFilters.update({ page: currentPage + 1 });
+                else setPage((current) => current + 1);
+              }}
+            >
+              Suivant
+            </Button>
           </div>
         </div>
       )}

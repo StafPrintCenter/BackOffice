@@ -1,39 +1,59 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PageHeader, DataTable } from "@/components/site";
 import { GraduationCap, ClipboardClock, UserRoundPlus, Speech } from "lucide-react";
-import { PaymentsFilters, type PaymentsFiltersValue } from "@/components/pages/trainings/payments/Filters";
+import {
+  PaymentsFilters,
+  type PaymentsFiltersValue,
+} from "@/components/pages/trainings/payments/Filters";
 import { PaymentsSummary } from "@/components/pages/trainings/payments/Summary";
 import { PaymentMethodBadge } from "@/components/pages/trainings/payments/MethodBadge";
 import { PaymentStatusBadge } from "@/components/pages/trainings/enrollments/Badges";
 import { formatFcfa } from "@/data/trainingEnrollments";
-import { formatPaymentDate, APIPaymentListItem } from "@/data/trainingPayments";
+import { formatPaymentDate, APIPaymentListItem, PAYMENT_METHODS } from "@/data/trainingPayments";
 import { useTrainingPaymentsList } from "@/stores/useTrainingPaymentsStore";
-import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { useAdminListFilters } from "@/lib/admin/list-filters";
 import { SITE } from "@/data/site";
 
 export const Route = createFileRoute("/_admin/trainings/payments/")({
-  head: () => ({ meta: [{ title: `Paiements | ${SITE.name}` }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: `Paiements | ${SITE.name}` }, { name: "robots", content: "noindex" }],
+  }),
   component: PaymentsPage,
 });
 
-const EMPTY: PaymentsFiltersValue = { query: "", method: "", from: "", to: "" };
+const EMPTY: PaymentsFiltersValue = {
+  query: "",
+  method: "",
+  from: "",
+  to: "",
+  enrollmentId: "",
+  trainingId: "",
+  studentId: "",
+};
 
 function PaymentsPage() {
   const navigate = useNavigate();
-  const [filters, setFilters] = useState<PaymentsFiltersValue>(EMPTY);
-  const [page, setPage] = useState(1);
-  const debouncedQuery = useDebouncedValue(filters.query, 400);
+  const listFilters = useAdminListFilters("training-payments");
+  const method = String(listFilters.values.method ?? "");
+  const filters: PaymentsFiltersValue = {
+    query: String(listFilters.values.query ?? ""),
+    method: PAYMENT_METHODS.find((paymentMethod) => paymentMethod === method) ?? "",
+    from: String(listFilters.values.from ?? ""),
+    to: String(listFilters.values.to ?? ""),
+    enrollmentId: String(listFilters.values.enrollmentId ?? ""),
+    trainingId: String(listFilters.values.trainingId ?? ""),
+    studentId: String(listFilters.values.studentId ?? ""),
+  };
+  const page = Number(listFilters.values.page ?? 1) || 1;
 
   const { payments, summary, meta, isLoading, isError } = useTrainingPaymentsList({
     ...filters,
-    query: debouncedQuery,
     page,
     perPage: 12,
   });
 
-  const updateFilters = (v: PaymentsFiltersValue) => { setFilters(v); setPage(1); };
+  const updateFilters = (v: PaymentsFiltersValue) => listFilters.update(v);
 
   return (
     <>
@@ -59,7 +79,11 @@ function PaymentsPage() {
       />
 
       {summary && <PaymentsSummary summary={summary} />}
-      <PaymentsFilters value={filters} onChange={updateFilters} onReset={() => updateFilters(EMPTY)} />
+      <PaymentsFilters
+        value={filters}
+        onChange={updateFilters}
+        onReset={() => updateFilters(EMPTY)}
+      />
 
       {isError ? (
         <div className="rounded-2xl border bg-card p-12 text-center text-destructive">
@@ -70,12 +94,18 @@ function PaymentsPage() {
           data={payments}
           isLoading={isLoading}
           searchKeys={["studentName", "studentEmail", "trainingTitle", "reference"]}
+          showSearch={false}
+          showFilters={false}
           onView={(r) => navigate({ to: "/trainings/payments/$id", params: { id: r.paymentId } })}
           columns={[
             {
               key: "paidAt",
               label: "Date",
-              render: (r) => <span className="whitespace-nowrap text-xs text-muted-foreground">{formatPaymentDate(r.paidAt)}</span>,
+              render: (r) => (
+                <span className="whitespace-nowrap text-xs text-muted-foreground">
+                  {formatPaymentDate(r.paidAt)}
+                </span>
+              ),
             },
             {
               key: "studentName",
@@ -95,7 +125,9 @@ function PaymentsPage() {
             {
               key: "amount",
               label: "Montant",
-              render: (r) => <span className="whitespace-nowrap font-semibold">{formatFcfa(r.amount)}</span>,
+              render: (r) => (
+                <span className="whitespace-nowrap font-semibold">{formatFcfa(r.amount)}</span>
+              ),
             },
             {
               key: "method",
@@ -108,14 +140,15 @@ function PaymentsPage() {
               render: (r) => (
                 <div className="flex items-center gap-2">
                   <PaymentStatusBadge status={r.paymentStatus} />
-                  <span className="text-xs text-muted-foreground">reste {formatFcfa(r.enrollmentRemaining)}</span>
+                  <span className="text-xs text-muted-foreground">
+                    reste {formatFcfa(r.enrollmentRemaining)}
+                  </span>
                 </div>
               ),
             },
           ]}
         />
       )}
-
     </>
   );
 }

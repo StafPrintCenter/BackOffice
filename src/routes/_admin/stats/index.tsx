@@ -36,7 +36,7 @@ const empty: FormValues = { key: "projects", value: 0, suffix: "", label: "" };
 
 function AdminStats() {
   const navigate = useNavigate();
-  const { items, isLoading } = useAdminStatsList({ perPage: 100 });
+  const { items, isLoading } = useAdminStatsList();
 
   const createMutation = useCreateAdminStat();
   const removeMutation = useDeleteAdminStat();

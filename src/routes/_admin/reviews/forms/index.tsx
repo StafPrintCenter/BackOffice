@@ -95,6 +95,12 @@ function AdminReviewForms() {
         data={items}
         isLoading={isLoading}
         searchKeys={["title", "description"]}
+        filterOptions={{
+          category_id: categories.map((category) => ({
+            value: category.id,
+            label: category.name,
+          })),
+        }}
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/reviews/forms/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}

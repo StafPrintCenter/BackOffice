@@ -5,6 +5,7 @@ import { PageHeader, DataTable } from "@/components/site";
 import { useAdminJobApplicationsList } from "@/stores/useJobApplicationsStore";
 import type { APIAdminJobApplication } from "@/data/jobApplications";
 import { JOB_APPLICATION_STATUS_LABELS, getJobApplicationStatusBadge } from "@/data/jobApplications";
+import { useAdminJobOffersList } from "@/stores/useJobOffersStore";
 import { SITE } from "@/data/site";
 
 export const Route = createFileRoute("/_admin/jobs/applications/")({
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/_admin/jobs/applications/")({
 function AdminJobApplications() {
   const navigate = useNavigate();
   const { items, isLoading } = useAdminJobApplicationsList({ perPage: 100 });
+  const { items: jobOffers } = useAdminJobOffersList({ perPage: 100 });
 
   return (
     <>
@@ -39,6 +41,12 @@ function AdminJobApplications() {
         data={items}
         isLoading={isLoading}
         searchKeys={["firstName", "lastName", "email", "jobOffer"]}
+        filterOptions={{
+          job_offer_id: jobOffers.map((offer) => ({
+            value: offer.id,
+            label: offer.title,
+          })),
+        }}
         onView={(r) => navigate({ to: "/jobs/applications/$id", params: { id: r.id } })}
         columns={[
           {

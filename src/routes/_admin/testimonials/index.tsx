@@ -72,6 +72,7 @@ function AdminTestimonials() {
         createLabel="Nouveau témoignage"
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/testimonials/$id", params: { id: r.id } })}
+        onEdit={(r) => navigate({ to: "/testimonials/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}
         columns={[
           {

@@ -79,6 +79,7 @@ function AdminFaqs() {
         }}
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/faqs/$id", params: { id: r.id } })}
+        onEdit={(r) => navigate({ to: "/faqs/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}
         columns={[
           { key: "order", label: "#", render: (r) => <span className="font-mono text-xs font-medium text-primary">{r.order}</span> },

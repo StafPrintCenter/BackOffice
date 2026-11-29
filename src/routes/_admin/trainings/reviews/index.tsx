@@ -14,7 +14,6 @@ import {
   ChevronRight,
   ShieldCheck,
   ShieldOff,
-  ArrowUpDown,
   FolderKanban,
   ExternalLink,
   Timer,
@@ -24,26 +23,7 @@ import {
   Speech,
 } from "lucide-react";
 import { PageHeader } from "@/components/site";
-import { AdminListSearch } from "@/components/site/AdminListSearch";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-  DialogDescription,
-} from "@/components/ui/dialog";
 import {
   usePendingContentReviews,
   useCreateAdminContentReview,
@@ -65,13 +45,15 @@ import type {
   PendingReviewLesson,
   PendingReviewsParams,
 } from "@/data/contentReviews";
-import type { ContentReviewableType, ContentReviewDecision } from "@/data/contentReviews";
+import type { ContentReviewDecision } from "@/data/contentReviews";
 import { SITE } from "@/data/site";
+import { ReviewsToolbar } from "@/components/pages/trainings/reviews/Toolbar";
+import { REVIEW_SORT_OPTIONS } from "@/components/pages/trainings/reviews/options";
 import {
-  getAdminListPage,
-  getAdminListString,
-  useAdminListFilters,
-} from "@/lib/filters/list";
+  ReviewDecisionDialog,
+  type ReviewTarget,
+} from "@/components/pages/trainings/reviews/DecisionDialog";
+import { getAdminListPage, getAdminListString, useAdminListFilters } from "@/lib/filters/list";
 
 export const Route = createFileRoute("/_admin/trainings/reviews/")({
   head: () => ({
@@ -87,24 +69,12 @@ function formatDate(dateStr: string): string {
   return new Date(dateStr).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
 }
 
-interface ReviewTarget {
-  type: ContentReviewableType;
-  id: string;
-  title: string;
-}
-
-const SORT_BY_LABELS: Record<NonNullable<PendingReviewsParams["sort_by"]>, string> = {
-  created_at: "Date de création",
-  title: "Titre",
-  updated_at: "Dernière modification",
-};
-
 function AdminContentReviews() {
   const navigate = useNavigate();
   const listFilters = useAdminListFilters("content-reviews");
   const search = getAdminListString(listFilters.values, "query");
   const sortByValue = getAdminListString(listFilters.values, "sort_by", "created_at");
-  const sortByValues = Object.keys(SORT_BY_LABELS) as NonNullable<
+  const sortByValues = Object.keys(REVIEW_SORT_OPTIONS) as NonNullable<
     PendingReviewsParams["sort_by"]
   >[];
   const sortBy = sortByValues.find((value) => value === sortByValue) ?? "created_at";
@@ -200,48 +170,18 @@ function AdminContentReviews() {
         }
       />
 
-      {/* Recherche + tri */}
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <AdminListSearch
-          className="min-w-50 flex-1"
-          placeholder="Rechercher une formation, un module, une leçon ou un quiz..."
-          value={search}
-          onSearch={(query) => listFilters.update({ query: query || undefined })}
-        />
-
-        <Select
-          value={sortBy}
-          onValueChange={(v) =>
-            listFilters.update({
-              sort_by: v as NonNullable<PendingReviewsParams["sort_by"]>,
-            })
-          }
-        >
-          <SelectTrigger className="w-50">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {Object.entries(SORT_BY_LABELS).map(([k, l]) => (
-              <SelectItem key={k} value={k}>
-                {l}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        <Button variant="outline" size="sm" onClick={toggleSortOrder}>
-          <ArrowUpDown className="h-3.5 w-3.5 mr-1" />
-          {sortOrder === "asc" ? "Croissant" : "Décroissant"}
-        </Button>
-
-        {meta && (
-          <span className="ml-auto text-xs text-muted-foreground shrink-0">
-            {totalModules} module{totalModules !== 1 ? "s" : ""} · {totalLessons} leçon
-            {totalLessons !== 1 ? "s" : ""} · {totalQuizzes} quiz en attente sur {meta.total}{" "}
-            formation{meta.total !== 1 ? "s" : ""}
-          </span>
-        )}
-      </div>
+      <ReviewsToolbar
+        search={search}
+        sortBy={sortBy}
+        sortOrder={sortOrder}
+        totalModules={totalModules}
+        totalLessons={totalLessons}
+        totalQuizzes={totalQuizzes}
+        totalTrainings={meta?.total}
+        onSearch={(query) => listFilters.update({ query: query || undefined })}
+        onSortByChange={(value) => listFilters.update({ sort_by: value })}
+        onToggleSortOrder={toggleSortOrder}
+      />
 
       {isLoading ? (
         <div className="flex items-center justify-center py-24 text-muted-foreground">
@@ -589,45 +529,16 @@ function AdminContentReviews() {
         </div>
       )}
 
-      {/* Dialogue de validation/rejet */}
-      <Dialog open={dialog.open} onOpenChange={(v) => setDialog({ open: v })}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle>
-              {dialog.decision === "approved" ? "Approuver" : "Rejeter"} "{dialog.target?.title}"
-            </DialogTitle>
-            <DialogDescription>
-              {dialog.decision === "approved"
-                ? "Ce contenu sera marqué comme publié et disponible."
-                : "Ce contenu sera rejeté ; l'auteur pourra le corriger et le resoumettre."}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4 py-2">
-            <div>
-              <Label>Commentaire (optionnel)</Label>
-              <Textarea
-                rows={3}
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-                placeholder="Précisez votre décision..."
-              />
-            </div>
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDialog({ open: false })}>
-              Annuler
-            </Button>
-            <Button
-              variant={dialog.decision === "rejected" ? "destructive" : "default"}
-              onClick={submitReview}
-              disabled={reviewMutation.isPending}
-            >
-              {reviewMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Confirmer
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <ReviewDecisionDialog
+        open={dialog.open}
+        target={dialog.target}
+        decision={dialog.decision}
+        comment={comment}
+        isPending={reviewMutation.isPending}
+        onCommentChange={setComment}
+        onOpenChange={(open) => setDialog({ open })}
+        onSubmit={submitReview}
+      />
     </>
   );
 }

@@ -1,0 +1,1 @@
+export { FaqContentCards } from "./ContentCards";

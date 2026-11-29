@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { ArrowLeft, Loader2, Mail, Phone, GraduationCap, Calendar, UserCheck, Clock, Pencil, Save, X, MessageSquare, CheckCircle2, XCircle, User, ShieldCheck, Sparkles, Trash2, } from "lucide-react";
+import { Loader2, Mail, Phone, GraduationCap, Calendar, UserCheck, Clock, Pencil, Save, X, MessageSquare, CheckCircle2, XCircle, User, ShieldCheck, Sparkles, } from "lucide-react";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/error";
 import { ConfirmDelete } from "@/components/site";
@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useAdminTrainingRegistrationDetail, useUpdateAdminTrainingRegistrationStatus, useDeleteAdminTrainingRegistration, } from "@/stores/useTrainingRegistrationsStore";
 import { type TrainingRegistrationStatus, type AdminTrainingRegistrationStatusPayload, getStatusBadge, getStatusLabel, STATUS_LABELS, } from "@/data/trainingRegistrations";
 import { SITE } from "@/data/site";
+import { TrainingRegistrationDetailHeader } from "@/components/pages/trainings/registrations/DetailHeader";
 
 export const Route = createFileRoute("/_admin/trainings/registrations/$id")({
   head: () => ({
@@ -68,35 +69,13 @@ function TrainingRegistrationDetail() {
 
   return (
     <>
-      {/* Barre supérieure d'actions */}
-      <div className="mb-6 flex items-center justify-between">
-        <Button
-          variant="ghost"
-          size="sm"
-          className="text-muted-foreground hover:text-foreground"
-          onClick={() => navigate({ to: "/trainings/registrations" })}
-        >
-          <ArrowLeft className="h-4 w-4 mr-1.5" /> Retour aux inscriptions
-        </Button>
-
-        {reg && (
-          <div className="flex gap-2">
-            {!isEditing && (
-              <Button size="sm" onClick={() => setIsEditing(true)}>
-                <Pencil className="h-4 w-4 mr-1.5" /> Traiter la demande
-              </Button>
-            )}
-            <Button
-              variant="outline"
-              size="sm"
-              className="border-destructive/30 text-destructive hover:bg-destructive/10"
-              onClick={() => setToDelete(true)}
-            >
-              <Trash2 className="h-4 w-4 mr-1.5" /> Supprimer
-            </Button>
-          </div>
-        )}
-      </div>
+      <TrainingRegistrationDetailHeader
+        hasRegistration={Boolean(reg)}
+        isEditing={isEditing}
+        onBack={() => navigate({ to: "/trainings/registrations" })}
+        onStartEdit={() => setIsEditing(true)}
+        onDelete={() => setToDelete(true)}
+      />
 
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-24 text-muted-foreground gap-2">

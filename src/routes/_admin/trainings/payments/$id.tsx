@@ -3,6 +3,7 @@ import { ArrowLeft, CheckCircle2, KeyRound, Loader2, Lock, Mail, Phone, User } f
 import { Button } from "@/components/ui/button";
 import { PaymentMethodBadge } from "@/components/pages/trainings/payments/MethodBadge";
 import { AddPaymentDialog } from "@/components/pages/trainings/payments/AddDialog";
+import { PaymentDetailRow } from "@/components/pages/trainings/payments/DetailRow";
 import { EnrollmentStatusBadge, PaymentStatusBadge } from "@/components/pages/trainings/enrollments/Badges";
 import { ProgressBar } from "@/components/pages/trainings/enrollments/ProgressBar";
 import { formatEnrollmentDate, formatFcfa } from "@/data/trainingEnrollments";
@@ -14,15 +15,6 @@ export const Route = createFileRoute("/_admin/trainings/payments/$id")({
   head: () => ({ meta: [{ title: `Paiement | ${SITE.name}` }, { name: "robots", content: "noindex" }] }),
   component: PaymentDetail,
 });
-
-function Row({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div className="flex items-center justify-between gap-4 border-b py-2 text-sm last:border-0">
-      <span className="text-muted-foreground">{label}</span>
-      <span className="text-right font-medium">{value}</span>
-    </div>
-  );
-}
 
 function PaymentDetail() {
   const { id } = Route.useParams();
@@ -74,22 +66,22 @@ function PaymentDetail() {
               <PaymentMethodBadge method={p.method} />
             </div>
             <div className="mt-4">
-              <Row label="Référence" value={p.reference || "-"} />
-              <Row label="Payé le" value={formatPaymentDate(p.paidAt)} />
-              <Row label="Enregistré le" value={formatPaymentDate(p.createdAt)} />
-              <Row label="Enregistré par" value={p.recordedBy?.name ?? "-"} />
+              <PaymentDetailRow label="Référence" value={p.reference || "-"} />
+              <PaymentDetailRow label="Payé le" value={formatPaymentDate(p.paidAt)} />
+              <PaymentDetailRow label="Enregistré le" value={formatPaymentDate(p.createdAt)} />
+              <PaymentDetailRow label="Enregistré par" value={p.recordedBy?.name ?? "-"} />
             </div>
           </div>
 
           {/* Effet sur le solde */}
           <div className="rounded-2xl border bg-card p-6">
             <h2 className="mb-3 font-display font-semibold">Effet sur le solde</h2>
-            <Row label="Prix de la formation" value={formatFcfa(p.balance.trainingPrice)} />
-            <Row label="Versé avant ce paiement" value={formatFcfa(p.balance.paidBefore)} />
-            <Row label="Versé après" value={formatFcfa(p.balance.paidAfter)} />
-            <Row label="Reste avant" value={formatFcfa(p.balance.remainingBefore)} />
-            <Row label="Reste après" value={formatFcfa(p.balance.remainingAfter)} />
-            <Row label={`Seuil de déblocage (${thresholdPct} %)`} value={formatFcfa(p.balance.unlockThreshold)} />
+            <PaymentDetailRow label="Prix de la formation" value={formatFcfa(p.balance.trainingPrice)} />
+            <PaymentDetailRow label="Versé avant ce paiement" value={formatFcfa(p.balance.paidBefore)} />
+            <PaymentDetailRow label="Versé après" value={formatFcfa(p.balance.paidAfter)} />
+            <PaymentDetailRow label="Reste avant" value={formatFcfa(p.balance.remainingBefore)} />
+            <PaymentDetailRow label="Reste après" value={formatFcfa(p.balance.remainingAfter)} />
+            <PaymentDetailRow label={`Seuil de déblocage (${thresholdPct} %)`} value={formatFcfa(p.balance.unlockThreshold)} />
             {p.balance.unlockedByThisPayment && (
               <p className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-600">
                 <KeyRound className="h-3.5 w-3.5" /> Ce paiement a débloqué l'accès au contenu.
@@ -152,17 +144,17 @@ function PaymentDetail() {
               <PaymentStatusBadge status={e.paymentStatus} />
             </div>
             <ProgressBar value={e.progress} />
-            <Row label="Versé" value={formatFcfa(e.amountPaid)} />
-            <Row label="Reste" value={formatFcfa(e.remaining)} />
-            <Row
+            <PaymentDetailRow label="Versé" value={formatFcfa(e.amountPaid)} />
+            <PaymentDetailRow label="Reste" value={formatFcfa(e.remaining)} />
+            <PaymentDetailRow
               label="Accès au contenu"
               value={e.accessUnlocked
                 ? <span className="inline-flex items-center gap-1 text-emerald-600"><CheckCircle2 className="h-3.5 w-3.5" /> Débloqué</span>
                 : <span className="inline-flex items-center gap-1 text-muted-foreground"><Lock className="h-3.5 w-3.5" /> Verrouillé</span>}
             />
-            {e.accessUnlockedAt && <Row label="Débloqué le" value={formatEnrollmentDate(e.accessUnlockedAt)} />}
-            <Row label="Inscrit le" value={formatEnrollmentDate(e.enrolledAt)} />
-            {e.completedAt && <Row label="Terminé le" value={formatEnrollmentDate(e.completedAt)} />}
+            {e.accessUnlockedAt && <PaymentDetailRow label="Débloqué le" value={formatEnrollmentDate(e.accessUnlockedAt)} />}
+            <PaymentDetailRow label="Inscrit le" value={formatEnrollmentDate(e.enrolledAt)} />
+            {e.completedAt && <PaymentDetailRow label="Terminé le" value={formatEnrollmentDate(e.completedAt)} />}
           </div>
         </div>
       </div>

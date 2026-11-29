@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { GraduationCap, ClipboardClock, Wallet, Speech } from "lucide-react";
 import { PageHeader, DataTable } from "@/components/site";
 import { useAdminTrainingRegistrationsList } from "@/stores/useTrainingRegistrationsStore";
-import { type APIAdminTrainingRegistration, getStatusBadge, getStatusLabel, } from "@/data/trainingRegistrations";
+import { type APIAdminTrainingRegistration } from "@/data/trainingRegistrations";
+import { trainingRegistrationTableColumns } from "@/components/pages/trainings/registrations/TableColumns";
 import { SITE } from "@/data/site";
 
 export const Route = createFileRoute("/_admin/trainings/registrations/")({
@@ -48,49 +49,7 @@ function AdminTrainingRegistrations() {
         isLoading={isLoading}
         searchKeys={["firstName", "lastName", "email", "training"]}
         onView={(r) => navigate({ to: "/trainings/registrations/$id", params: { id: r.id } })}
-        columns={[
-          {
-            key: "training",
-            label: "Formation",
-            render: (r) => <span className="text-xs font-semibold">{r.training}</span>,
-          },
-          {
-            key: "firstName",
-            label: "Candidat",
-            render: (r) => (
-              <div>
-                <div className="font-medium text-foreground">{r.firstName} {r.lastName}</div>
-                <div className="text-xs text-muted-foreground">{r.email}</div>
-              </div>
-            ),
-          },
-          {
-            key: "schedulePreference",
-            label: "Créneau souhaité",
-            render: (r) => <span className="text-xs text-muted-foreground">{r.schedulePreference || "-"}</span>,
-          },
-          {
-            key: "createdAt",
-            label: "Reçu le",
-            render: (r) => (
-              <span className="text-xs text-muted-foreground">
-                {new Date(r.createdAt.replace("Z", "")).toLocaleString("fr-FR", {
-                  dateStyle: "short",
-                  timeStyle: "short",
-                })}
-              </span>
-            ),
-          },
-          {
-            key: "status",
-            label: "Statut",
-            render: (r) => (
-              <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${getStatusBadge(r.status)}`}>
-                {getStatusLabel(r.status)}
-              </span>
-            ),
-          },
-        ]}
+        columns={trainingRegistrationTableColumns}
       />
     </>
   );

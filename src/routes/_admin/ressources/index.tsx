@@ -35,6 +35,7 @@ function AdminResources() {
         onCreate={() => setCreateOpen(true)}
         createLabel="Nouvelle ressource"
         onView={(resource) => navigate({ to: "/ressources/$id", params: { id: resource.id } })}
+        onEdit={(resource) => navigate({ to: "/ressources/$id", params: { id: resource.id } })}
         onDelete={setToDelete}
         columns={columns}
       />

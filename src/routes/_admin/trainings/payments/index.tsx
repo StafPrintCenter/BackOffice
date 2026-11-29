@@ -7,10 +7,8 @@ import {
   type PaymentsFiltersValue,
 } from "@/components/pages/trainings/payments/Filters";
 import { PaymentsSummary } from "@/components/pages/trainings/payments/Summary";
-import { PaymentMethodBadge } from "@/components/pages/trainings/payments/MethodBadge";
-import { PaymentStatusBadge } from "@/components/pages/trainings/enrollments/Badges";
-import { formatFcfa } from "@/data/trainingEnrollments";
-import { formatPaymentDate, APIPaymentListItem, PAYMENT_METHODS } from "@/data/trainingPayments";
+import { trainingPaymentTableColumns } from "@/components/pages/trainings/payments/TableColumns";
+import { APIPaymentListItem, PAYMENT_METHODS } from "@/data/trainingPayments";
 import { useTrainingPaymentsList } from "@/stores/useTrainingPaymentsStore";
 import { useAdminListFilters } from "@/lib/filters/list";
 import { SITE } from "@/data/site";
@@ -97,56 +95,7 @@ function PaymentsPage() {
           showSearch={false}
           showFilters={false}
           onView={(r) => navigate({ to: "/trainings/payments/$id", params: { id: r.paymentId } })}
-          columns={[
-            {
-              key: "paidAt",
-              label: "Date",
-              render: (r) => (
-                <span className="whitespace-nowrap text-xs text-muted-foreground">
-                  {formatPaymentDate(r.paidAt)}
-                </span>
-              ),
-            },
-            {
-              key: "studentName",
-              label: "Apprenant",
-              render: (r) => (
-                <div>
-                  <div className="font-medium">{r.studentName}</div>
-                  <div className="text-xs text-muted-foreground">{r.studentEmail}</div>
-                </div>
-              ),
-            },
-            {
-              key: "trainingTitle",
-              label: "Formation",
-              render: (r) => <span>{r.trainingTitle}</span>,
-            },
-            {
-              key: "amount",
-              label: "Montant",
-              render: (r) => (
-                <span className="whitespace-nowrap font-semibold">{formatFcfa(r.amount)}</span>
-              ),
-            },
-            {
-              key: "method",
-              label: "Moyen",
-              render: (r) => <PaymentMethodBadge method={r.method} />,
-            },
-            {
-              key: "paymentStatus",
-              label: "Solde inscription",
-              render: (r) => (
-                <div className="flex items-center gap-2">
-                  <PaymentStatusBadge status={r.paymentStatus} />
-                  <span className="text-xs text-muted-foreground">
-                    reste {formatFcfa(r.enrollmentRemaining)}
-                  </span>
-                </div>
-              ),
-            },
-          ]}
+          columns={trainingPaymentTableColumns}
         />
       )}
     </>

@@ -151,6 +151,7 @@ function AdminTrainings() {
         }}
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/trainings/catalogs/$id", params: { id: r.id } })}
+        onEdit={(r) => navigate({ to: "/trainings/catalogs/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}
         columns={[
           { key: "title", label: "Titre", render: (r) => <div className="font-medium">{r.title}</div> },

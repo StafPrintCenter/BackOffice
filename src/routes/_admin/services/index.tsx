@@ -2,53 +2,33 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/error";
-import { z } from "zod";
 import { PageHeader, ConfirmDelete, DataTable } from "@/components/site";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
-import { useAdminServicesList, useCreateAdminService, useUpdateAdminService, useDeleteAdminService } from "@/stores/useServicesStore";
-import { SERVICE_CATEGORIES, type APIAdminServiceListItem, type AdminServicePayload, type ServiceCategoryEnum, getServiceCategoryConfig } from "@/data/services";
+import {
+  useAdminServicesList,
+  useCreateAdminService,
+  useUpdateAdminService,
+  useDeleteAdminService,
+} from "@/stores/useServicesStore";
+import type {
+  APIAdminServiceListItem,
+  AdminServicePayload,
+  ServiceCategoryEnum,
+} from "@/data/services";
 import { SITE } from "@/data/site";
+import { ServiceFormDialog } from "@/components/pages/services/home/FormDialog";
+import {
+  emptyServiceForm,
+  serviceFormSchema,
+  type ServiceFormValues,
+} from "@/components/pages/services/home/FormSchema";
+import { serviceTableColumns } from "@/components/pages/services/home/TableColumns";
 
 export const Route = createFileRoute("/_admin/services/")({
   head: () => ({
-    meta: [
-      { title: `Services | ${SITE.name}` },
-      { name: "robots", content: "noindex" },
-    ],
+    meta: [{ title: `Services | ${SITE.name}` }, { name: "robots", content: "noindex" }],
   }),
   component: AdminServices,
 });
-
-const schema = z.object({
-  title: z.string().trim().min(2, "Le titre doit faire au moins 2 caractères").max(100),
-  slug: z.string().trim().max(100).optional(),
-  category: z.enum(["digital", "impression", "formation"], {
-    required_error: "Veuillez choisir un type de prestation",
-  }),
-  icon: z.string().trim().min(1, "L'icône est requise").max(50),
-  color: z.string().trim().min(1, "La couleur est requise").max(20),
-  featured: z.boolean(),
-  short: z.string().trim().min(2, "La description courte est requise").max(300),
-  long: z.string().trim().min(10, "La description longue doit faire au moins 10 caractères").max(2000),
-});
-
-type FormValues = z.infer<typeof schema>;
-
-const empty: FormValues = {
-  title: "",
-  slug: "",
-  category: "digital",
-  icon: "Sparkles",
-  color: "#E07856",
-  featured: false,
-  short: "",
-  long: "",
-};
 
 function AdminServices() {
   const navigate = useNavigate();
@@ -58,13 +38,15 @@ function AdminServices() {
   const updateMutation = useUpdateAdminService();
   const removeMutation = useDeleteAdminService();
 
-  const [dialog, setDialog] = useState<{ open: boolean; row?: APIAdminServiceListItem }>({ open: false });
-  const [form, setForm] = useState<FormValues>(empty);
+  const [dialog, setDialog] = useState<{ open: boolean; row?: APIAdminServiceListItem }>({
+    open: false,
+  });
+  const [form, setForm] = useState<ServiceFormValues>(emptyServiceForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [toDelete, setToDelete] = useState<APIAdminServiceListItem | null>(null);
 
   const openCreate = () => {
-    setForm(empty);
+    setForm(emptyServiceForm);
     setErrors({});
     setDialog({ open: true });
   };
@@ -85,7 +67,7 @@ function AdminServices() {
   };
 
   const submit = () => {
-    const parsed = schema.safeParse(form);
+    const parsed = serviceFormSchema.safeParse(form);
     if (!parsed.success) {
       const errs: Record<string, string> = {};
       parsed.error.issues.forEach((i) => {
@@ -116,8 +98,9 @@ function AdminServices() {
             toast.success("Service modifié");
             setDialog({ open: false });
           },
-          onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de la modification")),
-        }
+          onError: (error) =>
+            toast.error(getApiErrorMessage(error, "Erreur lors de la modification")),
+        },
       );
     } else {
       createMutation.mutate(payload, {
@@ -132,10 +115,7 @@ function AdminServices() {
 
   return (
     <>
-      <PageHeader
-        title="Services"
-        description="Gérez les prestations affichées sur le site."
-      />
+      <PageHeader title="Services" description="Gérez les prestations affichées sur le site." />
 
       <DataTable<APIAdminServiceListItem>
         data={items}
@@ -146,123 +126,19 @@ function AdminServices() {
         onView={(r) => navigate({ to: "/services/$id", params: { id: r.id } })}
         onEdit={openEdit}
         onDelete={(r) => setToDelete(r)}
-        columns={[
-          {
-            key: "title",
-            label: "Titre",
-            render: (r) => (
-              <div className="max-w-45 sm:max-w-xs md:max-w-md">
-                <div className="sm:hidden flex items-baseline gap-1.5 truncate text-sm">
-                  <span className="font-medium truncate">{r.title}</span>
-                  {r.slug && <span className="text-xs text-muted-foreground truncate">({r.slug})</span>}
-                </div>
-                <div className="hidden sm:block">
-                  <div className="font-medium leading-snug">{r.title}</div>
-                  {r.slug && <span className="font-mono text-xs font-medium text-primary">{r.slug}</span>}
-                </div>
-              </div>
-            ),
-          },
-          {
-            key: "category",
-            label: "Catégorie",
-            render: (r) => {
-              const categoryConfig = getServiceCategoryConfig(r.category);
-              return (
-                <span
-                  className={`inline-flex items-center px-2 py-0.5 rounded border text-xs font-semibold capitalize ${categoryConfig.badgeClass}`}
-                >
-                  {categoryConfig.label}
-                </span>
-              );
-            },
-          },
-          {
-            key: "featured",
-            label: "En vedette",
-            render: (r) =>
-              r.featured ? (
-                <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-semibold text-amber-600">Oui</span>
-              ) : (
-                <span className="text-xs text-muted-foreground">-</span>
-              ),
-          },
-          {
-            key: "short",
-            label: "Description",
-            render: (r) => <div className="max-w-md text-muted-foreground line-clamp-1">{r.short}</div>,
-          },
-        ]}
+        columns={serviceTableColumns}
       />
 
-      <Dialog open={dialog.open} onOpenChange={(v) => setDialog({ open: v, row: dialog.row })}>
-        <DialogContent className="max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>{dialog.row ? "Modifier le service" : "Nouveau service"}</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <Label>Titre</Label>
-                <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-                {errors.title && <p className="text-xs text-destructive mt-1">{errors.title}</p>}
-              </div>
-              <div>
-                <Label>Slug (optionnel)</Label>
-                <Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} />
-                {errors.slug && <p className="text-xs text-destructive mt-1">{errors.slug}</p>}
-              </div>
-              <div>
-                <Label>Catégorie</Label>
-                <select
-                  value={form.category}
-                  onChange={(e) => setForm({ ...form, category: e.target.value as ServiceCategoryEnum })}
-                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-medium"
-                >
-                  {SERVICE_CATEGORIES.map((cat) => (
-                    <option key={cat.value} value={cat.value}>
-                      {cat.label}
-                    </option>
-                  ))}
-                </select>
-                {errors.category && <p className="text-xs text-destructive mt-1">{errors.category}</p>}
-              </div>
-              <div>
-                <Label>Icône (Lucide)</Label>
-                <Input value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} placeholder="Printer" />
-                {errors.icon && <p className="text-xs text-destructive mt-1">{errors.icon}</p>}
-              </div>
-              <div>
-                <Label>Couleur (HEX)</Label>
-                <Input value={form.color} onChange={(e) => setForm({ ...form, color: e.target.value })} />
-                {errors.color && <p className="text-xs text-destructive mt-1">{errors.color}</p>}
-              </div>
-              <div className="flex items-center justify-between rounded-lg border p-3">
-                <Label className="cursor-pointer">En vedette</Label>
-                <Switch checked={form.featured} onCheckedChange={(v) => setForm({ ...form, featured: v })} />
-              </div>
-            </div>
-            <div>
-              <Label>Description courte</Label>
-              <Input value={form.short} onChange={(e) => setForm({ ...form, short: e.target.value })} />
-              {errors.short && <p className="text-xs text-destructive mt-1">{errors.short}</p>}
-            </div>
-            <div>
-              <Label>Description longue</Label>
-              <Textarea rows={5} value={form.long} onChange={(e) => setForm({ ...form, long: e.target.value })} />
-              {errors.long && <p className="text-xs text-destructive mt-1">{errors.long}</p>}
-            </div>
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDialog({ open: false })}>
-              Annuler
-            </Button>
-            <Button onClick={submit} disabled={createMutation.isPending || updateMutation.isPending}>
-              {dialog.row ? "Enregistrer" : "Créer"}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <ServiceFormDialog
+        open={dialog.open}
+        row={dialog.row}
+        form={form}
+        errors={errors}
+        isPending={createMutation.isPending || updateMutation.isPending}
+        onOpenChange={(open) => setDialog({ open, row: dialog.row })}
+        onChange={setForm}
+        onSubmit={submit}
+      />
 
       <ConfirmDelete
         open={!!toDelete}
@@ -274,7 +150,8 @@ function AdminServices() {
               toast.success("Service supprimé");
               setToDelete(null);
             },
-            onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de la suppression")),
+            onError: (error) =>
+              toast.error(getApiErrorMessage(error, "Erreur lors de la suppression")),
           });
         }}
         title={`Supprimer "${toDelete?.title}" ?`}

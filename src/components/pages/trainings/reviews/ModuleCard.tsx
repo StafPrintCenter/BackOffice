@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { getContentCreator, getContentStatusBadgeClass, getContentStatusLabel } from "@/data/trainingModules";
 import type { ContentReviewDecision, PendingReviewModule } from "@/data/contentReviews";
 import type { ReviewTarget } from "./DecisionDialog";
-import { formatReviewDate } from "../../../../lib/formatDate";
+import { formatReviewDate } from "@/lib/formatDate";
 import { ReviewLessonCard } from "./LessonCard";
 
 export function ReviewModuleCard({

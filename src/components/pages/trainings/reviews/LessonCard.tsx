@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { getContentCreator, getContentStatusBadgeClass, getContentStatusLabel, getLessonKindIcon, LESSON_KIND_LABELS } from "@/data/trainingModules";
 import type { ContentReviewDecision, PendingReviewLesson } from "@/data/contentReviews";
 import type { ReviewTarget } from "./DecisionDialog";
-import { formatReviewDate } from "../../../../lib/formatDate";
+import { formatReviewDate } from "@/lib/formatDate";
 
 type Props = {
   lesson: PendingReviewLesson;

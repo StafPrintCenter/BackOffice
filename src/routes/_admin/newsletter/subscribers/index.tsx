@@ -6,6 +6,7 @@ import { getApiErrorMessage } from "@/lib/api/error";
 import { Megaphone } from "lucide-react";
 import { PageHeader, ConfirmDelete, DataTable } from "@/components/site";
 import { useAdminNewsletterSubscribersList, useDeleteAdminNewsletterSubscriber } from "@/stores/useNewsletterSubscribersStore";
+import { useAdminCategoriesList } from "@/stores/useCategoriesStore";
 import { getNewsletterSubscriberSourceLabel, type APIAdminNewsletterSubscriberListItem } from "@/data/newsletterSubscriber";
 import { SITE } from "@/data/site";
 
@@ -27,6 +28,7 @@ function statusBadge(row: APIAdminNewsletterSubscriberListItem) {
 function AdminNewsletterSubscribers() {
   const navigate = useNavigate();
   const { items, isLoading } = useAdminNewsletterSubscribersList({ perPage: 100 });
+  const { items: categories } = useAdminCategoriesList({ perPage: 100, context: "newsletter" });
   const removeMutation = useDeleteAdminNewsletterSubscriber();
 
   const [toDelete, setToDelete] = useState<APIAdminNewsletterSubscriberListItem | null>(null);
@@ -48,6 +50,12 @@ function AdminNewsletterSubscribers() {
         data={items}
         isLoading={isLoading}
         searchKeys={["email", "firstName", "lastName"]}
+        filterOptions={{
+          category: categories.map((category) => ({
+            value: category.slug,
+            label: category.name,
+          })),
+        }}
         onView={(r) => navigate({ to: "/newsletter/subscribers/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}
         columns={[

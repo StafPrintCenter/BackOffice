@@ -70,6 +70,12 @@ function AdminFaqs() {
         data={sorted}
         isLoading={isLoading}
         searchKeys={["question", "answer", "category"]}
+        filterOptions={{
+          category: categories.map((category) => ({
+            value: category.slug,
+            label: category.name,
+          })),
+        }}
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/faqs/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}

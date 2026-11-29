@@ -10,7 +10,6 @@ import {
   Calendar,
   UserRoundPlus,
   GraduationCap,
-  Search,
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
@@ -25,6 +24,7 @@ import {
   Speech,
 } from "lucide-react";
 import { PageHeader } from "@/components/site";
+import { AdminListSearch } from "@/components/site/AdminListSearch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -202,15 +202,12 @@ function AdminContentReviews() {
 
       {/* Recherche + tri */}
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <div className="relative max-w-sm flex-1 min-w-50">
-          <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            className="pl-8"
-            placeholder="Rechercher une formation, un module, une leçon ou un quiz..."
-            value={search}
-            onChange={(e) => listFilters.update({ query: e.target.value })}
-          />
-        </div>
+        <AdminListSearch
+          className="min-w-50 flex-1"
+          placeholder="Rechercher une formation, un module, une leçon ou un quiz..."
+          value={search}
+          onSearch={(query) => listFilters.update({ query: query || undefined })}
+        />
 
         <Select
           value={sortBy}

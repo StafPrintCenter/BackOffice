@@ -38,6 +38,11 @@ function AdminArticles() {
         data={items}
         isLoading={isLoading}
         searchKeys={["title", "category", "author"]}
+        filterOptions={{
+          category: categories
+            .filter((category) => category.isArticleCategory)
+            .map((category) => ({ value: category.slug, label: category.name })),
+        }}
         onCreate={() => setCreateOpen(true)}
         onView={(r) => navigate({ to: "/articles/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}

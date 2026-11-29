@@ -144,6 +144,9 @@ function AdminTrainings() {
         data={items}
         isLoading={isLoading}
         searchKeys={["title", "theme"]}
+        filterOptions={{
+          category: themes.map((theme) => ({ value: theme.slug, label: theme.name })),
+        }}
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/trainings/catalogs/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}

@@ -80,6 +80,12 @@ function AdminProjects() {
         data={items}
         isLoading={isLoading}
         searchKeys={["title", "category", "client"]}
+        filterOptions={{
+          category: categories.map((category) => ({
+            value: category.slug,
+            label: category.name,
+          })),
+        }}
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/projects/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}

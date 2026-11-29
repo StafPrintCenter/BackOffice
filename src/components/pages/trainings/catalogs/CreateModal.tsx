@@ -11,8 +11,6 @@ interface TrainingCreateModalProps {
   themes: APIAdminCategory[];
   errors: Record<string, string>;
   isPending: boolean;
-  isLoadingDetail: boolean;
-  detailError: boolean;
   onOpenChange: (open: boolean) => void;
   onChange: (form: AdminTrainingPayload) => void;
   onSubmit: () => void;
@@ -25,8 +23,6 @@ export function TrainingCreateModal({
   themes,
   errors,
   isPending,
-  isLoadingDetail,
-  detailError,
   onOpenChange,
   onChange,
   onSubmit,
@@ -37,23 +33,15 @@ export function TrainingCreateModal({
         <DialogHeader>
           <DialogTitle>{isEditing ? "Modifier la formation" : "Nouvelle formation"}</DialogTitle>
         </DialogHeader>
-        {isEditing && isLoadingDetail ? (
-          <div className="py-12 text-center text-sm text-muted-foreground">Chargement de la formation...</div>
-        ) : isEditing && detailError ? (
-          <div className="py-12 text-center text-sm text-destructive">Impossible de charger les détails de cette formation.</div>
-        ) : (
-          <>
-            {Object.keys(errors).length > 0 && (
-              <ul className="list-disc space-y-1 rounded-lg border border-destructive/30 bg-destructive/5 px-5 py-3 text-xs text-destructive">
-                {Object.entries(errors).map(([field, message]) => <li key={field}>{message}</li>)}
-              </ul>
-            )}
-            <TrainingDetailEditForm form={form} setForm={onChange} themes={themes} />
-          </>
+        {Object.keys(errors).length > 0 && (
+          <ul className="list-disc space-y-1 rounded-lg border border-destructive/30 bg-destructive/5 px-5 py-3 text-xs text-destructive">
+            {Object.entries(errors).map(([field, message]) => <li key={field}>{message}</li>)}
+          </ul>
         )}
+        <TrainingDetailEditForm form={form} setForm={onChange} themes={themes} className="space-y-4" />
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Annuler</Button>
-          <Button onClick={onSubmit} disabled={isPending || (isEditing && (isLoadingDetail || detailError))}>{isEditing ? "Enregistrer" : "Créer"}</Button>
+          <Button onClick={onSubmit} disabled={isPending}>{isEditing ? "Enregistrer" : "Créer"}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

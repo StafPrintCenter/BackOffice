@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import type { APIAdminSession } from "@/data/security-session";
+import { formatFullDate } from "@/lib/formatDate";
 
 const DEVICE_ICONS = { desktop: Monitor, mobile: Smartphone, tablet: Tablet } as const;
 
@@ -13,15 +14,6 @@ const AUTH_METHOD_LABELS: Record<string, string> = {
   passkey: "Clé d'accès (passkey)",
   recovery: "Code de secours",
 };
-
-const formatDateTime = (value: string) =>
-  new Date(value).toLocaleString("fr-FR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
 
 interface SessionCardProps {
   session: APIAdminSession;
@@ -87,15 +79,15 @@ export function SessionCard({
       <dl className="mt-4 grid gap-3 text-xs sm:grid-cols-3">
         <div>
           <dt className="text-muted-foreground">Connectée le</dt>
-          <dd className="mt-0.5 font-medium">{formatDateTime(session.createdAt)}</dd>
+          <dd className="mt-0.5 font-medium">{formatFullDate(session.createdAt)}</dd>
         </div>
         <div>
           <dt className="text-muted-foreground">Dernière activité</dt>
-          <dd className="mt-0.5 font-medium">{formatDateTime(session.lastUsedAt)}</dd>
+          <dd className="mt-0.5 font-medium">{formatFullDate(session.lastUsedAt)}</dd>
         </div>
         <div>
           <dt className="text-muted-foreground">Expire le</dt>
-          <dd className="mt-0.5 font-medium">{formatDateTime(session.expiresAt)}</dd>
+          <dd className="mt-0.5 font-medium">{formatFullDate(session.expiresAt)}</dd>
         </div>
       </dl>
     </li>

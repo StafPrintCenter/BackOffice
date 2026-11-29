@@ -15,11 +15,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { STAT_KEYS, type StatKeyType } from "@/data/stats";
+import { STAT_KEYS, type APIAdminStat, type StatKeyType } from "@/data/stats";
 import type { StatFormValues } from "./FormSchema";
 
 interface StatFormDialogProps {
   open: boolean;
+  stat?: APIAdminStat;
   form: StatFormValues;
   errors: Record<string, string>;
   isPending: boolean;
@@ -30,6 +31,7 @@ interface StatFormDialogProps {
 
 export function StatFormDialog({
   open,
+  stat,
   form,
   errors,
   isPending,
@@ -41,7 +43,7 @@ export function StatFormDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Nouvelle statistique</DialogTitle>
+          <DialogTitle>{stat ? "Modifier la statistique" : "Nouvelle statistique"}</DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
           <div>
@@ -97,7 +99,7 @@ export function StatFormDialog({
             Annuler
           </Button>
           <Button onClick={onSubmit} disabled={isPending}>
-            Créer
+            {stat ? "Enregistrer" : "Créer"}
           </Button>
         </DialogFooter>
       </DialogContent>

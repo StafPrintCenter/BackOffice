@@ -3,7 +3,12 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/error";
 import { PageHeader, ConfirmDelete, DataTable } from "@/components/site";
-import { useAdminStatsList, useCreateAdminStat, useDeleteAdminStat } from "@/stores/useStatsStore";
+import {
+  useAdminStatsList,
+  useCreateAdminStat,
+  useDeleteAdminStat,
+  useUpdateAdminStat,
+} from "@/stores/useStatsStore";
 import type { APIAdminStat, AdminStatPayload } from "@/data/stats";
 import { SITE } from "@/data/site";
 import { StatFormDialog } from "@/components/pages/stats/home/FormDialog";
@@ -12,6 +17,7 @@ import {
   statFormSchema,
   type StatFormValues,
 } from "@/components/pages/stats/home/FormSchema";
+import { statTableColumns } from "@/components/pages/stats/home/TableColumns";
 
 export const Route = createFileRoute("/_admin/stats/")({
   head: () => ({
@@ -25,15 +31,25 @@ function AdminStats() {
   const { items, isLoading } = useAdminStatsList();
 
   const createMutation = useCreateAdminStat();
+  const updateMutation = useUpdateAdminStat();
   const removeMutation = useDeleteAdminStat();
 
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<StatFormValues>(emptyStatForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [selectedStat, setSelectedStat] = useState<APIAdminStat | null>(null);
   const [toDelete, setToDelete] = useState<APIAdminStat | null>(null);
 
   const openCreate = () => {
+    setSelectedStat(null);
     setForm(emptyStatForm);
+    setErrors({});
+    setOpen(true);
+  };
+
+  const openEdit = (stat: APIAdminStat) => {
+    setSelectedStat(stat);
+    setForm({ key: stat.key, label: stat.label, value: stat.value, suffix: stat.suffix });
     setErrors({});
     setOpen(true);
   };
@@ -48,7 +64,24 @@ function AdminStats() {
       setErrors(errs);
       return;
     }
-    createMutation.mutate(parsed.data as AdminStatPayload, {
+    const payload = parsed.data as AdminStatPayload;
+    if (selectedStat) {
+      updateMutation.mutate(
+        { id: selectedStat.id, payload },
+        {
+          onSuccess: () => {
+            toast.success("Statistique modifiée");
+            setOpen(false);
+            setSelectedStat(null);
+          },
+          onError: (error) =>
+            toast.error(getApiErrorMessage(error, "Erreur lors de la modification")),
+        },
+      );
+      return;
+    }
+
+    createMutation.mutate(payload, {
       onSuccess: () => {
         toast.success("Statistique créée");
         setOpen(false);
@@ -72,40 +105,21 @@ function AdminStats() {
         createLabel="Nouvelle statistique"
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/stats/$id", params: { id: r.id } })}
-        onEdit={(r) => navigate({ to: "/stats/$id", params: { id: r.id } })}
+        onEdit={openEdit}
         onDelete={(r) => setToDelete(r)}
-        columns={[
-          {
-            key: "key",
-            label: "Clé",
-            render: (r) => (
-              <code className="font-mono text-xs font-medium text-primary">{r.key}</code>
-            ),
-          },
-          {
-            key: "label",
-            label: "Libellé",
-            render: (r) => <div className="font-medium">{r.label}</div>,
-          },
-          {
-            key: "value",
-            label: "Valeur",
-            render: (r) => (
-              <span className="font-display text-lg font-bold text-primary">
-                {r.value}
-                {r.suffix}
-              </span>
-            ),
-          },
-        ]}
+        columns={statTableColumns}
       />
 
       <StatFormDialog
         open={open}
+        stat={selectedStat ?? undefined}
         form={form}
         errors={errors}
-        isPending={createMutation.isPending}
-        onOpenChange={setOpen}
+        isPending={createMutation.isPending || updateMutation.isPending}
+        onOpenChange={(value) => {
+          setOpen(value);
+          if (!value) setSelectedStat(null);
+        }}
         onChange={setForm}
         onSubmit={submit}
       />

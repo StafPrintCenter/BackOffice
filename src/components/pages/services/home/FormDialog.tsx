@@ -4,11 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import {
-  SERVICE_CATEGORIES,
-  type APIAdminServiceListItem,
-  type ServiceCategoryEnum,
-} from "@/data/services";
+import { SERVICE_CATEGORIES, type APIAdminServiceListItem, type ServiceCategoryEnum } from "@/data/services";
 import type { ServiceFormValues } from "./FormSchema";
 
 interface ServiceFormDialogProps {

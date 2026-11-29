@@ -3,24 +3,11 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/error";
 import { PageHeader, ConfirmDelete, DataTable } from "@/components/site";
-import {
-  useAdminServicesList,
-  useCreateAdminService,
-  useUpdateAdminService,
-  useDeleteAdminService,
-} from "@/stores/useServicesStore";
-import type {
-  APIAdminServiceListItem,
-  AdminServicePayload,
-  ServiceCategoryEnum,
-} from "@/data/services";
+import { useAdminServicesList, useCreateAdminService, useUpdateAdminService, useDeleteAdminService } from "@/stores/useServicesStore";
+import type { APIAdminServiceListItem, AdminServicePayload, ServiceCategoryEnum } from "@/data/services";
 import { SITE } from "@/data/site";
-import { ServiceFormDialog } from "@/components/pages/services/home/FormDialog";
-import {
-  emptyServiceForm,
-  serviceFormSchema,
-  type ServiceFormValues,
-} from "@/components/pages/services/home/FormSchema";
+import { } from "@/components/pages/services/home/FormDialog";
+import { ServiceFormDialog, emptyServiceForm, serviceFormSchema, type ServiceFormValues } from "@/components/pages/services/home";
 import { serviceTableColumns } from "@/components/pages/services/home/TableColumns";
 
 export const Route = createFileRoute("/_admin/services/")({

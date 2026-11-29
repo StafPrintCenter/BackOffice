@@ -3,21 +3,10 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/error";
 import { PageHeader, ConfirmDelete, DataTable } from "@/components/site";
-import {
-  useAdminStatsList,
-  useCreateAdminStat,
-  useDeleteAdminStat,
-  useUpdateAdminStat,
-} from "@/stores/useStatsStore";
+import { useAdminStatsList, useCreateAdminStat, useDeleteAdminStat, useUpdateAdminStat } from "@/stores/useStatsStore";
 import type { APIAdminStat, AdminStatPayload } from "@/data/stats";
 import { SITE } from "@/data/site";
-import {
-  StatFormDialog,
-  emptyStatForm,
-  statFormSchema,
-  statTableColumns,
-  type StatFormValues,
-} from "@/components/pages/stats/home";
+import { StatFormDialog, emptyStatForm, statFormSchema, statTableColumns, type StatFormValues } from "@/components/pages/stats/home";
 
 export const Route = createFileRoute("/_admin/stats/")({
   head: () => ({

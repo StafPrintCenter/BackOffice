@@ -4,20 +4,10 @@ import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/error";
 import { ConfirmDelete } from "@/components/site";
-import {
-  useAdminTrainingRegistrationDetail,
-  useUpdateAdminTrainingRegistrationStatus,
-  useDeleteAdminTrainingRegistration,
-} from "@/stores/useTrainingRegistrationsStore";
+import { useAdminTrainingRegistrationDetail, useUpdateAdminTrainingRegistrationStatus, useDeleteAdminTrainingRegistration } from "@/stores/useTrainingRegistrationsStore";
 import type { AdminTrainingRegistrationStatusPayload } from "@/data/trainingRegistrations";
 import { SITE } from "@/data/site";
-import {
-  TrainingRegistrationDetailHeader,
-  CandidateCard,
-  RegistrationSubmissionCard,
-  RegistrationReviewHistoryCard,
-  RegistrationStatusSidebar,
-} from "@/components/pages/trainings/registrations";
+import { TrainingRegistrationDetailHeader, CandidateCard, RegistrationSubmissionCard, RegistrationReviewHistoryCard, RegistrationStatusSidebar } from "@/components/pages/trainings/registrations";
 
 export const Route = createFileRoute("/_admin/trainings/registrations/$id")({
   head: () => ({

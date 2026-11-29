@@ -2,12 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PageHeader, DataTable } from "@/components/site";
 import { GraduationCap, ClipboardClock, UserRoundPlus, Speech } from "lucide-react";
-import {
-  PaymentsFilters,
-  type PaymentsFiltersValue,
-  PaymentsSummary,
-  trainingPaymentTableColumns,
-} from "@/components/pages/trainings/payments";
+import { PaymentsFilters, type PaymentsFiltersValue, PaymentsSummary, trainingPaymentTableColumns } from "@/components/pages/trainings/payments";
 import { APIPaymentListItem, PAYMENT_METHODS } from "@/data/trainingPayments";
 import { useTrainingPaymentsList } from "@/stores/useTrainingPaymentsStore";
 import { useAdminListFilters } from "@/lib/filters/list";

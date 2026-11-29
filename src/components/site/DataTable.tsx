@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Search, Plus, Pencil, Trash2, Eye } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +13,8 @@ import {
 } from "@/components/ui/select";
 import { EmptyState } from "@/components/site/States";
 import { useAdminListFilters } from "@/lib/admin/list-filters";
+import { AdminListSearch } from "@/components/site/AdminListSearch";
+import type { AdminListFilterOption } from "@/lib/admin/list-filter-types";
 
 export interface Column<T> {
   key: keyof T | string;
@@ -32,6 +34,7 @@ export function DataTable<T extends { id: string }>({
   isLoading,
   showSearch = true,
   showFilters = true,
+  filterOptions,
 }: {
   data: T[];
   columns: Column<T>[];
@@ -44,6 +47,7 @@ export function DataTable<T extends { id: string }>({
   isLoading?: boolean;
   showSearch?: boolean;
   showFilters?: boolean;
+  filterOptions?: Record<string, readonly AdminListFilterOption[]>;
 }) {
   const listFilters = useAdminListFilters();
   const queryClient = useQueryClient();
@@ -99,19 +103,14 @@ export function DataTable<T extends { id: string }>({
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         {canSearch && (
-          <div className="relative w-full max-w-sm">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Rechercher..."
-              value={query}
-              onChange={(e) => {
-                if (listFilters.supportsQuery) listFilters.update({ query: e.target.value });
-                else setLocalQuery(e.target.value);
-                setPage(1);
-              }}
-              className="pl-9"
-            />
-          </div>
+          <AdminListSearch
+            value={query}
+            onSearch={(value) => {
+              if (listFilters.supportsQuery) listFilters.update({ query: value || undefined });
+              else setLocalQuery(value);
+              setPage(1);
+            }}
+          />
         )}
         {onCreate && (
           <Button onClick={onCreate}>
@@ -143,6 +142,36 @@ export function DataTable<T extends { id: string }>({
                       <SelectItem value="all">Tous · {field.label}</SelectItem>
                       <SelectItem value="true">Oui</SelectItem>
                       <SelectItem value="false">Non</SelectItem>
+                    </SelectContent>
+                  </Select>
+                );
+              }
+
+              const options = field.options ?? filterOptions?.[field.name] ?? [];
+              if (field.type === "select") {
+                return (
+                  <Select
+                    key={field.name}
+                    value={String(value ?? "__all")}
+                    onValueChange={(next) => {
+                      listFilters.update({
+                        [field.name]: next === "__all" ? undefined : next,
+                      });
+                      setPage(1);
+                    }}
+                  >
+                    <SelectTrigger className="w-48">
+                      <SelectValue placeholder={field.label} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="__all">
+                        {field.allLabel ?? `Tous · ${field.label}`}
+                      </SelectItem>
+                      {options.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 );

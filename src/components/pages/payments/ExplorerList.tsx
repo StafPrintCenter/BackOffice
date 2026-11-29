@@ -4,7 +4,8 @@ import { PageHeader } from "@/components/site";
 import { getApiErrorMessage } from "@/lib/api/error";
 import type { FedaPayListItem, FedaPayResource } from "@/data/fedapayPayments";
 import { useFedaPayExplorerList } from "@/stores/useFedaPayExplorerStore";
-import { getAdminListPage, useAdminListFilters } from "@/lib/filters/list";
+import { AdminListSearch } from "@/components/site/AdminListSearch";
+import { getAdminListPage, getAdminListString, useAdminListFilters } from "@/lib/filters/list";
 
 type Column<T> = {
   key: string;
@@ -19,6 +20,7 @@ type Props<T extends FedaPayListItem> = {
   actions?: ReactNode;
   columns: Column<T>[];
   onSelect: (row: T) => void;
+  searchText: (row: T) => string;
 };
 
 export function FedaPayExplorerList<T extends FedaPayListItem>({
@@ -28,19 +30,38 @@ export function FedaPayExplorerList<T extends FedaPayListItem>({
   actions,
   columns,
   onSelect,
+  searchText,
 }: Props<T>) {
   const listFilters = useAdminListFilters(`fedapay-${resource}`);
   const page = getAdminListPage(listFilters.values, "page");
   const perPage = getAdminListPage(listFilters.values, "perPage", 12);
+  const query = getAdminListString(listFilters.values, "query").trim().toLowerCase();
   const { items, meta, isLoading, isError, error } = useFedaPayExplorerList<T>(
     resource,
     page,
     perPage,
   );
+  const filteredItems = query
+    ? items.filter((item) => searchText(item).toLowerCase().includes(query))
+    : items;
 
   return (
     <>
       <PageHeader title={title} description={description} actions={actions} />
+      <div className="mb-4">
+        <AdminListSearch
+          value={getAdminListString(listFilters.values, "query")}
+          placeholder={
+            resource === "transactions"
+              ? "Référence, description ou statut…"
+              : "Nom, e-mail ou téléphone…"
+          }
+          onSearch={(value) => listFilters.update({ query: value || undefined })}
+        />
+        <p className="mt-1 text-xs text-muted-foreground">
+          La recherche s'applique aux résultats de la page FedaPay affichée.
+        </p>
+      </div>
 
       {isError ? (
         <div className="rounded-2xl border bg-card p-12 text-center text-destructive">
@@ -51,7 +72,7 @@ export function FedaPayExplorerList<T extends FedaPayListItem>({
           <div className="overflow-hidden rounded-xl border bg-card">
             {isLoading ? (
               <div className="p-12 text-center text-sm text-muted-foreground">Chargement...</div>
-            ) : items.length === 0 ? (
+            ) : filteredItems.length === 0 ? (
               <div className="p-12 text-center text-sm text-muted-foreground">Aucun résultat.</div>
             ) : (
               <div className="overflow-x-auto">
@@ -66,7 +87,7 @@ export function FedaPayExplorerList<T extends FedaPayListItem>({
                     </tr>
                   </thead>
                   <tbody>
-                    {items.map((item) => (
+                    {filteredItems.map((item) => (
                       <tr
                         key={String(item.id)}
                         className="cursor-pointer border-t hover:bg-muted/30"
@@ -88,7 +109,9 @@ export function FedaPayExplorerList<T extends FedaPayListItem>({
           {meta && (
             <div className="mt-4 flex items-center justify-between gap-3 text-sm">
               <span className="text-muted-foreground">
-                {meta.total} résultat(s) · Page {meta.currentPage} / {meta.lastPage}
+                {query
+                  ? `${filteredItems.length} résultat(s) sur cette page · Page ${meta.currentPage} / ${meta.lastPage}`
+                  : `${meta.total} résultat(s) · Page ${meta.currentPage} / ${meta.lastPage}`}
               </span>
               <div className="flex gap-2">
                 <Button

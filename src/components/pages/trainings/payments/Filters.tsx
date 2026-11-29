@@ -1,6 +1,7 @@
-import { Search, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AdminListSearch } from "@/components/site/AdminListSearch";
 import {
   PAYMENT_METHODS,
   PAYMENT_METHOD_LABELS,
@@ -34,15 +35,12 @@ export function PaymentsFilters({ value, onChange, onReset }: Props) {
     value.studentId;
   return (
     <div className="mb-4 flex flex-wrap items-end gap-3 rounded-2xl border bg-card p-4">
-      <div className="relative min-w-52 flex-1">
-        <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          className="pl-9"
-          placeholder="Référence, nom ou email…"
-          value={value.query}
-          onChange={(e) => onChange({ ...value, query: e.target.value })}
-        />
-      </div>
+      <AdminListSearch
+        className="min-w-52 flex-1"
+        value={value.query}
+        placeholder="Référence, nom ou email…"
+        onSearch={(query) => onChange({ ...value, query })}
+      />
       <select
         value={value.method}
         onChange={(e) => onChange({ ...value, method: e.target.value as PaymentMethod | "" })}

@@ -4,8 +4,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import {
-  AUTHOR_ROLE_LABELS, POST_SORT_LABELS, POST_STATUS_LABELS, POST_TYPES, POST_TYPE_LABELS,
-  type APICommunityCategory, type AuthorRole, type PostSort, type PostStatus, type PostType,
+  AUTHOR_ROLE_LABELS,
+  POST_SORT_LABELS,
+  POST_STATUS_LABELS,
+  POST_TYPES,
+  POST_TYPE_LABELS,
+  type APICommunityCategory,
+  type AuthorRole,
+  type PostSort,
+  type PostStatus,
+  type PostType,
 } from "@/data/community";
 
 export type PostFiltersValue = {
@@ -23,8 +31,17 @@ export type PostFiltersValue = {
 };
 
 export const EMPTY_POST_FILTERS: PostFiltersValue = {
-  query: "", categoryId: "", type: "", scope: "", authorRole: "", status: "",
-  sort: "recent", mine: false, pinned: false, unanswered: false, includeInactive: false,
+  query: "",
+  categoryId: "",
+  type: "",
+  scope: "",
+  authorRole: "",
+  status: "",
+  sort: "recent",
+  mine: false,
+  pinned: false,
+  unanswered: false,
+  includeInactive: false,
 };
 
 const select = "h-9 cursor-pointer rounded-md border border-input bg-background px-3 text-sm";
@@ -34,9 +51,16 @@ interface Props {
   onChange: (v: PostFiltersValue) => void;
   categories: APICommunityCategory[];
   compact?: boolean;
+  showSearch?: boolean;
 }
 
-export function PostFilters({ value, onChange, categories, compact = false }: Props) {
+export function PostFilters({
+  value,
+  onChange,
+  categories,
+  compact = false,
+  showSearch = true,
+}: Props) {
   const active = JSON.stringify(value) !== JSON.stringify(EMPTY_POST_FILTERS);
 
   return (
@@ -73,15 +97,17 @@ export function PostFilters({ value, onChange, categories, compact = false }: Pr
       <div
         className={`flex flex-wrap items-center gap-3 ${compact ? "flex-col items-stretch" : ""}`}
       >
-        <div className={`relative min-w-52 flex-1 ${compact ? "min-w-0" : ""}`}>
-          <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            className="pl-9"
-            placeholder="Rechercher une publication…"
-            value={value.query}
-            onChange={(e) => onChange({ ...value, query: e.target.value })}
-          />
-        </div>
+        {showSearch && (
+          <div className={`relative min-w-52 flex-1 ${compact ? "min-w-0" : ""}`}>
+            <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              className="pl-9"
+              placeholder="Rechercher une publication…"
+              value={value.query}
+              onChange={(e) => onChange({ ...value, query: e.target.value })}
+            />
+          </div>
+        )}
         <select
           className={`${select} ${compact ? "w-full" : ""}`}
           value={value.type}

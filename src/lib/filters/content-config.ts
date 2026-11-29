@@ -2,6 +2,7 @@ import type { AdminListFilterConfig } from "./types";
 import {
   ANNOUNCEMENT_TYPE_OPTIONS,
   ARTICLE_SORT_OPTIONS,
+  ARTICLE_FEEDBACK_VOTE_OPTIONS,
   CATEGORY_CONTEXT_OPTIONS,
   NEWSLETTER_SOURCE_OPTIONS,
   NEWSLETTER_STATUS_OPTIONS,
@@ -38,7 +39,7 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
     resourceKey: "article-feedback",
     fields: [
       { name: "article_key", label: "Article" },
-      { name: "vote", label: "Vote" },
+      { name: "vote", label: "Vote", type: "select", options: ARTICLE_FEEDBACK_VOTE_OPTIONS },
       { name: "query", label: "Recherche" },
     ],
   },

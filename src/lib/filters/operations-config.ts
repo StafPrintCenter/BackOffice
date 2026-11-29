@@ -15,7 +15,7 @@ import {
   REVIEW_INVITATION_STATUS_OPTIONS,
   REVIEW_PUBLICATION_STATUS_OPTIONS,
   WAITLIST_PLATFORM_OPTIONS,
-} from "../admin/list-filter-options";
+} from "./list-filter-options";
 
 export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> = {
   "/appointments/liste": {

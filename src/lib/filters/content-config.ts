@@ -10,7 +10,7 @@ import {
   SHORTLINK_CATEGORY_OPTIONS,
   SORT_DIRECTION_OPTIONS,
   TRAINING_LEVEL_OPTIONS,
-} from "../admin/list-filter-options";
+} from "./list-filter-options";
 
 export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
   "/announces": {

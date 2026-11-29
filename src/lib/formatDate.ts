@@ -7,11 +7,9 @@ export function formatShortDate(dateString: string): string {
   });
 }
 
-function formatDateTime(date: string) {
+export function formatDateTime(date: string) {
   const value = new Date(date);
-  return `
-  ${value.toLocaleDateString("fr-FR")}
-   à ${value.toLocaleTimeString([], {
+  return `  ${value.toLocaleDateString("fr-FR")} à ${value.toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
   })}`;

@@ -2,14 +2,10 @@ import type { ReactNode } from "react";
 import { Calendar, CheckCircle2, FolderGit2, Info, Mail, UserCheck } from "lucide-react";
 import { UserAvatar } from "@/components/site";
 import type { APIAdminInstructor } from "@/data/instructors";
+import { formatDateTime } from "@/lib/formatDate";
 
 interface InstructorProfileCardProps {
   instructor: APIAdminInstructor;
-}
-
-function formatDate(date?: string | null) {
-  if (!date) return "-";
-  return new Date(date).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
 }
 
 export function InstructorProfileCard({ instructor }: InstructorProfileCardProps) {
@@ -36,30 +32,26 @@ export function InstructorProfileCard({ instructor }: InstructorProfileCardProps
 
           <div className="flex flex-wrap items-center gap-1.5">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${
-                instructor.isActive
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${instructor.isActive
                   ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
                   : "bg-muted text-muted-foreground border-border"
-              }`}
+                }`}
             >
               <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  instructor.isActive ? "bg-emerald-500" : "bg-muted-foreground"
-                }`}
+                className={`h-1.5 w-1.5 rounded-full ${instructor.isActive ? "bg-emerald-500" : "bg-muted-foreground"
+                  }`}
               />
               {instructor.isActive ? "Actif" : "Inactif"}
             </span>
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${
-                instructor.isBlocked
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${instructor.isBlocked
                   ? "bg-rose-500/10 text-rose-600 border-rose-500/20"
                   : "bg-muted/50 text-muted-foreground/70 border-transparent"
-              }`}
+                }`}
             >
               <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  instructor.isBlocked ? "bg-rose-500" : "bg-muted-foreground/40"
-                }`}
+                className={`h-1.5 w-1.5 rounded-full ${instructor.isBlocked ? "bg-rose-500" : "bg-muted-foreground/40"
+                  }`}
               />
               {instructor.isBlocked ? "Bloqué" : "Non bloqué"}
             </span>
@@ -93,27 +85,27 @@ export function InstructorProfileCard({ instructor }: InstructorProfileCardProps
           <InfoItem
             icon={<Calendar className="h-5 w-5" />}
             label="Créé le"
-            value={formatDate(instructor.createdAt)}
+            value={formatDateTime(instructor.createdAt)}
           />
           {instructor.invitedAt && (
             <InfoItem
               icon={<Calendar className="h-5 w-5" />}
               label="Invité le"
-              value={formatDate(instructor.invitedAt)}
+              value={formatDateTime(instructor.invitedAt)}
             />
           )}
           {instructor.acceptedAt && (
             <InfoItem
               icon={<CheckCircle2 className="h-5 w-5" />}
               label="Invitation acceptée le"
-              value={formatDate(instructor.acceptedAt)}
+              value={formatDateTime(instructor.acceptedAt)}
             />
           )}
           {instructor.approvedAt && (
             <InfoItem
               icon={<UserCheck className="h-5 w-5" />}
               label="Approuvé le"
-              value={formatDate(instructor.approvedAt)}
+              value={formatDateTime(instructor.approvedAt)}
             />
           )}
         </div>

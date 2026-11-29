@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { CalendarArrowDown, CalendarArrowUp, CalendarPlus, Info, Mail, Shield, UserCheck, XCircle } from "lucide-react";
 import { UserAvatar } from "@/components/site";
 import { ADMIN_LEVEL_BADGES, ADMIN_LEVEL_LABELS, type APIAdminAdminDetail } from "@/data/admins";
-import { formatShortDate } from "@/lib/formatDate";
+import { formatDateTime } from "@/lib/formatDate";
 
 interface AdminProfileCardProps {
   admin: APIAdminAdminDetail;
@@ -97,14 +97,14 @@ export function AdminProfileCard({ admin }: AdminProfileCardProps) {
             <AdminInfoItem
               icon={<CalendarArrowUp className="h-5 w-5" />}
               label="Invité le"
-              value={formatShortDateTime(admin.invitedAt)}
+              value={formatDateTime(admin.invitedAt)}
             />
           )}
           {admin.invitationRevokedAt && (
             <AdminInfoItem
               icon={<XCircle className="h-5 w-5 text-destructive" />}
               label="Invitation révoquée le"
-              value={formatShortDateTime(admin.invitationRevokedAt)}
+              value={formatDateTime(admin.invitationRevokedAt)}
               destructive
             />
           )}
@@ -112,13 +112,13 @@ export function AdminProfileCard({ admin }: AdminProfileCardProps) {
             <AdminInfoItem
               icon={<CalendarArrowDown className="h-5 w-5" />}
               label="Invitation acceptée le"
-              value={formatShortDateTime(admin.acceptedAt)}
+              value={formatDateTime(admin.acceptedAt)}
             />
           )}
           <AdminInfoItem
             icon={<CalendarPlus className="h-5 w-5" />}
             label="Ajouté le"
-            value={formatShortDateTime(admin.createdAt)}
+            value={formatDateTime(admin.createdAt)}
             className="sm:col-span-2"
           />
         </div>

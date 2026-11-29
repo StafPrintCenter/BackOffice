@@ -1,0 +1,153 @@
+import type { AdminListFilterConfig } from "./list-filter-types";
+import {
+  COMMUNITY_REPORT_LEVEL_OPTIONS,
+  COMMUNITY_REPORT_REASON_OPTIONS,
+  COMMUNITY_REPORT_STATUS_OPTIONS,
+  COMMUNITY_REPORT_TARGET_OPTIONS,
+  NOTIFICATION_CATEGORY_OPTIONS,
+  PAYMENT_METHOD_OPTIONS,
+  POST_SORT_OPTIONS,
+  POST_STATUS_OPTIONS,
+  POST_TYPE_OPTIONS,
+  SORT_DIRECTION_OPTIONS,
+  TRAINING_REGISTRATION_STATUS_OPTIONS,
+  TRAINING_REVIEW_SORT_OPTIONS,
+  TRAINING_SESSION_MODALITY_OPTIONS,
+  TRAINING_SESSION_STATUS_OPTIONS,
+} from "./list-filter-options";
+
+export const communityListFilterConfigs: Record<string, AdminListFilterConfig> = {
+  "/notifications": {
+    resourceKey: "notifications",
+    queryKey: ["notifications", "list"],
+    defaultPerPage: 20,
+    fields: [
+      {
+        name: "category",
+        label: "Catégorie",
+        type: "select",
+        options: NOTIFICATION_CATEGORY_OPTIONS,
+      },
+      { name: "unreadOnly", label: "Non lues uniquement", type: "boolean" },
+    ],
+  },
+  "/community/posts": {
+    resourceKey: "community-posts",
+    queryKey: ["community", "posts", "list"],
+    defaultPerPage: 12,
+    fields: [
+      { name: "scope", label: "Portée" },
+      { name: "categoryId", label: "ID catégorie" },
+      { name: "type", label: "Type", type: "select", options: POST_TYPE_OPTIONS },
+      { name: "authorRole", label: "Rôle auteur" },
+      { name: "status", label: "Statut", type: "select", options: POST_STATUS_OPTIONS },
+      { name: "mine", label: "Mes publications", type: "boolean" },
+      { name: "pinned", label: "Épinglées", type: "boolean" },
+      { name: "unanswered", label: "Questions sans réponse", type: "boolean" },
+      { name: "query", label: "Recherche" },
+      { name: "sort", label: "Tri", type: "select", options: POST_SORT_OPTIONS },
+    ],
+  },
+  "/community/reports": {
+    resourceKey: "community-reports",
+    queryKey: ["community", "admin", "reports"],
+    defaultPerPage: 12,
+    fields: [
+      { name: "status", label: "Statut", type: "select", options: COMMUNITY_REPORT_STATUS_OPTIONS },
+      { name: "level", label: "Niveau", type: "select", options: COMMUNITY_REPORT_LEVEL_OPTIONS },
+      { name: "reason", label: "Motif", type: "select", options: COMMUNITY_REPORT_REASON_OPTIONS },
+      {
+        name: "targetType",
+        label: "Type de contenu",
+        type: "select",
+        options: COMMUNITY_REPORT_TARGET_OPTIONS,
+      },
+      { name: "trainingId", label: "ID formation" },
+    ],
+  },
+  "/trainings/reviews": {
+    resourceKey: "content-reviews",
+    queryKey: ["content-reviews", "pending"],
+    defaultPerPage: 15,
+    pageSizeParam: "per_page",
+    fields: [
+      { name: "query", label: "Recherche" },
+      {
+        name: "sort_by",
+        label: "Trier par",
+        type: "select",
+        options: TRAINING_REVIEW_SORT_OPTIONS,
+      },
+      {
+        name: "sort_order",
+        label: "Ordre",
+        type: "select",
+        options: SORT_DIRECTION_OPTIONS,
+      },
+    ],
+  },
+  "/trainings/sessions": {
+    resourceKey: "training-sessions",
+    queryKey: ["trainings", "sessions", "list"],
+    defaultPerPage: 12,
+    fields: [
+      { name: "trainingId", label: "ID formation" },
+      { name: "status", label: "Statut", type: "select", options: TRAINING_SESSION_STATUS_OPTIONS },
+      {
+        name: "modality",
+        label: "Modalité",
+        type: "select",
+        options: TRAINING_SESSION_MODALITY_OPTIONS,
+      },
+      { name: "upcoming", label: "À venir", type: "boolean" },
+      { name: "awaitingReview", label: "Examen en attente", type: "boolean" },
+      { name: "from", label: "Depuis", type: "date" },
+      { name: "to", label: "Jusqu'au", type: "date" },
+      { name: "query", label: "Recherche" },
+    ],
+  },
+  "/payments/transactions": {
+    resourceKey: "fedapay-transactions",
+    queryKey: ["fedapay", "transactions", "list"],
+    defaultPerPage: 12,
+    fields: [],
+  },
+  "/payments/customers": {
+    resourceKey: "fedapay-customers",
+    queryKey: ["fedapay", "customers", "list"],
+    defaultPerPage: 12,
+    fields: [],
+  },
+  "/trainings/registrations": {
+    resourceKey: "training-registrations",
+    fields: [
+      { name: "training_id", label: "ID formation" },
+      {
+        name: "status",
+        label: "Statut",
+        type: "select",
+        options: TRAINING_REGISTRATION_STATUS_OPTIONS,
+      },
+      { name: "query", label: "Recherche" },
+    ],
+  },
+  "/trainings/payments": {
+    resourceKey: "training-payments",
+    queryKey: ["trainings", "payments", "list"],
+    defaultPerPage: 12,
+    fields: [
+      { name: "enrollmentId", label: "ID inscription" },
+      { name: "trainingId", label: "ID formation" },
+      { name: "studentId", label: "ID apprenant" },
+      {
+        name: "method",
+        label: "Moyen de paiement",
+        type: "select",
+        options: PAYMENT_METHOD_OPTIONS,
+      },
+      { name: "from", label: "Depuis", type: "date" },
+      { name: "to", label: "Jusqu'au", type: "date" },
+      { name: "query", label: "Recherche", placeholder: "Référence, nom ou email…" },
+    ],
+  },
+};

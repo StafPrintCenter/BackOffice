@@ -1,12 +1,12 @@
 import { useLocation, useNavigate, useSearch } from "@tanstack/react-router";
-import { getAdminListFilterConfig } from "../filters/config";
-import type { AdminListFilterValue } from "../filters/types";
+import { getAdminListFilterConfig } from "./config";
+import type { AdminListFilterValue } from "./types";
 
 export type {
   AdminListFilterField,
   AdminListFilterOption,
   AdminListFilterValue,
-} from "../filters/types";
+} from "./types";
 
 function positiveInteger(value: unknown): number | undefined {
   const parsed = typeof value === "number" ? value : Number(value);

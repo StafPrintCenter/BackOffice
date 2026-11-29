@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { REPORT_STATUS_BADGES, REPORT_STATUS_LABELS, type ReportStatus } from "@/data/reports";
 import { SITE } from "@/data/site";
 import { useAdminEthicalReportDetail, useUpdateAdminEthicalReportStatus } from "@/stores/useEthicalReportsStore";
+import { formatShortDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/reports/ethical/$id")({
   head: () => ({
@@ -31,14 +32,6 @@ function EthicalReportDetail() {
   useEffect(() => {
     if (report) setStatus(report.status);
   }, [report]);
-
-  const formatDate = (date: string | null) => {
-    if (!date) return "-";
-    return new Date(date.replace("Z", "")).toLocaleString("fr-FR", {
-      dateStyle: "medium",
-      timeStyle: "short",
-    });
-  };
 
   const handleCancel = () => {
     if (report) setStatus(report.status);
@@ -133,7 +126,7 @@ function EthicalReportDetail() {
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-primary" />
                     <span>
-                      Reçu le : <b className="text-foreground">{formatDate(report.createdAt)}</b>
+                      Reçu le : <b className="text-foreground">{formatShortDate(report.createdAt)}</b>
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -168,7 +161,7 @@ function EthicalReportDetail() {
                   {report.resolvedAt && (
                     <span className="flex items-center gap-1.5">
                       <Clock className="h-4 w-4 text-primary" />
-                      Le : <b className="text-foreground">{formatDate(report.resolvedAt)}</b>
+                      Le : <b className="text-foreground">{formatShortDate(report.resolvedAt)}</b>
                     </span>
                   )}
                 </div>

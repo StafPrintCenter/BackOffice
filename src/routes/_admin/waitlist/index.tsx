@@ -7,6 +7,7 @@ import { useAdminWaitlistList, useDeleteAdminWaitlist } from "@/stores/useWaitli
 import { getWaitlistPlatformBadge, getWaitlistPlatformLabel } from "@/data/waitlist";
 import type { APIAdminWaitlistEntry } from "@/data/waitlist";
 import { SITE } from "@/data/site";
+import { formatShortDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/waitlist/")({
   head: () => ({
@@ -17,10 +18,6 @@ export const Route = createFileRoute("/_admin/waitlist/")({
   }),
   component: AdminWaitlist,
 });
-
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-}
 
 function AdminWaitlist() {
   const navigate = useNavigate();
@@ -60,7 +57,7 @@ function AdminWaitlist() {
           {
             key: "createdAt",
             label: "Inscrit le",
-            render: (r) => <span className="text-xs text-muted-foreground">{formatDate(r.createdAt)}</span>,
+            render: (r) => <span className="text-xs text-muted-foreground">{formatShortDate(r.createdAt)}</span>,
           },
         ]}
       />

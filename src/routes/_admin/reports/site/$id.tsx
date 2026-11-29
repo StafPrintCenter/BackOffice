@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useAdminReportDetail, useUpdateAdminReportStatus } from "@/stores/useReportsStore";
 import { REPORT_STATUS_BADGES, REPORT_STATUS_LABELS, getReportReasonLabel, getReportableTypeLabel, type ReportStatus, } from "@/data/reports";
 import { SITE } from "@/data/site";
+import { formatShortDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/reports/site/$id")({
   head: () => ({
@@ -49,13 +50,6 @@ function ReportDetail() {
         onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de la mise à jour")),
       }
     );
-  };
-
-  const formatDate = (dateStr?: string | null) => {
-    if (!dateStr) return "-";
-    return new Date(dateStr.replace("Z", "")).toLocaleString("fr-FR", {
-      dateStyle: "medium", timeStyle: "short",
-    });
   };
 
   return (
@@ -113,7 +107,7 @@ function ReportDetail() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-primary" />
-                    <span>Reçu le : <b className="text-foreground">{formatDate(rep.createdAt)}</b></span>
+                    <span>Reçu le : <b className="text-foreground">{formatShortDate(rep.createdAt)}</b></span>
                   </div>
                 </div>
 
@@ -134,7 +128,7 @@ function ReportDetail() {
                   {rep.resolvedAt && (
                     <div className="flex items-center gap-1.5">
                       <Clock className="h-4 w-4 text-primary" />
-                      <span>Le : <b className="text-foreground">{formatDate(rep.resolvedAt)}</b></span>
+                      <span>Le : <b className="text-foreground">{formatShortDate(rep.resolvedAt)}</b></span>
                     </div>
                   )}
                 </div>

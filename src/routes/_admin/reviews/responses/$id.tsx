@@ -9,6 +9,7 @@ import { useAdminReviewFormDetail } from "@/stores/useReviewFormsStore";
 import { type ReviewPublicationStatus, REVIEW_PUBLICATION_STATUS_BADGES, REVIEW_PUBLICATION_STATUS_LABELS, } from "@/data/reviewResponses";
 import { REVIEW_QUESTION_TYPE_LABELS, REVIEW_QUESTION_TYPE_BADGES, } from "@/data/reviewsForms";
 import { SITE } from "@/data/site";
+import { formatShortDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/reviews/responses/$id")({
   head: () => ({
@@ -48,14 +49,6 @@ function ResponseDetail() {
           ),
       }
     );
-  };
-
-  const formatDate = (dateStr?: string) => {
-    if (!dateStr) return "-";
-    return new Date(dateStr.replace("Z", "")).toLocaleString("fr-FR", {
-      dateStyle: "medium",
-      timeStyle: "short",
-    });
   };
 
   if (isLoading) {
@@ -230,7 +223,7 @@ function ResponseDetail() {
                 <div className="flex items-center gap-2 sm:col-span-2">
                   <Calendar className="h-4 w-4 text-primary" />
                   <span>
-                    Soumis le : <b className="text-foreground">{formatDate(response.submittedAt)}</b>
+                    Soumis le : <b className="text-foreground">{formatShortDate(response.submittedAt)}</b>
                   </span>
                 </div>
               </div>

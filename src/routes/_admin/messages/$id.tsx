@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useAdminContactDetail, useUpdateAdminContactStatus } from "@/stores/useContactsStore";
 import { type ContactStatus, CONTACT_STATUS_BADGES, CONTACT_STATUS_LABELS, } from "@/data/contact";
 import { SITE } from "@/data/site";
+import { formatShortDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/messages/$id")({
   head: () => ({
@@ -59,14 +60,6 @@ function MessageDetail() {
     );
   };
 
-  const formatDate = (dateStr?: string) => {
-    if (!dateStr) return "-";
-    return new Date(dateStr.replace("Z", "")).toLocaleString("fr-FR", {
-      dateStyle: "medium",
-      timeStyle: "short",
-    });
-  };
-
   return (
     <>
       <div className="mb-6 flex items-center justify-between">
@@ -114,7 +107,7 @@ function MessageDetail() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-primary" />
-                    <span>Reçu le : <b className="text-foreground">{formatDate(msg.createdAt)}</b></span>
+                    <span>Reçu le : <b className="text-foreground">{formatShortDate(msg.createdAt)}</b></span>
                   </div>
                 </div>
 
@@ -135,7 +128,7 @@ function MessageDetail() {
                   {msg.handledAt && (
                     <div className="flex items-center gap-1.5">
                       <Clock className="h-4 w-4 text-primary" />
-                      <span>Le : <b className="text-foreground">{formatDate(msg.handledAt)}</b></span>
+                      <span>Le : <b className="text-foreground">{formatShortDate(msg.handledAt)}</b></span>
                     </div>
                   )}
                 </div>

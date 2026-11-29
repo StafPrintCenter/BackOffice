@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useAdminWaitlistDetail, useDeleteAdminWaitlist } from "@/stores/useWaitlistStore";
 import { getWaitlistPlatformBadge, getWaitlistPlatformLabel } from "@/data/waitlist";
 import { SITE } from "@/data/site";
+import { formatShortDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/waitlist/$id")({
   head: () => ({
@@ -18,11 +19,6 @@ export const Route = createFileRoute("/_admin/waitlist/$id")({
   }),
   component: WaitlistEntryDetail,
 });
-
-function formatDate(dateStr?: string | null): string {
-  if (!dateStr) return "-";
-  return new Date(dateStr).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-}
 
 function WaitlistEntryDetail() {
   const { id } = Route.useParams();
@@ -173,7 +169,7 @@ function WaitlistEntryDetail() {
                     <Calendar className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                     <div>
                       <span className="block font-medium text-foreground">Date d'inscription</span>
-                      <span className="text-muted-foreground">{formatDate(entry.createdAt)}</span>
+                      <span className="text-muted-foreground">{formatShortDate(entry.createdAt)}</span>
                     </div>
                   </div>
 
@@ -181,7 +177,7 @@ function WaitlistEntryDetail() {
                     <Calendar className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                     <div>
                       <span className="block font-medium text-foreground">Dernière mise à jour</span>
-                      <span className="text-muted-foreground">{formatDate(entry.updatedAt)}</span>
+                      <span className="text-muted-foreground">{formatShortDate(entry.updatedAt)}</span>
                     </div>
                   </div>
                 </div>

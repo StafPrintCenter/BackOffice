@@ -1,6 +1,6 @@
 import { communityListFilterConfigs } from "./community-config";
 import { contentListFilterConfigs } from "./content-config";
-import { operationsListFilterConfigs } from "../admin/list-filter-operations-config";
+import { operationsListFilterConfigs } from "./list-filter-operations-config";
 import type { AdminListFilterConfig } from "../admin/list-filter-types";
 
 const ADMIN_LIST_FILTERS: Record<string, AdminListFilterConfig> = {

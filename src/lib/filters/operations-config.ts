@@ -1,4 +1,4 @@
-import type { AdminListFilterConfig } from "./list-filter-types";
+import type { AdminListFilterConfig } from "../admin/list-filter-types";
 import {
   APPOINTMENT_MODE_OPTIONS,
   APPOINTMENT_STATUS_OPTIONS,
@@ -15,7 +15,7 @@ import {
   REVIEW_INVITATION_STATUS_OPTIONS,
   REVIEW_PUBLICATION_STATUS_OPTIONS,
   WAITLIST_PLATFORM_OPTIONS,
-} from "./list-filter-options";
+} from "../admin/list-filter-options";
 
 export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> = {
   "/appointments/liste": {

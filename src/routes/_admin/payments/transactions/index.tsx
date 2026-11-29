@@ -40,6 +40,14 @@ function FedaPayTransactions() {
           params: { id: String(transaction.id) },
         })
       }
+      searchText={(transaction) =>
+        [
+          transaction.reference,
+          transaction.description,
+          transaction.status,
+          transaction.customerId,
+        ].join(" ")
+      }
       columns={[
         {
           key: "reference",

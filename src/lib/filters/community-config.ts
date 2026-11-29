@@ -1,4 +1,4 @@
-import type { AdminListFilterConfig } from "../admin/list-filter-types";
+import type { AdminListFilterConfig } from "./types";
 import {
   COMMUNITY_REPORT_LEVEL_OPTIONS,
   COMMUNITY_REPORT_REASON_OPTIONS,

@@ -1,4 +1,4 @@
-import type { AdminListFilterConfig } from "../admin/list-filter-types";
+import type { AdminListFilterConfig } from "./types";
 import {
   ANNOUNCEMENT_TYPE_OPTIONS,
   ARTICLE_SORT_OPTIONS,

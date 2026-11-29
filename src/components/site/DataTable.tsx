@@ -14,7 +14,7 @@ import {
 import { EmptyState } from "@/components/site/States";
 import { useAdminListFilters } from "@/lib/admin/list-filters";
 import { AdminListSearch } from "@/components/site/AdminListSearch";
-import type { AdminListFilterOption } from "@/lib/admin/list-filter-types";
+import type { AdminListFilterOption } from "@/lib/filters/types";
 
 export interface Column<T> {
   key: keyof T | string;
@@ -59,14 +59,14 @@ export function DataTable<T extends { id: string }>({
       .at(-1);
     const data = latestQuery?.state.data as
       | {
-          meta?: {
-            current_page?: number;
-            last_page?: number;
-            total?: number;
-            currentPage?: number;
-            lastPage?: number;
-          };
-        }
+        meta?: {
+          current_page?: number;
+          last_page?: number;
+          total?: number;
+          currentPage?: number;
+          lastPage?: number;
+        };
+      }
       | undefined;
     return data?.meta;
   }, [listFilters.queryKey, queryClient]);

@@ -1,4 +1,4 @@
-import type { AdminListFilterConfig } from "../admin/list-filter-types";
+import type { AdminListFilterConfig } from "./types";
 import {
   APPOINTMENT_MODE_OPTIONS,
   APPOINTMENT_STATUS_OPTIONS,

@@ -178,7 +178,7 @@ function ResourceDetail() {
         onBack={() => navigate({ to: "/ressources" })}
         onCancel={handleCancel}
         onSave={handleSave}
-        onStartEdit={() => { setErrors({}); setIsEditing(true); }}
+        onEdit={() => { setErrors({}); setIsEditing(true); }}
         onDelete={() => setToDelete(true)}
         onToggleVisibility={handleToggleVisibility}
       />

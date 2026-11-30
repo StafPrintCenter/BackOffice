@@ -94,12 +94,16 @@ function AdminEcosystemSites() {
 
   return (
     <>
-      <PageHeader title="Écosystème" description="Sites et applications de l'écosystème STAF PRINT CENTER." />
+      <PageHeader
+        title="Écosystème"
+        description="Sites et applications de l'écosystème STAF PRINT CENTER."
+      />
 
       <DataTable<APIAdminEcosystemSite>
         data={items}
         isLoading={isLoading}
         searchKeys={["name", "url", "category"]}
+        createLabel="Nouveau site"
         onCreate={openCreate}
         onEdit={openEdit}
         onView={(r) => navigate({ to: "/ecosystem/$id", params: { id: r.id } })}

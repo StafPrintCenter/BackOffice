@@ -95,6 +95,7 @@ function AdminNewsletterCampaigns() {
         data={items}
         isLoading={isLoading}
         searchKeys={["subject", "category"]}
+        createLabel="Nouvelle campagne"
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/newsletter/campaigns/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}

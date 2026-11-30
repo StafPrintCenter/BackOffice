@@ -18,7 +18,11 @@ function AdminStudents() {
 
   return (
     <>
-      <PageHeader title="Apprenants" description="Consultez et modérez les comptes apprenants." />
+      <PageHeader
+        title="Apprenants"
+        description="Consultez et modérez les comptes apprenants."
+      />
+
       <DataTable<APIAdminStudentListItem>
         data={items}
         isLoading={isLoading}

@@ -28,12 +28,16 @@ function AdminAnnouncements() {
 
   return (
     <>
-      <PageHeader title="Annonces" description="Bannières, pop-ups et notifications affichées sur le site." />
+      <PageHeader
+        title="Annonces"
+        description="Bannières, pop-ups et notifications affichées sur le site."
+      />
 
       <DataTable<APIAdminAnnouncement>
         data={items}
         isLoading={isLoading}
         searchKeys={["title", "message", "type"]}
+        createLabel="Nouvelle annonce"
         onCreate={() => setCreateOpen(true)}
         onView={(r) => navigate({ to: "/announces/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}

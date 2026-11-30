@@ -41,6 +41,7 @@ function AdminAdmins() {
         data={items}
         isLoading={isLoading}
         searchKeys={["fullname", "email"]}
+        createLabel="Inviter administrateur"
         onCreate={() => setInviteOpen(true)}
         onView={(admin) => navigate({ to: "/members/admins/$id", params: { id: admin.id } })}
         columns={adminTableColumns}

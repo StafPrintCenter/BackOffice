@@ -144,6 +144,7 @@ function AdminJobOffers() {
         data={items}
         isLoading={isLoading}
         searchKeys={["title", "department", "location"]}
+        createLabel="Nouvelle offre"
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/jobs/offers/$id", params: { id: r.id } })}
         onDelete={(r) => setToDelete(r)}

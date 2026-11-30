@@ -95,6 +95,7 @@ function AdminReviewForms() {
         data={items}
         isLoading={isLoading}
         searchKeys={["title", "description"]}
+        createLabel="Nouveau formulaire"
         filterOptions={{
           category_id: categories.map((category) => ({
             value: category.id,

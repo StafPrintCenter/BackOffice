@@ -131,6 +131,7 @@ function AdminReviewInvites() {
         data={items}
         isLoading={isLoading}
         searchKeys={["clientName", "clientEmail", "reviewForm", "projectName"]}
+        createLabel="Nouvelle invitation"
         onCreate={openCreate}
         onView={(r) => navigate({ to: "/reviews/invites/$id", params: { id: r.id } })}
         columns={[

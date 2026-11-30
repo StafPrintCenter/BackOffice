@@ -99,11 +99,16 @@ function AdminShortLinks() {
 
   return (
     <>
-      <PageHeader title="Liens courts" description="Redirections trackées avec statistiques de clics." />
+      <PageHeader
+        title="Liens courts"
+        description="Redirections trackées avec statistiques de clics."
+      />
+
       <DataTable<APIAdminShortLinkListItem>
         data={items}
         isLoading={isLoading}
         searchKeys={["alias", "longUrl", "category"]}
+        createLabel="Nouveau lien"
         onCreate={openCreate}
         onEdit={openEdit}
         onDelete={(r) => setToDelete(r)}

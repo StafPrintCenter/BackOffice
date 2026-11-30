@@ -47,6 +47,7 @@ function AdminInstructors() {
         data={items}
         isLoading={isLoading}
         searchKeys={["name", "email"]}
+        createLabel="Inviter instructeur"
         onCreate={() => setInviteOpen(true)}
         onView={(instructor) =>
           navigate({ to: "/members/instructors/$id", params: { id: instructor.id } })

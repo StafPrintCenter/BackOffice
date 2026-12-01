@@ -1,0 +1,1 @@
+export { JobApplicationTable } from "./JobApplicationTable";

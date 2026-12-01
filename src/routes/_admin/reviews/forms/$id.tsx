@@ -12,14 +12,14 @@ import {
   ReviewFormQuestionsCard,
   ReviewFormResponsesCard,
   ReviewQuestionDialog,
+  buildReviewQuestionPayload,
+  emptyQuestionForm,
+  updateQuestionOption,
 } from "@/components/pages/reviews/forms/detail";
 import {
-  CHOICE_QUESTION_TYPES,
   type AdminReviewFormPayload,
   type AdminReviewFormQuestion,
-  type AdminReviewQuestionPayload,
   type QuestionFormValues,
-  type ReviewQuestionOption,
   type ReviewQuestionType,
 } from "@/data/reviewsForms";
 import { SITE } from "@/data/site";
@@ -42,35 +42,10 @@ import { useAdminCategoriesList } from "@/stores/useCategoriesStore";
 
 export const Route = createFileRoute("/_admin/reviews/forms/$id")({
   head: () => ({
-    meta: [
-      { title: `Formulaire d'avis | ${SITE.name}` },
-      { name: "robots", content: "noindex" },
-    ],
+    meta: [{ title: `Formulaire d'avis | ${SITE.name}` }, { name: "robots", content: "noindex" }],
   }),
   component: ReviewFormDetail,
 });
-
-const emptyQuestionForm: QuestionFormValues = {
-  type: "short_text",
-  title: "",
-  description: "",
-  is_required: false,
-  maxLength: "",
-  min: "",
-  max: "",
-  maxSizeKb: "",
-  options: [],
-};
-
-function slugifyOptionValue(label: string): string {
-  return label
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
-}
 
 function ReviewFormDetail() {
   const { id } = Route.useParams();
@@ -122,14 +97,20 @@ function ReviewFormDetail() {
   }, [reviewForm, form]);
 
   if (isLoading) {
-    return <div className="flex items-center justify-center py-24 text-muted-foreground"><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Chargement...</div>;
+    return (
+      <div className="flex items-center justify-center py-24 text-muted-foreground">
+        <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Chargement...
+      </div>
+    );
   }
 
   if (!reviewForm || !form) {
     return (
       <>
         <div className="mb-6">
-          <Button variant="outline" size="sm" onClick={() => navigate({ to: "/reviews/forms" })}><ArrowLeft className="mr-1 h-4 w-4" /> Retour</Button>
+          <Button variant="outline" size="sm" onClick={() => navigate({ to: "/reviews/forms" })}>
+            <ArrowLeft className="mr-1 h-4 w-4" /> Retour
+          </Button>
         </div>
         <p className="text-muted-foreground">Formulaire introuvable.</p>
       </>
@@ -139,9 +120,12 @@ function ReviewFormDetail() {
   const isDraft = reviewForm.status === "draft";
   const isPublished = reviewForm.status === "published";
   const isDisabled = reviewForm.status === "disabled";
-  const category = categories.find((item) => item.id === reviewForm.categoryId || item.name === reviewForm.category);
+  const category = categories.find(
+    (item) => item.id === reviewForm.categoryId || item.name === reviewForm.category,
+  );
   const sortedQuestions = [...reviewForm.questions].sort((a, b) => a.order - b.order);
-  const getQuestionTitle = (questionId: string) => reviewForm.questions.find((question) => question.id === questionId)?.title ?? questionId;
+  const getQuestionTitle = (questionId: string) =>
+    reviewForm.questions.find((question) => question.id === questionId)?.title ?? questionId;
 
   const handleSave = () => {
     updateMutation.mutate(
@@ -158,7 +142,8 @@ function ReviewFormDetail() {
           toast.success("Formulaire modifié");
           setIsEditing(false);
         },
-        onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de la modification")),
+        onError: (error) =>
+          toast.error(getApiErrorMessage(error, "Erreur lors de la modification")),
       },
     );
   };
@@ -219,77 +204,69 @@ function ReviewFormDetail() {
       min: rules.min != null ? String(rules.min) : "",
       max: rules.max != null ? String(rules.max) : "",
       maxSizeKb: settings.max_size_kb != null ? String(settings.max_size_kb) : "",
-      options: (question.options ?? []).map((option) => ({ label: option.label ?? "", value: option.value ?? "" })),
+      options: (question.options ?? []).map((option) => ({
+        label: option.label ?? "",
+        value: option.value ?? "",
+      })),
     });
     setQuestionErrors({});
     setQuestionDialogOpen(true);
   };
 
-  const addOptionRow = () => setQuestionForm((current) => ({ ...current, options: [...current.options, { label: "", value: "" }] }));
-  const removeOptionRow = (index: number) => setQuestionForm((current) => ({ ...current, options: current.options.filter((_, optionIndex) => optionIndex !== index) }));
-  const updateOptionRow = (index: number, patch: Partial<ReviewQuestionOption>) => {
-    setQuestionForm((current) => {
-      const options = [...current.options];
-      const original = options[index];
-      const next = { ...original, ...patch };
-      if (patch.label !== undefined && (original.value === "" || original.value === slugifyOptionValue(original.label))) {
-        next.value = slugifyOptionValue(next.label);
-      }
-      options[index] = next;
-      return { ...current, options };
-    });
+  const addOptionRow = () =>
+    setQuestionForm((current) => ({
+      ...current,
+      options: [...current.options, { label: "", value: "" }],
+    }));
+  const removeOptionRow = (index: number) =>
+    setQuestionForm((current) => ({
+      ...current,
+      options: current.options.filter((_, optionIndex) => optionIndex !== index),
+    }));
+  const updateOptionRow = (
+    index: number,
+    patch: Partial<QuestionFormValues["options"][number]>,
+  ) => {
+    setQuestionForm((current) => ({
+      ...current,
+      options: updateQuestionOption(current.options, index, patch),
+    }));
   };
 
   const submitQuestion = () => {
-    const errors: Record<string, string> = {};
-    if (questionForm.title.trim().length < 2) errors.title = "Le titre est requis.";
-    const isChoiceType = CHOICE_QUESTION_TYPES.includes(questionForm.type);
-    const cleanOptions = questionForm.options
-      .map((option) => ({ label: option.label.trim(), value: option.value.trim() || slugifyOptionValue(option.label) }))
-      .filter((option) => option.label.length > 0);
-    if (isChoiceType && cleanOptions.length < 2) errors.options = "Ajoutez au moins deux options.";
-    if (questionForm.type === "number" && questionForm.min !== "" && questionForm.max !== "" && Number(questionForm.min) > Number(questionForm.max)) {
-      errors.max = "Le maximum doit être supérieur au minimum.";
-    }
-    if (Object.keys(errors).length > 0) {
-      setQuestionErrors(errors);
+    const result = buildReviewQuestionPayload(
+      questionForm,
+      editingQuestion ? editingQuestion.order : sortedQuestions.length,
+    );
+    if (!result.payload) {
+      setQuestionErrors(result.errors);
       return;
     }
-
-    let validationRules: string | undefined;
-    if (questionForm.type === "short_text" || questionForm.type === "long_text") {
-      if (questionForm.maxLength !== "") validationRules = JSON.stringify({ max_length: Number(questionForm.maxLength) });
-    } else if (questionForm.type === "number") {
-      const rules: Record<string, number> = {};
-      if (questionForm.min !== "") rules.min = Number(questionForm.min);
-      if (questionForm.max !== "") rules.max = Number(questionForm.max);
-      if (Object.keys(rules).length > 0) validationRules = JSON.stringify(rules);
-    }
-
-    const settings = questionForm.type === "file" && questionForm.maxSizeKb !== ""
-      ? JSON.stringify({ max_size_kb: Number(questionForm.maxSizeKb) })
-      : undefined;
-    const payload: AdminReviewQuestionPayload = {
-      type: questionForm.type,
-      title: questionForm.title.trim(),
-      description: questionForm.description.trim() || undefined,
-      order: editingQuestion ? editingQuestion.order : sortedQuestions.length,
-      is_required: questionForm.is_required,
-      validation_rules: validationRules,
-      options: isChoiceType ? JSON.stringify(cleanOptions) : undefined,
-      settings,
-    };
 
     const onSuccess = () => {
       toast.success(editingQuestion ? "Question modifiée" : "Question ajoutée");
       setQuestionDialogOpen(false);
     };
-    const onError = (error: unknown) => toast.error(getApiErrorMessage(error, editingQuestion ? "Erreur lors de la modification de la question" : "Erreur lors de l'ajout de la question"));
+    const onError = (error: unknown) =>
+      toast.error(
+        getApiErrorMessage(
+          error,
+          editingQuestion
+            ? "Erreur lors de la modification de la question"
+            : "Erreur lors de l'ajout de la question",
+        ),
+      );
 
     if (editingQuestion) {
-      updateQuestionMutation.mutate({ questionId: editingQuestion.id, payload }, { onSuccess, onError });
+      updateQuestionMutation.mutate(
+        { questionId: editingQuestion.id, payload: result.payload },
+        { onSuccess, onError },
+      );
     } else {
-      createQuestionMutation.mutate({ formId: reviewForm.id, payload }, { onSuccess, onError });
+      createQuestionMutation.mutate(
+        { formId: reviewForm.id, payload: result.payload },
+        { onSuccess, onError },
+      );
     }
   };
 
@@ -299,8 +276,14 @@ function ReviewFormDetail() {
     const reordered = [...sortedQuestions];
     [reordered[index], reordered[target]] = [reordered[target], reordered[index]];
     reorderQuestionsMutation.mutate(
-      { formId: reviewForm.id, orderedItems: reordered.map((question, order) => ({ id: question.id, order })) },
-      { onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de la réorganisation")) },
+      {
+        formId: reviewForm.id,
+        orderedItems: reordered.map((question, order) => ({ id: question.id, order })),
+      },
+      {
+        onError: (error) =>
+          toast.error(getApiErrorMessage(error, "Erreur lors de la réorganisation")),
+      },
     );
   };
 
@@ -347,7 +330,11 @@ function ReviewFormDetail() {
               onDelete={setQuestionToDelete}
               onMove={moveQuestion}
             />
-            <ReviewFormAnalyticsCard analytics={analytics} isOpen={openAnalytics} onToggle={() => setOpenAnalytics((value) => !value)} />
+            <ReviewFormAnalyticsCard
+              analytics={analytics}
+              isOpen={openAnalytics}
+              onToggle={() => setOpenAnalytics((value) => !value)}
+            />
             <ReviewFormResponsesCard
               analytics={analytics}
               isOpen={openResponses}
@@ -380,7 +367,10 @@ function ReviewFormDetail() {
               toast.success("Question supprimée");
               setQuestionToDelete(null);
             },
-            onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de la suppression de la question")),
+            onError: (error) =>
+              toast.error(
+                getApiErrorMessage(error, "Erreur lors de la suppression de la question"),
+              ),
           });
         }}
         title={`Supprimer la question "${questionToDelete?.title}" ?`}
@@ -388,13 +378,16 @@ function ReviewFormDetail() {
       <ConfirmDelete
         open={toDelete}
         onOpenChange={setToDelete}
-        onConfirm={() => removeMutation.mutate(reviewForm.id, {
-          onSuccess: () => {
-            toast.success("Formulaire supprimé");
-            navigate({ to: "/reviews/forms" });
-          },
-          onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de la suppression")),
-        })}
+        onConfirm={() =>
+          removeMutation.mutate(reviewForm.id, {
+            onSuccess: () => {
+              toast.success("Formulaire supprimé");
+              navigate({ to: "/reviews/forms" });
+            },
+            onError: (error) =>
+              toast.error(getApiErrorMessage(error, "Erreur lors de la suppression")),
+          })
+        }
         title={`Supprimer "${reviewForm.title}" ?`}
       />
     </>

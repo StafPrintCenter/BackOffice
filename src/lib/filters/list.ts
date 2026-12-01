@@ -40,6 +40,8 @@ export function useAdminListFilters(resourceKey?: string) {
   const config = getAdminListFilterConfig(pathname);
   const matchesConfig = !!config && (!resourceKey || config.resourceKey === resourceKey);
   const fields = matchesConfig ? config.fields : [];
+  const queryPlaceholder =
+    fields.find((field) => field.name === "query")?.placeholder ?? "Rechercher...";
 
   const filterParams = Object.fromEntries(
     fields
@@ -91,5 +93,6 @@ export function useAdminListFilters(resourceKey?: string) {
     values: search,
     update,
     supportsQuery: fields.some((field) => field.name === "query"),
+    queryPlaceholder,
   };
 }

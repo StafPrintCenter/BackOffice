@@ -23,7 +23,7 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
     fields: [
       { name: "type", label: "Type", type: "select", options: ANNOUNCEMENT_TYPE_OPTIONS },
       { name: "is_enabled", label: "Activée", type: "boolean" },
-      { name: "query", label: "Recherche", placeholder: "Titre ou contenu…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par titre ou contenu…" },
     ],
   },
   "/articles": {
@@ -36,7 +36,7 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
       },
       { name: "sortBy", label: "Trier par", type: "select", options: ARTICLE_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche", placeholder: "Titre, extrait ou auteur…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par titre, extrait ou auteur…" },
     ],
   },
   "/articlefeedback/unique": {
@@ -44,13 +44,13 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
     fields: [
       { name: "article_key", label: "Article" },
       { name: "vote", label: "Vote", type: "select", options: ARTICLE_FEEDBACK_VOTE_OPTIONS },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par article ou commentaire…" },
     ],
   },
   "/articlefeedback/group": {
     resourceKey: "article-feedback-groups",
     queryKey: ["article-feedback-groups", "admin-list"],
-    fields: [{ name: "query", label: "Recherche", placeholder: "Clé d'article…" }],
+    fields: [{ name: "query", label: "Recherche", placeholder: "Rechercher par clé d'article…" }],
   },
   "/categories": {
     resourceKey: "categories",
@@ -64,7 +64,7 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
       },
       { name: "sortBy", label: "Trier par", type: "select", options: CONTENT_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche", placeholder: "Nom de catégorie…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom de catégorie…" },
     ],
   },
   "/faqs": {
@@ -73,7 +73,7 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
       { name: "category", label: "Catégorie", type: "select" },
       { name: "sortBy", label: "Trier par", type: "select", options: FAQ_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche", placeholder: "Question ou réponse…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher dans les questions et réponses…" },
     ],
   },
   "/newsletter/subscribers": {
@@ -82,7 +82,7 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
       { name: "source", label: "Source", type: "select", options: NEWSLETTER_SOURCE_OPTIONS },
       { name: "status", label: "Statut", type: "select", options: NEWSLETTER_STATUS_OPTIONS },
       { name: "category", label: "Catégorie", type: "select" },
-      { name: "query", label: "Recherche", placeholder: "Nom ou email…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom ou e-mail…" },
     ],
   },
   "/newsletter/campaigns": {
@@ -97,7 +97,7 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
       { name: "isActive", label: "Actif", type: "boolean" },
       { name: "sortBy", label: "Trier par", type: "select", options: CONTENT_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par titre, description ou statut…" },
     ],
   },
   "/services": {
@@ -115,7 +115,7 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
         ],
       },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche", placeholder: "Titre ou description…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par titre ou description…" },
     ],
   },
   "/shortlinks": {
@@ -133,7 +133,7 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
         ],
       },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par alias ou URL…" },
     ],
   },
   "/trainings/catalogs": {
@@ -147,7 +147,7 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
       { name: "level", label: "Niveau", type: "select", options: TRAINING_LEVEL_OPTIONS },
       { name: "has_seat_limit", label: "Places limitées", type: "boolean" },
       { name: "availableOnly", label: "Places disponibles", type: "boolean" },
-      { name: "query", label: "Recherche", placeholder: "Titre ou description…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par titre ou description…" },
     ],
   },
   "/testimonials": {
@@ -157,7 +157,7 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
       { name: "featured", label: "Mis en avant", type: "boolean" },
       { name: "sortBy", label: "Trier par", type: "select", options: TESTIMONIAL_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche", placeholder: "Nom ou témoignage…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom ou témoignage…" },
     ],
   },
 };

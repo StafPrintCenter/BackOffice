@@ -8,7 +8,16 @@ import { Button } from "@/components/ui/button";
 import { useAdminAnnouncementDetail, useUpdateAdminAnnouncement, useDeleteAdminAnnouncement, useAdminAnnouncementAnalytics, fetchAdminAnnouncementById } from "@/stores/useAnnouncementsStore";
 import { SITE } from "@/data/site";
 import type { EditForm } from "@/data/announcements";
-import { AnnouncementDetailHeader, AnnouncementContentCard, AnnouncementAnalyticsCard, AnnouncementConfigSidebarCard, AnnouncementPublicationSidebarCard, AnnouncementActionSidebarCard } from "@/components/pages/announces/detail";
+import {
+  AnnouncementDetailHeader,
+  AnnouncementContentCard,
+  AnnouncementAnalyticsCard,
+  AnnouncementConfigSidebarCard,
+  AnnouncementPublicationSidebarCard,
+  AnnouncementActionSidebarCard,
+  toAnnouncementEditForm,
+  toAnnouncementPayload,
+} from "@/components/pages/announces/detail";
 
 export const Route = createFileRoute("/_admin/announces/$id")({
   loader: async ({ params }) => {
@@ -31,27 +40,6 @@ export const Route = createFileRoute("/_admin/announces/$id")({
   component: AnnouncementDetail,
 });
 
-function toEditForm(a: NonNullable<ReturnType<typeof useAdminAnnouncementDetail>["item"]>): EditForm {
-  return {
-    type: a.type,
-    position: a.position,
-    style: a.style ?? undefined,
-    title: a.title,
-    message: a.message,
-    icon: a.icon ?? "",
-    isClosable: a.isClosable,
-    priority: String(a.priority ?? ""),
-    isEnabled: a.isEnabled,
-    publishedAt: a.publishedAt ? a.publishedAt.slice(0, 16) : "",
-    expiresAt: a.expiresAt ? a.expiresAt.slice(0, 16) : "",
-    targetPages: Array.isArray(a.targetPages) ? [...a.targetPages] : [],
-    actionLabel: a.action?.label ?? "",
-    actionType: a.action?.type ?? "link",
-    actionUrl: a.action?.url ?? "",
-    actionTarget: a.action?.target ?? "_self",
-  };
-}
-
 function AnnouncementDetail() {
   const { id } = Route.useParams();
   const navigate = useNavigate();
@@ -67,7 +55,7 @@ function AnnouncementDetail() {
 
   useEffect(() => {
     if (announcement && !isEditing) {
-      setForm(toEditForm(announcement));
+      setForm(toAnnouncementEditForm(announcement));
     }
   }, [announcement, isEditing]);
 
@@ -93,42 +81,15 @@ function AnnouncementDetail() {
   }
 
   const handleCancel = () => {
-    setForm(toEditForm(announcement));
+    setForm(toAnnouncementEditForm(announcement));
     setIsEditing(false);
   };
 
   const handleSave = () => {
-    const cleanedTargetPages = form.targetPages
-      .map((p) => p.trim())
-      .filter(Boolean);
-
-    const action = form.actionLabel.trim()
-      ? {
-        label: form.actionLabel.trim(),
-        type: form.actionType,
-        url: form.actionUrl.trim() || undefined,
-        target: form.actionTarget,
-      }
-      : undefined;
-
     updateMutation.mutate(
       {
         id: announcement.id,
-        payload: {
-          type: form.type,
-          position: form.position,
-          style: form.style,
-          title: form.title,
-          message: form.message,
-          icon: form.icon || undefined,
-          action: action ? JSON.stringify(action) : undefined,
-          is_closable: form.isClosable,
-          priority: form.priority === "" ? undefined : Number(form.priority),
-          is_enabled: form.isEnabled,
-          published_at: form.publishedAt ? new Date(form.publishedAt).toISOString() : undefined,
-          expires_at: form.expiresAt ? new Date(form.expiresAt).toISOString() : undefined,
-          target_pages: cleanedTargetPages.length > 0 ? cleanedTargetPages : undefined,
-        },
+        payload: toAnnouncementPayload(form),
       },
       {
         onSuccess: () => {

@@ -4,3 +4,4 @@ export { AnnouncementAnalyticsCard } from "./AnalyticsCard";
 export { AnnouncementConfigSidebarCard } from "./ConfigSidebarCard";
 export { AnnouncementPublicationSidebarCard } from "./PublicationSidebarCard";
 export { AnnouncementActionSidebarCard } from "./ActionSidebarCard";
+export { toAnnouncementEditForm, toAnnouncementPayload } from "./FormMapping";

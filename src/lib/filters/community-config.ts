@@ -44,7 +44,7 @@ export const communityListFilterConfigs: Record<string, AdminListFilterConfig> =
       { name: "mine", label: "Mes publications", type: "boolean" },
       { name: "pinned", label: "Épinglées", type: "boolean" },
       { name: "unanswered", label: "Questions sans réponse", type: "boolean" },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher dans les publications…" },
       { name: "sort", label: "Tri", type: "select", options: POST_SORT_OPTIONS },
     ],
   },
@@ -71,7 +71,7 @@ export const communityListFilterConfigs: Record<string, AdminListFilterConfig> =
     defaultPerPage: 15,
     pageSizeParam: "per_page",
     fields: [
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher dans les avis de la communauté…" },
       {
         name: "sort_by",
         label: "Trier par",
@@ -103,20 +103,20 @@ export const communityListFilterConfigs: Record<string, AdminListFilterConfig> =
       { name: "awaitingReview", label: "Examen en attente", type: "boolean" },
       { name: "from", label: "Depuis", type: "date" },
       { name: "to", label: "Jusqu'au", type: "date" },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par titre de formation ou participant…" },
     ],
   },
   "/payments/transactions": {
     resourceKey: "fedapay-transactions",
     queryKey: ["fedapay", "transactions", "list"],
     defaultPerPage: 12,
-    fields: [{ name: "query", label: "Recherche", placeholder: "Référence, description ou statut…" }],
+    fields: [{ name: "query", label: "Recherche", placeholder: "Rechercher par référence, description ou statut…" }],
   },
   "/payments/customers": {
     resourceKey: "fedapay-customers",
     queryKey: ["fedapay", "customers", "list"],
     defaultPerPage: 12,
-    fields: [{ name: "query", label: "Recherche", placeholder: "Nom, e-mail ou téléphone…" }],
+    fields: [{ name: "query", label: "Recherche", placeholder: "Rechercher par nom, e-mail ou téléphone…" }],
   },
   "/trainings/registrations": {
     resourceKey: "training-registrations",
@@ -128,7 +128,7 @@ export const communityListFilterConfigs: Record<string, AdminListFilterConfig> =
         type: "select",
         options: TRAINING_REGISTRATION_STATUS_OPTIONS,
       },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom, e-mail ou référence…" },
     ],
   },
   "/trainings/payments": {
@@ -147,7 +147,7 @@ export const communityListFilterConfigs: Record<string, AdminListFilterConfig> =
       },
       { name: "from", label: "Depuis", type: "date" },
       { name: "to", label: "Jusqu'au", type: "date" },
-      { name: "query", label: "Recherche", placeholder: "Référence, nom ou email…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par référence, nom ou e-mail…" },
     ],
   },
 };

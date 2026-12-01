@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { adminFetch } from "@/lib/api/resolve-url";
 import { parseApiError } from "@/lib/api/error";
 import type {
@@ -11,6 +12,36 @@ import type {
   NotificationAction,
   APICleanupSettings,
 } from "@/data/notifications";
+
+const COMMUNITY_LAST_VISIT_KEY = "community:last-visited";
+
+export function useUnreadCommunityActivityCount() {
+  const q = useQuery({
+    queryKey: ["community", "activity-count"],
+    queryFn: async () => {
+      const since = window.localStorage.getItem(COMMUNITY_LAST_VISIT_KEY);
+      const qp = new URLSearchParams();
+      if (since) qp.set("since", since);
+      const response = await adminFetch(`/api/community/activity-count?${qp.toString()}`);
+      await ensureOk(response, "Erreur lors du chargement des activités communautaires.");
+      const json = (await response.json()) as { data: { activityCount: number } };
+      return json.data.activityCount;
+    },
+    refetchInterval: 60_000,
+    staleTime: 30_000,
+  });
+  return { count: q.data ?? 0 };
+}
+
+export function useMarkCommunityActivityVisited(pathname: string) {
+  const qc = useQueryClient();
+
+  useEffect(() => {
+    if (!pathname.startsWith("/community")) return;
+    window.localStorage.setItem(COMMUNITY_LAST_VISIT_KEY, new Date().toISOString());
+    qc.invalidateQueries({ queryKey: ["community", "activity-count"] });
+  }, [pathname, qc]);
+}
 
 async function ensureOk(response: Response, fallback: string): Promise<void> {
   if (!response.ok) throw await parseApiError(response, fallback);
@@ -57,21 +88,6 @@ export function useUnreadCount() {
     queryFn: async () => {
       const response = await adminFetch(`/api/notifications/manage/unread-count`);
       await ensureOk(response, "Erreur lors du chargement du compteur.");
-      const json = (await response.json()) as { data: { unreadCount: number } };
-      return json.data.unreadCount;
-    },
-    refetchInterval: 60_000,
-    staleTime: 30_000,
-  });
-  return { count: q.data ?? 0 };
-}
-
-export function useUnreadCommunityCount() {
-  const q = useQuery({
-    queryKey: ["notifications", "unread-count", "community"],
-    queryFn: async () => {
-      const response = await adminFetch(`/api/notifications/manage/unread-count?category=community`);
-      await ensureOk(response, "Erreur lors du chargement du compteur communautaire.");
       const json = (await response.json()) as { data: { unreadCount: number } };
       return json.data.unreadCount;
     },

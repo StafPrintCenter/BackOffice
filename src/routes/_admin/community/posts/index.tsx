@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, Flag, TrendingUp, LayoutGrid } from "lucide-react";
+import { Flag, TrendingUp, LayoutGrid } from "lucide-react";
 import { PageHeader } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/data/site";
@@ -42,16 +42,7 @@ function CommunityPage() {
         }
       />
 
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <div></div>
-        <Button onClick={() => setCreateOpen(true)}>
-          <Plus className="mr-1 h-4 w-4" /> Publier
-        </Button>
-      </div>
-
-      <div className="pt-6">
-        <CommunityFeed />
-      </div>
+      <CommunityFeed onCreate={() => setCreateOpen(true)} />
       <PostFormDialog
         mode="create"
         open={createOpen}

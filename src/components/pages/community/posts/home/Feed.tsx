@@ -1,4 +1,4 @@
-import { Loader2 } from "lucide-react";
+import { Loader2, Plus } from "lucide-react";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useCommunityCategories, usePostsList } from "@/stores/useCommunityStore";
 import {
@@ -19,9 +19,10 @@ import {
 } from "@/data/community";
 import { Pager } from "@/components/pages/trainings/sessions/Pager";
 import { AdminListSearch } from "@/components/site/AdminListSearch";
+import { Button } from "@/components/ui/button";
 import { EMPTY_POST_FILTERS, PostFilters, type PostFiltersValue, PostCard } from ".";
 
-export function CommunityFeed() {
+export function CommunityFeed({ onCreate }: { onCreate?: () => void }) {
   const listFilters = useAdminListFilters("community-posts");
   const includeInactive = getAdminListBoolean(listFilters.values, "includeInactive");
   const typeValue = getAdminListString(listFilters.values, "type");
@@ -85,11 +86,19 @@ export function CommunityFeed() {
 
   return (
     <div className="space-y-4">
-      <AdminListSearch
-        value={filters.query}
-        placeholder="Rechercher une publication…"
-        onSearch={(query) => listFilters.update({ query: query || undefined })}
-      />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <AdminListSearch
+          value={filters.query}
+          placeholder="Rechercher une publication…"
+          className="flex-1"
+          onSearch={(query) => listFilters.update({ query: query || undefined })}
+        />
+        {onCreate && (
+          <Button onClick={onCreate}>
+            <Plus className="mr-1 h-4 w-4" /> Publier
+          </Button>
+        )}
+      </div>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <section className="min-w-0 space-y-4">
           {meta && (

@@ -4,6 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import type { APIAdminAnnouncement, AnnouncementType, AnnouncementPosition, AnnouncementStyle } from "@/data/announcements";
 import { ANNOUNCEMENT_TYPE_LABELS, ANNOUNCEMENT_POSITION_LABELS, ANNOUNCEMENT_STYLE_LABELS, EditForm } from "@/data/announcements";
+import { AnnouncementStatusBadge } from "../shared/StatusBadge";
 
 interface AnnouncementConfigSidebarCardProps {
   isEditing: boolean;
@@ -96,9 +97,7 @@ export function AnnouncementConfigSidebarCard({
         <div className="space-y-4 text-sm">
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Statut</span>
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${announcement.isEnabled ? (announcement.isActive ? "bg-emerald-500/10 text-emerald-600" : "bg-amber-500/10 text-amber-600") : "bg-muted text-muted-foreground"}`}>
-              {announcement.isEnabled ? (announcement.isActive ? "Active" : "En attente") : "Désactivée"}
-            </span>
+            <AnnouncementStatusBadge announcement={announcement} />
           </div>
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Priorité</span>

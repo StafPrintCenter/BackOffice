@@ -1,5 +1,5 @@
 export { createResourceStore } from "./createResourceStore";
-export * from "./useAdminsStore"
+export * from "./useAdminsStore";
 export * from "./useAnnouncementsStore";
 export * from "./useAppointmentsStore";
 export * from "./useAuthStore";
@@ -28,3 +28,4 @@ export * from "./useTestimonialsStore";
 export * from "./useTrainingInstructorsStore";
 export * from "./useTrainingsStore";
 export * from "./useUsersStore";
+export * from "./useGlobalSearchStore";

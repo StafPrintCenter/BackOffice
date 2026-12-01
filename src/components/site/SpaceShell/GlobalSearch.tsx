@@ -1,14 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Database, Search } from "lucide-react";
-import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command";
+import {
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandShortcut,
+} from "@/components/ui/command";
 import { Button } from "@/components/ui/button";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
-import { getApiErrorMessage, parseApiError } from "@/lib/api/error";
-import { adminFetch } from "@/lib/api/resolve-url";
+import { getApiErrorMessage } from "@/lib/api/error";
+import { useAdminGlobalSearch } from "@/stores/useGlobalSearchStore";
 import { NAV_GROUPS, USER_DROPDOWN_ITEMS } from "./config";
-import type { APIAdminGlobalSearchResult } from "@/data/globalSearch";
 
 const PAGE_ITEMS = [
   ...NAV_GROUPS.flatMap((group) => group.items.map((item) => ({ ...item, group: group.label }))),
@@ -20,16 +26,6 @@ function normalizeSearchText(value: string): string {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase();
-}
-
-async function fetchGlobalSearch(query: string): Promise<APIAdminGlobalSearchResult[]> {
-  const params = new URLSearchParams({ query });
-  const response = await adminFetch(`/api/admin/search?${params.toString()}`);
-  if (!response.ok) {
-    throw await parseApiError(response, "Impossible d'effectuer la recherche globale.");
-  }
-  const payload: { data: APIAdminGlobalSearchResult[] } = await response.json();
-  return payload.data;
 }
 
 export function GlobalSearch() {
@@ -54,12 +50,7 @@ export function GlobalSearch() {
     if (!open) setQuery("");
   }, [open]);
 
-  const search = useQuery({
-    queryKey: ["admin-global-search", debouncedQuery],
-    queryFn: () => fetchGlobalSearch(debouncedQuery),
-    enabled: open && debouncedQuery.length >= 2,
-    staleTime: 30_000,
-  });
+  const search = useAdminGlobalSearch(debouncedQuery, open);
 
   const pageItems = useMemo(() => {
     const normalizedQuery = normalizeSearchText(query.trim());
@@ -71,13 +62,13 @@ export function GlobalSearch() {
 
   const dataGroups = useMemo(() => {
     const groups = new Map<string, APIAdminGlobalSearchResult[]>();
-    for (const result of search.data ?? []) {
+    for (const result of search.items) {
       const results = groups.get(result.label) ?? [];
       results.push(result);
       groups.set(result.label, results);
     }
     return [...groups.entries()];
-  }, [search.data]);
+  }, [search.items]);
 
   const openPage = (to: string) => {
     setOpen(false);

@@ -2,8 +2,7 @@ import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { NotificationBell } from "@/components/pages/notifications/shared";
 import { useHealthToasts } from "@/components/pages/health/useHealthToasts";
-import { SpaceUserDropdown } from "./";
-import { GlobalSearch } from "./GlobalSearch";
+import { SpaceUserDropdown, GlobalSearch } from "./";
 
 export function SpaceHeader({
   user,

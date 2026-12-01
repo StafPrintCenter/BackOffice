@@ -1,15 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Database, Search } from "lucide-react";
-import {
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandShortcut,
-} from "@/components/ui/command";
+import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command";
 import { Button } from "@/components/ui/button";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { getApiErrorMessage } from "@/lib/api/error";
@@ -117,6 +109,7 @@ export function GlobalSearch() {
                 <CommandItem
                   key={`${item.group}-${item.to}`}
                   value={`${item.label} ${item.group} ${item.to}`}
+                  className="cursor-pointer"
                   onSelect={() => openPage(item.to)}
                 >
                   <item.icon className="size-4" />
@@ -147,6 +140,7 @@ export function GlobalSearch() {
                 <CommandItem
                   key={`${result.type}-${result.id}`}
                   value={`${result.title} ${result.description} ${result.label}`}
+                  className="cursor-pointer"
                   onSelect={() => openResult(result)}
                 >
                   <Database className="size-4" />

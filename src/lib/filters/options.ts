@@ -129,8 +129,46 @@ export const USER_ROLE_OPTIONS = choices({
 });
 
 export const MEMBER_SORT_OPTIONS = choices({
+  alpha: "Alphabétique",
   last_activity: "Dernière activité",
   registration: "Date d'inscription",
+});
+
+export const STUDENT_SORT_OPTIONS = choices({
+  alpha: "Alphabétique",
+  last_activity: "Dernière activité",
+  registration: "Date d'inscription",
+  birth_date: "Date de naissance",
+});
+
+export const CONTENT_SORT_OPTIONS = choices({
+  alpha: "Alphabétique",
+  date: "Date",
+});
+
+export const FAQ_SORT_OPTIONS = choices({
+  order: "Ordre d'affichage",
+  alpha: "Alphabétique",
+  date: "Date",
+});
+
+export const STAT_SORT_OPTIONS = choices({
+  alpha: "Alphabétique",
+  value: "Valeur",
+});
+
+export const TESTIMONIAL_SORT_OPTIONS = choices({
+  alpha: "Alphabétique",
+  rating: "Note",
+  featured: "Mise en avant",
+});
+
+export const TESTIMONIAL_RATING_OPTIONS = choices({
+  "1": "1 étoile",
+  "2": "2 étoiles",
+  "3": "3 étoiles",
+  "4": "4 étoiles",
+  "5": "5 étoiles",
 });
 
 export const CONTACT_STATUS_OPTIONS = choices({

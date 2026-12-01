@@ -36,8 +36,6 @@ function AdminFaqs() {
   const [selectedFaq, setSelectedFaq] = useState<APIAdminFaq | null>(null);
   const [toDelete, setToDelete] = useState<APIAdminFaq | null>(null);
 
-  const sorted = [...items].sort((a, b) => a.order - b.order);
-
   const openCreate = () => {
     setSelectedFaq(null);
     setOpen(true);
@@ -70,7 +68,7 @@ function AdminFaqs() {
     <>
       <PageHeader title="FAQ" description="Questions fréquentes affichées sur le site." />
       <DataTable<APIAdminFaq>
-        data={sorted}
+        data={items}
         isLoading={isLoading}
         searchKeys={["question", "answer", "category"]}
         createLabel="Nouvelle FAQ"

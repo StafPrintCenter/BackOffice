@@ -10,6 +10,10 @@ import {
   SERVICE_CATEGORY_OPTIONS,
   SHORTLINK_CATEGORY_OPTIONS,
   SORT_DIRECTION_OPTIONS,
+  CONTENT_SORT_OPTIONS,
+  FAQ_SORT_OPTIONS,
+  TESTIMONIAL_RATING_OPTIONS,
+  TESTIMONIAL_SORT_OPTIONS,
   TRAINING_LEVEL_OPTIONS,
 } from "./options";
 
@@ -58,6 +62,8 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
         allLabel: "Tous les contextes",
         options: CATEGORY_CONTEXT_OPTIONS,
       },
+      { name: "sortBy", label: "Trier par", type: "select", options: CONTENT_SORT_OPTIONS },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
       { name: "query", label: "Recherche", placeholder: "Nom de catégorie…" },
     ],
   },
@@ -65,6 +71,8 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
     resourceKey: "faqs",
     fields: [
       { name: "category", label: "Catégorie", type: "select" },
+      { name: "sortBy", label: "Trier par", type: "select", options: FAQ_SORT_OPTIONS },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
       { name: "query", label: "Recherche", placeholder: "Question ou réponse…" },
     ],
   },
@@ -87,6 +95,8 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
     fields: [
       { name: "category", label: "Catégorie", type: "select", options: RESOURCE_CATEGORY_OPTIONS },
       { name: "isActive", label: "Actif", type: "boolean" },
+      { name: "sortBy", label: "Trier par", type: "select", options: CONTENT_SORT_OPTIONS },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
       { name: "query", label: "Recherche" },
     ],
   },
@@ -142,6 +152,12 @@ export const contentListFilterConfigs: Record<string, AdminListFilterConfig> = {
   },
   "/testimonials": {
     resourceKey: "testimonials",
-    fields: [{ name: "query", label: "Recherche" }],
+    fields: [
+      { name: "rating", label: "Note", type: "select", options: TESTIMONIAL_RATING_OPTIONS },
+      { name: "featured", label: "Mis en avant", type: "boolean" },
+      { name: "sortBy", label: "Trier par", type: "select", options: TESTIMONIAL_SORT_OPTIONS },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
+      { name: "query", label: "Recherche", placeholder: "Nom ou témoignage…" },
+    ],
   },
 };

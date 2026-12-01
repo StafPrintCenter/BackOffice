@@ -3,6 +3,7 @@ import {
   APPOINTMENT_MODE_OPTIONS,
   APPOINTMENT_STATUS_OPTIONS,
   CONTACT_STATUS_OPTIONS,
+  CONTENT_SORT_OPTIONS,
   ADMIN_LEVEL_OPTIONS,
   ECOSYSTEM_CATEGORY_OPTIONS,
   ECOSYSTEM_STATUS_OPTIONS,
@@ -20,6 +21,8 @@ import {
   REVIEW_INVITATION_STATUS_OPTIONS,
   REVIEW_PUBLICATION_STATUS_OPTIONS,
   SORT_DIRECTION_OPTIONS,
+  STAT_SORT_OPTIONS,
+  STUDENT_SORT_OPTIONS,
   USER_ROLE_OPTIONS,
   WAITLIST_PLATFORM_OPTIONS,
 } from "./options";
@@ -38,6 +41,8 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
     fields: [
       { name: "category", label: "Catégorie", type: "select", options: ECOSYSTEM_CATEGORY_OPTIONS },
       { name: "status", label: "Statut", type: "select", options: ECOSYSTEM_STATUS_OPTIONS },
+      { name: "sortBy", label: "Trier par", type: "select", options: CONTENT_SORT_OPTIONS },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
       { name: "query", label: "Recherche" },
     ],
   },
@@ -47,6 +52,8 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
       { name: "status", label: "Statut", type: "select", options: INTERNSHIP_STATUS_OPTIONS },
       { name: "institution", label: "Établissement" },
       { name: "field_of_study", label: "Domaine d'étude" },
+      { name: "sortBy", label: "Trier par", type: "select", options: CONTENT_SORT_OPTIONS },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
       { name: "query", label: "Recherche" },
     ],
   },
@@ -73,8 +80,18 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
     resourceKey: "job-offers",
     fields: [
       { name: "status", label: "Statut", type: "select", options: JOB_OFFER_STATUS_OPTIONS },
-      { name: "work_mode", label: "Mode de travail", type: "select", options: JOB_OFFER_WORK_MODE_OPTIONS },
-      { name: "contract_type", label: "Contrat", type: "select", options: JOB_OFFER_CONTRACT_OPTIONS },
+      {
+        name: "work_mode",
+        label: "Mode de travail",
+        type: "select",
+        options: JOB_OFFER_WORK_MODE_OPTIONS,
+      },
+      {
+        name: "contract_type",
+        label: "Contrat",
+        type: "select",
+        options: JOB_OFFER_CONTRACT_OPTIONS,
+      },
       {
         name: "sortBy",
         label: "Trier par",
@@ -114,7 +131,9 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
     resourceKey: "students",
     fields: [
       { name: "blocked", label: "Compte bloqué", type: "boolean" },
-      { name: "sortBy", label: "Trier par", type: "select", options: MEMBER_SORT_OPTIONS },
+      { name: "birth_date_from", label: "Né après le", type: "date" },
+      { name: "birth_date_to", label: "Né avant le", type: "date" },
+      { name: "sortBy", label: "Trier par", type: "select", options: STUDENT_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
       { name: "query", label: "Recherche" },
     ],
@@ -228,7 +247,11 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
   "/stats": {
     resourceKey: "stats",
     supportsPagination: false,
-    fields: [{ name: "query", label: "Recherche", placeholder: "Clé ou libellé…" }],
+    fields: [
+      { name: "sortBy", label: "Trier par", type: "select", options: STAT_SORT_OPTIONS },
+      { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
+      { name: "query", label: "Recherche", placeholder: "Clé ou libellé…" },
+    ],
   },
   "/waitlist": {
     resourceKey: "waitlist",

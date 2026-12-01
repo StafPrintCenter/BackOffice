@@ -105,6 +105,7 @@ export function DataTable<T extends { id: string }>({
         {canSearch && (
           <AdminListSearch
             value={query}
+            placeholder={listFilters.queryPlaceholder}
             onSearch={(value) => {
               if (listFilters.supportsQuery) listFilters.update({ query: value || undefined });
               else setLocalQuery(value);

@@ -33,7 +33,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
     fields: [
       { name: "status", label: "Statut", type: "select", options: APPOINTMENT_STATUS_OPTIONS },
       { name: "mode", label: "Mode", type: "select", options: APPOINTMENT_MODE_OPTIONS },
-      { name: "query", label: "Recherche", placeholder: "Nom, email ou sujet…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom, e-mail ou sujet…" },
     ],
   },
   "/ecosystem": {
@@ -43,7 +43,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
       { name: "status", label: "Statut", type: "select", options: ECOSYSTEM_STATUS_OPTIONS },
       { name: "sortBy", label: "Trier par", type: "select", options: CONTENT_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom ou description…" },
     ],
   },
   "/internships": {
@@ -54,7 +54,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
       { name: "field_of_study", label: "Domaine d'étude" },
       { name: "sortBy", label: "Trier par", type: "select", options: CONTENT_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom, e-mail, établissement ou domaine…" },
     ],
   },
   "/jobs/applications": {
@@ -73,7 +73,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
         type: "select",
         options: JOB_APPLICATION_STATUS_OPTIONS,
       },
-      { name: "query", label: "Recherche", placeholder: "Nom, email ou poste…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom, e-mail ou poste…" },
     ],
   },
   "/jobs/offers": {
@@ -103,7 +103,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
         ],
       },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche", placeholder: "Titre de l'offre…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par titre d'offre…" },
     ],
   },
   "/members/admins": {
@@ -113,7 +113,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
       { name: "blocked", label: "Compte bloqué", type: "boolean" },
       { name: "sortBy", label: "Trier par", type: "select", options: MEMBER_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom ou e-mail…" },
     ],
   },
   "/members/instructors": {
@@ -124,7 +124,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
       { name: "training_id", label: "ID formation" },
       { name: "sortBy", label: "Trier par", type: "select", options: MEMBER_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom ou e-mail…" },
     ],
   },
   "/members/students": {
@@ -135,7 +135,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
       { name: "birth_date_to", label: "Né avant le", type: "date" },
       { name: "sortBy", label: "Trier par", type: "select", options: STUDENT_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom, e-mail ou profession…" },
     ],
   },
   "/members/users": {
@@ -145,14 +145,14 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
       { name: "blocked", label: "Compte bloqué", type: "boolean" },
       { name: "sortBy", label: "Trier par", type: "select", options: MEMBER_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom ou e-mail…" },
     ],
   },
   "/messages": {
     resourceKey: "contacts",
     fields: [
       { name: "status", label: "Statut", type: "select", options: CONTACT_STATUS_OPTIONS },
-      { name: "query", label: "Recherche", placeholder: "Nom, email ou message…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom, e-mail ou message…" },
     ],
   },
   "/projects": {
@@ -178,7 +178,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
           { value: "desc", label: "Décroissant" },
         ],
       },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par nom de projet ou client…" },
     ],
   },
   "/reports/site": {
@@ -191,7 +191,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
         type: "select",
         options: REPORTABLE_TYPE_OPTIONS,
       },
-      { name: "query", label: "Recherche", placeholder: "Message du signalement…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher dans le message du signalement…" },
     ],
   },
   "/reports/ethical": {
@@ -205,7 +205,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
         type: "select",
         options: ETHICAL_CATEGORY_OPTIONS,
       },
-      { name: "query", label: "Recherche", placeholder: "Code de suivi, faits ou personnes…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par code de suivi, faits ou personnes…" },
     ],
   },
   "/reviews/forms": {
@@ -213,7 +213,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
     fields: [
       { name: "category_id", label: "Catégorie", type: "select" },
       { name: "status", label: "Statut", type: "select", options: REVIEW_FORM_STATUS_OPTIONS },
-      { name: "query", label: "Recherche", placeholder: "Titre du formulaire…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par titre de formulaire…" },
     ],
   },
   "/reviews/invites": {
@@ -227,7 +227,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
         type: "select",
         options: REVIEW_INVITATION_STATUS_OPTIONS,
       },
-      { name: "query", label: "Recherche" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par titre, contenu ou auteur…" },
     ],
   },
   "/reviews/responses": {
@@ -250,7 +250,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
     fields: [
       { name: "sortBy", label: "Trier par", type: "select", options: STAT_SORT_OPTIONS },
       { name: "sortDir", label: "Ordre", type: "select", options: SORT_DIRECTION_OPTIONS },
-      { name: "query", label: "Recherche", placeholder: "Clé ou libellé…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par clé ou libellé…" },
     ],
   },
   "/waitlist": {
@@ -263,7 +263,7 @@ export const operationsListFilterConfigs: Record<string, AdminListFilterConfig> 
         type: "select",
         options: WAITLIST_PLATFORM_OPTIONS,
       },
-      { name: "query", label: "Recherche", placeholder: "Email ou plateforme…" },
+      { name: "query", label: "Recherche", placeholder: "Rechercher par e-mail ou plateforme…" },
     ],
   },
 };

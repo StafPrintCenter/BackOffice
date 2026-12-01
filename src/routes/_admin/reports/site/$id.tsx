@@ -1,22 +1,25 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
-import { ArrowLeft, Loader2, Mail, Tag, Calendar, UserCheck, Clock, Pencil, Save, X, MessageSquare } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { getApiErrorMessage } from "@/lib/api/error";
-import { } from "@/components/site/";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useAdminReportDetail, useUpdateAdminReportStatus } from "@/stores/useReportsStore";
-import { REPORT_STATUS_BADGES, REPORT_STATUS_LABELS, getReportReasonLabel, getReportableTypeLabel, type ReportStatus, } from "@/data/reports";
+import { getApiErrorMessage } from "@/lib/api/error";
+import { ReportStatusCard } from "@/components/pages/reports/shared";
+import {
+  ReportContentCard,
+  ReportHeaderCard,
+  ResolutionInfoCard,
+} from "@/components/pages/reports/site/detail";
+import { type ReportStatus } from "@/data/reports";
 import { SITE } from "@/data/site";
-import { formatShortDate } from "@/lib/formatDate";
+import { useAdminReportDetail, useUpdateAdminReportStatus } from "@/stores/useReportsStore";
 
 export const Route = createFileRoute("/_admin/reports/site/$id")({
   head: () => ({
     meta: [
       { title: `Signalements | ${SITE.name}` },
-      { name: "robots", content: "noindex" }]
+      { name: "robots", content: "noindex" },
+    ],
   }),
   component: ReportDetail,
 });
@@ -24,18 +27,17 @@ export const Route = createFileRoute("/_admin/reports/site/$id")({
 function ReportDetail() {
   const { id } = Route.useParams();
   const navigate = useNavigate();
-  const { item: rep, isLoading } = useAdminReportDetail(id);
+  const { item: report, isLoading } = useAdminReportDetail(id);
   const updateStatus = useUpdateAdminReportStatus();
-
   const [isEditing, setIsEditing] = useState(false);
   const [status, setStatus] = useState<ReportStatus>("pending");
 
   useEffect(() => {
-    if (rep) setStatus(rep.status);
-  }, [rep]);
+    if (report) setStatus(report.status);
+  }, [report]);
 
   const handleCancel = () => {
-    if (rep) setStatus(rep.status);
+    if (report) setStatus(report.status);
     setIsEditing(false);
   };
 
@@ -48,142 +50,40 @@ function ReportDetail() {
           setIsEditing(false);
         },
         onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de la mise à jour")),
-      }
+      },
     );
   };
 
   return (
     <>
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6">
         <Button variant="outline" size="sm" onClick={() => navigate({ to: "/reports/site" })}>
-          <ArrowLeft className="h-4 w-4 mr-1" /> Retour
+          <ArrowLeft className="mr-1 h-4 w-4" /> Retour
         </Button>
       </div>
-
       {isLoading ? (
         <div className="flex items-center justify-center py-24 text-muted-foreground">
-          <Loader2 className="h-5 w-5 animate-spin mr-2" /> Chargement...
+          <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Chargement...
         </div>
-      ) : !rep ? (
+      ) : !report ? (
         <p className="text-muted-foreground">Signalement introuvable.</p>
       ) : (
         <div className="max-w-5xl space-y-6">
-          {/* En-tête principal */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border bg-card p-6">
-            <div>
-              <div className="flex items-center gap-2">
-                <code className="rounded bg-muted px-2.5 py-1 font-mono text-xs font-semibold">
-                  #{rep.id}
-                </code>
-                <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${REPORT_STATUS_BADGES[rep.status]}`}>
-                  {REPORT_STATUS_LABELS[rep.status]}
-                </span>
-              </div>
-              <h1 className="font-display text-2xl font-bold mt-2">
-                {getReportReasonLabel(rep.reason)}
-              </h1>
-              {rep.reporterEmail && (
-                <a href={`mailto:${rep.reporterEmail}`} className="text-sm text-primary hover:underline inline-flex items-center gap-1.5 mt-0.5">
-                  <Mail className="h-3.5 w-3.5" /> {rep.reporterEmail}
-                </a>
-              )}
-            </div>
-          </div>
-
+          <ReportHeaderCard report={report} />
           <div className="grid gap-6 lg:grid-cols-3">
-            {/* Contenu principal */}
-            <div className="lg:col-span-2 space-y-6">
-              <div className="rounded-2xl border bg-card p-6 space-y-4">
-                <div className="flex items-center gap-2 font-display text-lg font-semibold border-b pb-3">
-                  <MessageSquare className="h-5 w-5 text-primary" /> Détails du signalement
-                </div>
-
-                <div className="grid gap-3 text-xs sm:grid-cols-2 text-muted-foreground bg-muted/30 p-3 rounded-xl border">
-                  <div className="flex items-center gap-2">
-                    <Tag className="h-4 w-4 text-primary" />
-                    <span>
-                      Cible : <b className="text-foreground">{getReportableTypeLabel(rep.reportableType)}</b>{" "}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-primary" />
-                    <span>Reçu le : <b className="text-foreground">{formatShortDate(rep.createdAt)}</b></span>
-                  </div>
-                </div>
-
-                <div className="rounded-xl bg-muted/40 p-4 text-sm leading-relaxed whitespace-pre-wrap border">
-                  {rep.message || "Aucun message complémentaire fourni."}
-                </div>
-              </div>
-
-              {/* Résolution */}
-              {(rep.resolvedBy || rep.resolvedAt) && (
-                <div className="rounded-2xl border bg-card p-4 text-xs text-muted-foreground flex flex-wrap items-center justify-between gap-3">
-                  {rep.resolvedBy && (
-                    <div className="flex items-center gap-1.5">
-                      <UserCheck className="h-4 w-4 text-primary" />
-                      <span>Résolu par : <b className="text-foreground">{rep.resolvedBy}</b></span>
-                    </div>
-                  )}
-                  {rep.resolvedAt && (
-                    <div className="flex items-center gap-1.5">
-                      <Clock className="h-4 w-4 text-primary" />
-                      <span>Le : <b className="text-foreground">{formatShortDate(rep.resolvedAt)}</b></span>
-                    </div>
-                  )}
-                </div>
-              )}
+            <div className="space-y-6 lg:col-span-2">
+              <ReportContentCard report={report} />
+              <ResolutionInfoCard resolvedBy={report.resolvedBy} resolvedAt={report.resolvedAt} />
             </div>
-
-            {/* Panneau latéral : Gestion du statut */}
-            <div className="space-y-6">
-              <div className="rounded-2xl border bg-card p-6 space-y-4">
-                <div className="flex items-center justify-between border-b pb-3">
-                  <span className="font-display font-semibold">Suivi du signalement</span>
-                  {!isEditing && (
-                    <Button variant="ghost" size="sm" onClick={() => setIsEditing(true)}>
-                      <Pencil className="h-4 w-4 mr-1" /> Modifier
-                    </Button>
-                  )}
-                </div>
-
-                <div className="space-y-4">
-                  <div>
-                    <Label className="text-xs text-muted-foreground">Statut actuel</Label>
-                    {isEditing ? (
-                      <Select value={status} onValueChange={(v) => setStatus(v as ReportStatus)}>
-                        <SelectTrigger className="mt-1">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="pending">Ouvert</SelectItem>
-                          <SelectItem value="in_review">En cours</SelectItem>
-                          <SelectItem value="resolved">Résolu</SelectItem>
-                          <SelectItem value="dismissed">Rejeté</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    ) : (
-                      <div className="mt-1">
-                        <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${REPORT_STATUS_BADGES[rep.status]}`}>
-                          {REPORT_STATUS_LABELS[rep.status]}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  {isEditing && (
-                    <div className="flex gap-2 pt-2">
-                      <Button size="sm" className="flex-1" onClick={handleSave} disabled={updateStatus.isPending}>
-                        {updateStatus.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <><Save className="h-4 w-4 mr-1" /> Enregistrer</>}
-                      </Button>
-                      <Button size="sm" variant="outline" className="flex-1" onClick={handleCancel}>
-                        <X className="h-4 w-4 mr-1" /> Annuler
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
+            <ReportStatusCard
+              status={status}
+              isEditing={isEditing}
+              isPending={updateStatus.isPending}
+              onEdit={() => setIsEditing(true)}
+              onStatusChange={setStatus}
+              onSave={handleSave}
+              onCancel={handleCancel}
+            />
           </div>
         </div>
       )}

@@ -1,16 +1,16 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Send, FileText } from "lucide-react";
-import { PageHeader, DataTable } from "@/components/site";
+import { PageHeader } from "@/components/site";
+import { ReviewResponseTable } from "@/components/pages/reviews/responses/home";
 import { useAdminReviewResponsesList } from "@/stores/useReviewResponsesStore";
-import { type APIAdminReviewResponseListItem, REVIEW_PUBLICATION_STATUS_BADGES, REVIEW_PUBLICATION_STATUS_LABELS, } from "@/data/reviewResponses";
 import { SITE } from "@/data/site";
 
 export const Route = createFileRoute("/_admin/reviews/responses/")({
   head: () => ({
     meta: [
       { title: `Réponses | ${SITE.name}` },
-      { name: "robots", content: "noindex" }
+      { name: "robots", content: "noindex" },
     ],
   }),
   component: AdminReviewResponses,
@@ -28,7 +28,7 @@ function AdminReviewResponses() {
         actions={
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => navigate({ to: "/reviews/forms" })}>
-              <FileText className="h-4 w-4" /> Gérer les formulaire
+              <FileText className="h-4 w-4" /> Gérer les formulaires
             </Button>
             <Button variant="outline" onClick={() => navigate({ to: "/reviews/invites" })}>
               <Send className="h-4 w-4" /> Inviter un client
@@ -36,49 +36,10 @@ function AdminReviewResponses() {
           </div>
         }
       />
-
-      <DataTable<APIAdminReviewResponseListItem>
-        data={items}
+      <ReviewResponseTable
+        items={items}
         isLoading={isLoading}
-        searchKeys={["clientName", "clientEmail", "reviewForm", "projectName"]}
-        onView={(r) => navigate({ to: "/reviews/responses/$id", params: { id: r.id } })}
-        columns={[
-          {
-            key: "clientName",
-            label: "Client",
-            render: (r) => (
-              <div>
-                <div className="font-medium">{r.clientName}</div>
-                <div className="text-xs text-muted-foreground">{r.clientEmail}</div>
-              </div>
-            ),
-          },
-          { key: "reviewForm", label: "Formulaire", render: (r) => <span className="text-xs">{r.reviewForm}</span> },
-          { key: "project", label: "Projet", render: (r) => <span className="text-xs">{r.project ?? r.projectName ?? "-"}</span> },
-          {
-            key: "allowPublication",
-            label: "Publication",
-            render: (r) => (
-              <span className={"text-xs " + (r.allowPublication ? "text-emerald-600" : "text-muted-foreground")}>
-                {r.allowPublication ? "Autorisée" : "Réfusée"}
-              </span>
-            ),
-          },
-          {
-            key: "publicationStatus",
-            label: "Statut",
-            render: (r) => (
-              <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${REVIEW_PUBLICATION_STATUS_BADGES[r.publicationStatus] ?? "bg-muted text-muted-foreground"}`}>
-                {REVIEW_PUBLICATION_STATUS_LABELS[r.publicationStatus] ?? r.publicationStatus}
-              </span>
-            ),
-          },
-          {
-            key: "submittedAt",
-            label: "Soumise le",
-            render: (r) => <span className="text-xs text-muted-foreground">{new Date(r.submittedAt).toLocaleString()}</span>,
-          },
-        ]}
+        onView={(response) => navigate({ to: "/reviews/responses/$id", params: { id: response.id } })}
       />
     </>
   );

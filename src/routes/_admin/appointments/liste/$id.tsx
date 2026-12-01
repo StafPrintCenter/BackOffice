@@ -2,8 +2,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { format } from "date-fns";
-import { fr } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 import {
   useAdminAppointmentDetail,
@@ -13,22 +11,17 @@ import {
 } from "@/stores/useAppointmentsStore";
 import { type AppointmentStatus } from "@/data/appointments";
 import { SITE } from "@/data/site";
-import { AppointmentDetailHeader, AppointmentDetailContent, AppointmentHandlingInfo, AppointmentSidebar } from "@/components/pages/appointments/detail";
-
-const RESCHEDULE_NOTICE_MS = 48 * 60 * 60 * 1000;
-const MINUTE_MS = 60 * 1000;
-const MAX_RESCHEDULE_DAYS = 60;
-
-function getMinimumReplacementAt() {
-  return new Date(Math.ceil((Date.now() + RESCHEDULE_NOTICE_MS) / MINUTE_MS) * MINUTE_MS);
-}
-
-function toDateInputValue(date: Date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
+import {
+  AppointmentDetailHeader,
+  AppointmentDetailContent,
+  AppointmentHandlingInfo,
+  AppointmentSidebar,
+  getAvailableReplacementDates,
+  getAvailableReplacementTimes,
+  getMaximumReplacementDate,
+  getMinimumReplacementAt,
+  toDateInputValue,
+} from "@/components/pages/appointments/detail";
 
 export const Route = createFileRoute("/_admin/appointments/liste/$id")({
   loader: async ({ params }) => {
@@ -67,9 +60,7 @@ function AppointmentDetail() {
   );
   const minimumReplacementAt = getMinimumReplacementAt();
   const minimumReplacementDate = toDateInputValue(minimumReplacementAt);
-  const maximumReplacementDate = toDateInputValue(
-    new Date(Date.now() + MAX_RESCHEDULE_DAYS * 24 * 60 * 60 * 1000)
-  );
+  const maximumReplacementDate = getMaximumReplacementDate();
   const {
     calendar: replacementCalendar,
     isLoading: isLoadingReplacementTimes,
@@ -78,33 +69,8 @@ function AppointmentDetail() {
     replacementRequired ? minimumReplacementDate : undefined,
     replacementRequired ? maximumReplacementDate : undefined
   );
-  const availableReplacementDates =
-    replacementCalendar?.days
-      .filter((day) => {
-        const weekday = new Date(`${day.date}T00:00:00`).getDay();
-        return (
-          day.bookable &&
-          weekday !== 0 &&
-          day.slots.some(
-            (slot) =>
-              slot.available &&
-              new Date(`${day.date}T${slot.time}:00`).getTime() >= minimumReplacementAt.getTime()
-          )
-        );
-      })
-      .map((day) => ({
-        value: day.date,
-        label: format(new Date(`${day.date}T00:00:00`), "EEEE d MMMM yyyy", { locale: fr }),
-      })) ?? [];
-  const availableReplacementTimes =
-    replacementCalendar?.days
-      .find((day) => day.date === replacementDate)
-      ?.slots.filter(
-        (slot) =>
-          slot.available &&
-          new Date(`${replacementDate}T${slot.time}:00`).getTime() >= minimumReplacementAt.getTime()
-      )
-      .map((slot) => slot.time) ?? [];
+  const availableReplacementDates = getAvailableReplacementDates(replacementCalendar, minimumReplacementAt);
+  const availableReplacementTimes = getAvailableReplacementTimes(replacementCalendar, replacementDate, minimumReplacementAt);
 
   useEffect(() => {
     if (a) {

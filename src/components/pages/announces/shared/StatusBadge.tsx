@@ -12,7 +12,10 @@ function statusLabel(a: APIAdminAnnouncement) {
 
 export function AnnouncementStatusBadge({ announcement }: { announcement: APIAdminAnnouncement }) {
   return (
-    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${statusBadge(announcement)}`}>
+    <span
+      className={`rounded-full px-2 py-0.5 text-xs font-medium 
+      ${statusBadge(announcement)}`}
+    >
       {statusLabel(announcement)}
     </span>
   );

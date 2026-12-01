@@ -1,5 +1,5 @@
 import { communityListFilterConfigs } from "./community";
-import { contentListFilterConfigs } from "./content-config";
+import { contentListFilterConfigs } from "./content";
 import { operationsListFilterConfigs } from "./operations-config";
 import type { AdminListFilterConfig } from "./types";
 

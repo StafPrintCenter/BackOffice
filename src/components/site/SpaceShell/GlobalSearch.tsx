@@ -15,6 +15,7 @@ import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { getApiErrorMessage } from "@/lib/api/error";
 import { useAdminGlobalSearch } from "@/stores/useGlobalSearchStore";
 import { NAV_GROUPS, USER_DROPDOWN_ITEMS } from "./config";
+import type { APIAdminGlobalSearchResult } from "@/data/globalSearch";
 
 const PAGE_ITEMS = [
   ...NAV_GROUPS.flatMap((group) => group.items.map((item) => ({ ...item, group: group.label }))),

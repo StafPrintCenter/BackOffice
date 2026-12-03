@@ -1,5 +1,5 @@
 export { ReportsList } from "./List";
-export { ReportDetailPage } from "./ReportDetailPage";
+export { ReportDetailPage } from "./Page";
 export { ReportsFilters, DEFAULT_REPORT_FILTERS } from "./Filters";
 export type { ReportsFiltersValue } from "./Filters";
 export { ReportStatusBadge, ReportLevelBadge, ReportReasonBadge, TargetTypeBadge, EscalatedBadge } from "./Badges";

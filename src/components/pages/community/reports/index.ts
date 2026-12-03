@@ -1,4 +1,4 @@
-export { ReportsList } from "./ReportsList";
+export { ReportsList } from "./List";
 export { ReportDetailPage } from "./ReportDetailPage";
 export { ReportsFilters, DEFAULT_REPORT_FILTERS } from "./ReportsFilters";
 export type { ReportsFiltersValue } from "./ReportsFilters";

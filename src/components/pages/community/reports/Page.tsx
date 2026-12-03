@@ -3,8 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Flag, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useReportDetail } from "@/stores/useCommunityAdminStore";
-import { ResolveReportDialog } from "./ResolveDialog";
-import { ReportDetailContent, ReportDetailHeader, ReportDetailSidebar } from "./";
+import { ReportDetailContent, ReportDetailHeader, ReportDetailSidebar, ResolveReportDialog } from "./";
 
 export function ReportDetailPage({ reportId }: { reportId: string }) {
   const { report, isLoading, isError } = useReportDetail(reportId);

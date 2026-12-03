@@ -1,6 +1,20 @@
 export type InternshipRequestStatus = "pending" | "under_review" | "additional_info_requested" | "accepted" | "rejected";
 export type InternshipRequestManualStatus = "pending" | "under_review";
 
+export const INTERNSHIP_EDITABLE_FIELDS = [
+  { value: "first_name", label: "Prénom" },
+  { value: "last_name", label: "Nom" },
+  { value: "phone", label: "Téléphone" },
+  { value: "institution", label: "Établissement" },
+  { value: "field_of_study", label: "Filière / domaine" },
+  { value: "desired_start_date", label: "Date de début souhaitée" },
+  { value: "duration", label: "Durée" },
+  { value: "message", label: "Message" },
+  { value: "cv", label: "CV" },
+] as const;
+
+export type InternshipEditableField = (typeof INTERNSHIP_EDITABLE_FIELDS)[number]["value"];
+
 export type APIAdminInternshipRequest = {
   id: string;
   firstName: string;
@@ -15,6 +29,7 @@ export type APIAdminInternshipRequest = {
   cvUrl: string | null;
   status: InternshipRequestStatus;
   infoRequestedMessage: string | null;
+  editableFields: InternshipEditableField[];
   adminNotes: string | null;
   reviewedBy: string | null;
   reviewedAt: string | null;
@@ -28,6 +43,7 @@ export interface AdminInternshipRequestStatusPayload {
 
 export interface AdminInternshipRequestInfoPayload {
   message: string;
+  editable_fields: InternshipEditableField[];
 }
 
 export const INTERNSHIP_REQUEST_STATUS_LABELS: Record<InternshipRequestStatus, string> = {

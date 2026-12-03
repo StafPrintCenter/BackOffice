@@ -6,3 +6,4 @@ export { ReportStatusBadge, ReportLevelBadge, ReportReasonBadge, TargetTypeBadge
 export { ReportCard } from "./Card";
 export { ReportTarget } from "./Target";
 export { ResolveReportDialog } from "./ResolveReportDialog";
+export { ReportDetailContent } from "./Content";

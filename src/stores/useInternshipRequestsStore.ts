@@ -25,6 +25,10 @@ function buildFormData(payload: Record<string, unknown>): FormData {
   const fd = new FormData();
   for (const [key, value] of Object.entries(payload)) {
     if (value === undefined) continue;
+    if (Array.isArray(value)) {
+      value.forEach((item) => fd.append(`${key}[]`, String(item)));
+      continue;
+    }
     fd.append(key, value === null ? "" : String(value));
   }
   return fd;

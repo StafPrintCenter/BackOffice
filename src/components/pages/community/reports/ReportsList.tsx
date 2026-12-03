@@ -2,7 +2,7 @@ import { Loader2 } from "lucide-react";
 import { Pager } from "@/components/pages/trainings/sessions/Pager";
 import { useReportsList } from "@/stores/useCommunityAdminStore";
 import { ReportsFilters, type ReportsFiltersValue } from "./ReportsFilters";
-import { ReportCard } from "./ReportCard";
+import { ReportCard } from "./";
 import {
   getAdminListPage,
   getAdminListString,

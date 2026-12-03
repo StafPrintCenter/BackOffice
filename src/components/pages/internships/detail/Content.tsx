@@ -10,10 +10,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import {
-  INTERNSHIP_EDITABLE_FIELDS,
-  type APIAdminInternshipRequest,
-} from "@/data/internshipRequests";
+import { INTERNSHIP_EDITABLE_FIELDS, type APIAdminInternshipRequest } from "@/data/internshipRequests";
 import { formatShortDate } from "@/lib/formatDate";
 import { resolveStorageUrl } from "@/lib/api/file";
 

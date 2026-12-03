@@ -2,12 +2,8 @@ import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { REPORT_REASONS, REPORT_REASON_LABELS } from "@/data/community";
 import {
-  REPORT_LEVEL_LABELS,
-  REPORT_STATUS_LABELS,
-  TARGET_TYPE_LABELS,
-  type ReportLevel,
-  type ReportStatus,
-  type ReportTargetType,
+  REPORT_LEVEL_LABELS, REPORT_STATUS_LABELS, TARGET_TYPE_LABELS,
+  type ReportLevel, type ReportStatus, type ReportTargetType,
 } from "@/data/communityAdmin";
 
 export type ReportsFiltersValue = {

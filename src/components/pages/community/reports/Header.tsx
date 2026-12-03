@@ -2,13 +2,7 @@ import { CalendarDays, Gavel, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPostDate } from "@/data/community";
 import type { APIReport } from "@/data/communityAdmin";
-import {
-  EscalatedBadge,
-  ReportLevelBadge,
-  ReportReasonBadge,
-  ReportStatusBadge,
-  TargetTypeBadge,
-} from "./";
+import { EscalatedBadge, ReportLevelBadge, ReportReasonBadge, ReportStatusBadge, TargetTypeBadge } from "./";
 
 export function ReportDetailHeader({
   report,

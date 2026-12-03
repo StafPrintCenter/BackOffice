@@ -10,22 +10,31 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  INTERNSHIP_EDITABLE_FIELDS,
+  type InternshipEditableField,
+} from "@/data/internshipRequests";
 
 export function RequestInfoDialog({
   open,
   message,
+  editableFields,
   error,
   isPending,
   onOpenChange,
   onMessageChange,
+  onEditableFieldsChange,
   onSubmit,
 }: {
   open: boolean;
   message: string;
+  editableFields: InternshipEditableField[];
   error: string;
   isPending: boolean;
   onOpenChange: (open: boolean) => void;
   onMessageChange: (message: string) => void;
+  onEditableFieldsChange: (fields: InternshipEditableField[]) => void;
   onSubmit: () => void;
 }) {
   return (
@@ -46,8 +55,28 @@ export function RequestInfoDialog({
               value={message}
               onChange={(event) => onMessageChange(event.target.value)}
             />
-            {error && <p className="mt-1 text-xs text-destructive">{error}</p>}
           </div>
+          <fieldset className="space-y-2">
+            <legend className="text-sm font-medium">Champs que le candidat peut modifier</legend>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {INTERNSHIP_EDITABLE_FIELDS.map(({ value, label }) => (
+                <label key={value} className="flex items-center gap-2 text-sm">
+                  <Checkbox
+                    checked={editableFields.includes(value)}
+                    onCheckedChange={(checked) =>
+                      onEditableFieldsChange(
+                        checked
+                          ? [...editableFields, value]
+                          : editableFields.filter((field) => field !== value),
+                      )
+                    }
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          {error && <p className="text-xs text-destructive">{error}</p>}
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>

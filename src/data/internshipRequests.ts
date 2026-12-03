@@ -15,6 +15,11 @@ export const INTERNSHIP_EDITABLE_FIELDS = [
 
 export type InternshipEditableField = (typeof INTERNSHIP_EDITABLE_FIELDS)[number]["value"];
 
+export type InternshipCandidateChange = {
+  old: string | null;
+  new: string | null;
+};
+
 export type APIAdminInternshipRequest = {
   id: string;
   firstName: string;
@@ -30,6 +35,7 @@ export type APIAdminInternshipRequest = {
   status: InternshipRequestStatus;
   infoRequestedMessage: string | null;
   editableFields: InternshipEditableField[];
+  candidateChanges?: Partial<Record<InternshipEditableField, InternshipCandidateChange>> | null;
   adminNotes: string | null;
   reviewedBy: string | null;
   reviewedAt: string | null;

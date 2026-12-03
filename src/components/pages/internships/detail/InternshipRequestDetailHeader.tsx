@@ -1,18 +1,6 @@
-import {
-  ArrowLeft,
-  CheckCircle2,
-  GraduationCap,
-  Mail,
-  MessageCircleQuestion,
-  Phone,
-  XCircle,
-} from "lucide-react";
+import { ArrowLeft, CheckCircle2, GraduationCap, Mail, MessageCircleQuestion, Phone, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  getInternshipRequestStatusBadge,
-  INTERNSHIP_REQUEST_STATUS_LABELS,
-  type APIAdminInternshipRequest,
-} from "@/data/internshipRequests";
+import { getInternshipRequestStatusBadge, INTERNSHIP_REQUEST_STATUS_LABELS, type APIAdminInternshipRequest } from "@/data/internshipRequests";
 
 export function InternshipRequestDetailHeader({
   request,

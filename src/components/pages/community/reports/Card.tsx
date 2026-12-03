@@ -5,8 +5,10 @@ import { Button } from "@/components/ui/button";
 import { AuthorRoleBadge } from "@/components/pages/community/shared";
 import { formatPostDate } from "@/data/community";
 import { RESOLUTION_LABELS, type APIReport } from "@/data/communityAdmin";
-import { EscalatedBadge, ReportLevelBadge, ReportReasonBadge, ReportStatusBadge, TargetTypeBadge } from ".";
-import { ReportTarget } from "./Target";
+import {
+  EscalatedBadge, ReportLevelBadge, ReportReasonBadge, ReportStatusBadge, TargetTypeBadge,
+  ReportTarget
+} from "./";
 import { ResolveReportDialog } from "./ResolveReportDialog";
 
 export function ReportCard({ report: r }: { report: APIReport }) {

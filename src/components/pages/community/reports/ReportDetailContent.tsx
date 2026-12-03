@@ -1,7 +1,7 @@
 import { CircleCheck, Flag, MessageSquareText } from "lucide-react";
 import { formatPostDate } from "@/data/community";
 import { RESOLUTION_LABELS, type APIReport } from "@/data/communityAdmin";
-import { ReportTarget } from "./ReportTarget";
+import { ReportTarget } from "./Target";
 
 export function ReportDetailContent({ report }: { report: APIReport }) {
   return (

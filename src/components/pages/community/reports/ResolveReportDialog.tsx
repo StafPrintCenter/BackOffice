@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { RESOLVE_ACTION_LABELS, type APIReport, type ResolveAction } from "@/data/communityAdmin";
 import { useResolveReport } from "@/stores/useCommunityAdminStore";
-import { ReportTarget } from "./ReportTarget";
+import { ReportTarget } from "./Target";
 
 interface Props { report: APIReport; open: boolean; onOpenChange: (v: boolean) => void }
 

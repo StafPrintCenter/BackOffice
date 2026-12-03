@@ -22,6 +22,7 @@ import {
 } from "@/stores/useInternshipRequestsStore";
 import type {
   AdminInternshipRequestStatusPayload,
+  InternshipEditableField,
   InternshipRequestManualStatus,
 } from "@/data/internshipRequests";
 import {
@@ -55,6 +56,7 @@ function InternshipRequestDetail() {
   const [infoOpen, setInfoOpen] = useState(false);
   const [infoMessage, setInfoMessage] = useState("");
   const [infoError, setInfoError] = useState("");
+  const [infoEditableFields, setInfoEditableFields] = useState<InternshipEditableField[]>([]);
   const [previewFile, setPreviewFile] = useState<{ url: string; title: string } | null>(null);
 
   useEffect(() => {
@@ -87,14 +89,22 @@ function InternshipRequestDetail() {
       setInfoError("Le message est requis");
       return;
     }
+    if (infoEditableFields.length === 0) {
+      setInfoError("Sélectionnez au moins un champ à modifier");
+      return;
+    }
     setInfoError("");
     requestInfoMutation.mutate(
-      { id, payload: { message: infoMessage.trim() } },
+      {
+        id,
+        payload: { message: infoMessage.trim(), editable_fields: infoEditableFields },
+      },
       {
         onSuccess: () => {
           toast.success("Demande d'informations envoyée");
           setInfoOpen(false);
           setInfoMessage("");
+          setInfoEditableFields([]);
         },
         onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de l'envoi")),
       },
@@ -208,10 +218,18 @@ function InternshipRequestDetail() {
       <RequestInfoDialog
         open={infoOpen}
         message={infoMessage}
+        editableFields={infoEditableFields}
         error={infoError}
         isPending={requestInfoMutation.isPending}
-        onOpenChange={setInfoOpen}
+        onOpenChange={(open) => {
+          setInfoOpen(open);
+          if (!open) {
+            setInfoError("");
+            setInfoEditableFields([]);
+          }
+        }}
         onMessageChange={setInfoMessage}
+        onEditableFieldsChange={setInfoEditableFields}
         onSubmit={submitRequestInfo}
       />
       <FilePreviewModal

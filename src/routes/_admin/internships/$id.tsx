@@ -1,12 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { FilePreviewModal } from "@/components/site";
-import {
-  InternshipRequestContent,
-  InternshipRequestDetailHeader,
-  InternshipRequestStatusCard,
-  RequestInfoDialog,
-} from "@/components/pages/internships/detail";
+import { InternshipRequestContent, InternshipRequestDetailHeader, InternshipRequestStatusCard, RequestInfoDialog } from "@/components/pages/internships/detail";
 import { SITE } from "@/data/site";
 import { useInternshipRequestDetailController } from "@/components/pages/internships/detail/useInternshipRequestDetailController";
 

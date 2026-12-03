@@ -1,23 +1,10 @@
 import { Loader2, Pencil, Save, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import type {
-  AdminInternshipRequestStatusPayload,
-  APIAdminInternshipRequest,
-  InternshipRequestManualStatus,
-} from "@/data/internshipRequests";
-import {
-  getInternshipRequestStatusBadge,
-  INTERNSHIP_REQUEST_STATUS_LABELS,
-} from "@/data/internshipRequests";
+import type { AdminInternshipRequestStatusPayload, APIAdminInternshipRequest, InternshipRequestManualStatus } from "@/data/internshipRequests";
+import { getInternshipRequestStatusBadge, INTERNSHIP_REQUEST_STATUS_LABELS } from "@/data/internshipRequests";
 
 export function InternshipRequestStatusCard({
   request,

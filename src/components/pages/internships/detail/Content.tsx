@@ -10,8 +10,12 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import type { APIAdminInternshipRequest } from "@/data/internshipRequests";
+import {
+  INTERNSHIP_EDITABLE_FIELDS,
+  type APIAdminInternshipRequest,
+} from "@/data/internshipRequests";
 import { formatShortDate } from "@/lib/formatDate";
+import { resolveStorageUrl } from "@/lib/api/file";
 
 export function InternshipRequestContent({
   request,
@@ -22,6 +26,8 @@ export function InternshipRequestContent({
   cvUrl: string | null;
   onPreview: (file: { url: string; title: string }) => void;
 }) {
+  const candidateChanges = request.candidateChanges ?? {};
+
   return (
     <div className="space-y-6 lg:col-span-2">
       <section className="space-y-4 rounded-2xl border bg-card p-6">
@@ -113,6 +119,54 @@ export function InternshipRequestContent({
             </Label>
             <div className="mt-1 whitespace-pre-wrap rounded-xl border border-violet-500/20 bg-violet-500/5 p-4 text-sm leading-relaxed">
               {request.infoRequestedMessage}
+            </div>
+          </div>
+        )}
+        {Object.keys(candidateChanges).length > 0 && (
+          <div>
+            <Label className="text-xs font-semibold text-muted-foreground">
+              Modifications renvoyées par le candidat
+            </Label>
+            <div className="mt-2 overflow-x-auto rounded-xl border">
+              <table className="w-full min-w-[32rem] text-left text-sm">
+                <thead className="bg-muted/40 text-xs text-muted-foreground">
+                  <tr>
+                    <th className="px-3 py-2 font-medium">Champ</th>
+                    <th className="px-3 py-2 font-medium">Ancienne valeur</th>
+                    <th className="px-3 py-2 font-medium">Nouvelle valeur</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(candidateChanges).map(([field, change]) => {
+                    if (!change) return null;
+                    const label =
+                      INTERNSHIP_EDITABLE_FIELDS.find((item) => item.value === field)?.label ??
+                      field;
+
+                    return (
+                      <tr key={field} className="border-t align-top">
+                        <th className="px-3 py-2 font-medium">{label}</th>
+                        {[change.old, change.new].map((value, index) => (
+                          <td key={index} className="px-3 py-2">
+                            {field === "cv" && value ? (
+                              <a
+                                href={resolveStorageUrl(value) ?? value}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-primary underline"
+                              >
+                                Consulter le CV
+                              </a>
+                            ) : (
+                              <span className="whitespace-pre-wrap">{value || "-"}</span>
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </div>
         )}

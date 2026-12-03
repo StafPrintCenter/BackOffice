@@ -7,3 +7,4 @@ export { ReportCard } from "./Card";
 export { ReportTarget } from "./Target";
 export { ResolveReportDialog } from "./ResolveReportDialog";
 export { ReportDetailContent } from "./Content";
+export { ReportDetailHeader } from "./Header";

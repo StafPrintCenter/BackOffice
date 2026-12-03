@@ -5,6 +5,6 @@ export type { ReportsFiltersValue } from "./Filters";
 export { ReportStatusBadge, ReportLevelBadge, ReportReasonBadge, TargetTypeBadge, EscalatedBadge } from "./Badges";
 export { ReportCard } from "./Card";
 export { ReportTarget } from "./Target";
-export { ResolveReportDialog } from "./ResolveReportDialog";
+export { ResolveReportDialog } from "./ResolveDialog";
 export { ReportDetailContent } from "./Content";
 export { ReportDetailHeader } from "./Header";

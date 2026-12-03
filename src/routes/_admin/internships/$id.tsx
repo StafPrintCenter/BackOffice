@@ -1,8 +1,15 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Loader2 } from "lucide-react";
+import { Clock, Loader2, UserCheck } from "lucide-react";
 import { FilePreviewModal } from "@/components/site";
-import { InternshipRequestContent, InternshipRequestDetailHeader, InternshipRequestStatusCard, RequestInfoDialog, useInternshipRequestDetailController } from "@/components/pages/internships/detail";
+import {
+  InternshipRequestContent,
+  InternshipRequestDetailHeader,
+  InternshipRequestStatusCard,
+  RequestInfoDialog,
+  useInternshipRequestDetailController,
+} from "@/components/pages/internships/detail";
 import { SITE } from "@/data/site";
+import { formatShortDate } from "@/lib/formatDate";
 
 export const Route = createFileRoute("/_admin/internships/$id")({
   head: () => ({
@@ -54,6 +61,29 @@ function InternshipRequestDetail() {
                 onSave={detail.handleSave}
                 onCancel={detail.handleCancel}
               />
+              {(detail.request.reviewedBy || detail.request.reviewedAt) && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-4 text-xs text-muted-foreground">
+                  {detail.request.reviewedBy && (
+                    <div className="flex items-center gap-1.5">
+                      <UserCheck className="h-4 w-4 text-primary" />
+                      <span>
+                        Traité par : <b className="text-foreground">{detail.request.reviewedBy}</b>
+                      </span>
+                    </div>
+                  )}
+                  {detail.request.reviewedAt && (
+                    <div className="flex items-center gap-1.5">
+                      <Clock className="h-4 w-4 text-primary" />
+                      <span>
+                        Le :{" "}
+                        <b className="text-foreground">
+                          {formatShortDate(detail.request.reviewedAt)}
+                        </b>
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -9,6 +9,11 @@ function isManualStatus(status?: string): status is InternshipRequestManualStatu
   return status === "pending" || status === "under_review";
 }
 
+function hasMessageContent(value: string): boolean {
+  const document = new DOMParser().parseFromString(value, "text/html");
+  return Boolean(document.body.textContent?.replace(/\u00a0/g, " ").trim());
+}
+
 export function useInternshipRequestDetailController(id: string) {
   const { item: request, isLoading } = useAdminInternshipRequestDetail(id);
   const updateStatus = useUpdateAdminInternshipRequestStatus();
@@ -50,8 +55,13 @@ export function useInternshipRequestDetailController(id: string) {
     );
   };
 
+  const handleInfoMessageChange = (message: string) => {
+    setInfoMessage(message);
+    if (hasMessageContent(message)) setInfoError("");
+  };
+
   const submitRequestInfo = () => {
-    if (!infoMessage.trim()) {
+    if (!hasMessageContent(infoMessage)) {
       setInfoError("Le message est requis");
       return;
     }
@@ -107,7 +117,7 @@ export function useInternshipRequestDetailController(id: string) {
     infoOpen,
     setInfoOpen,
     infoMessage,
-    setInfoMessage,
+    setInfoMessage: handleInfoMessageChange,
     infoError,
     infoEditableFields,
     setInfoEditableFields,

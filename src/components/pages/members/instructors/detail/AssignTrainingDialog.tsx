@@ -1,17 +1,28 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import type { APIAdminTrainingListItem } from "@/data/trainings";
-import type { TrainingInstructorRole } from "@/data/trainingInstructors";
 
 interface AssignTrainingDialogProps {
   open: boolean;
   trainings: APIAdminTrainingListItem[];
   isPending: boolean;
   onOpenChange: (open: boolean) => void;
-  onSubmit: (trainingId: string, role: TrainingInstructorRole) => void;
+  onSubmit: (trainingId: string) => void;
 }
 
 export function InstructorAssignTrainingDialog({
@@ -22,12 +33,10 @@ export function InstructorAssignTrainingDialog({
   onSubmit,
 }: AssignTrainingDialogProps) {
   const [trainingId, setTrainingId] = useState("");
-  const [role, setRole] = useState<TrainingInstructorRole>("lead");
 
   useEffect(() => {
     if (open) {
       setTrainingId("");
-      setRole("lead");
     }
   }, [open]);
 
@@ -37,7 +46,7 @@ export function InstructorAssignTrainingDialog({
         <DialogHeader>
           <DialogTitle>Assigner une formation</DialogTitle>
         </DialogHeader>
-        <div className="space-y-4">
+        <div className="space-y-2">
           <div>
             <Label htmlFor="instructor-training">Formation</Label>
             <Select value={trainingId} onValueChange={setTrainingId}>
@@ -46,32 +55,23 @@ export function InstructorAssignTrainingDialog({
               </SelectTrigger>
               <SelectContent>
                 {trainings.map((training) => (
-                  <SelectItem key={training.id} value={training.id}>{training.title}</SelectItem>
+                  <SelectItem key={training.id} value={training.id}>
+                    {training.title}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
-          <div>
-            <Label htmlFor="instructor-training-role">Rôle</Label>
-            <Select value={role} onValueChange={(value) => setRole(value as TrainingInstructorRole)}>
-              <SelectTrigger id="instructor-training-role">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="lead">Formateur principal</SelectItem>
-                <SelectItem value="assistant">Assistant</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+          <p className="text-xs text-muted-foreground">
+            Le rôle est attribué automatiquement : le premier formateur assigné est principal, les
+            suivants sont assistants.
+          </p>
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Annuler
           </Button>
-          <Button
-            onClick={() => onSubmit(trainingId, role)}
-            disabled={!trainingId || isPending}
-          >
+          <Button onClick={() => onSubmit(trainingId)} disabled={!trainingId || isPending}>
             Assigner
           </Button>
         </DialogFooter>

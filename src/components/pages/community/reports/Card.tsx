@@ -7,9 +7,8 @@ import { formatPostDate } from "@/data/community";
 import { RESOLUTION_LABELS, type APIReport } from "@/data/communityAdmin";
 import {
   EscalatedBadge, ReportLevelBadge, ReportReasonBadge, ReportStatusBadge, TargetTypeBadge,
-  ReportTarget
+  ReportTarget, ResolveReportDialog
 } from "./";
-import { ResolveReportDialog } from "./ResolveReportDialog";
 
 export function ReportCard({ report: r }: { report: APIReport }) {
   const [resolveOpen, setResolveOpen] = useState(false);

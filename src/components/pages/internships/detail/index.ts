@@ -1,4 +1,4 @@
 export { InternshipRequestContent } from "./InternshipRequestContent";
-export { InternshipRequestStatusCard } from "./InternshipRequestStatusCard";
+export { InternshipRequestStatusCard } from "./StatusCard";
 export { InternshipRequestDetailHeader } from "./Header";
 export { RequestInfoDialog } from "./RequestInfoDialog";

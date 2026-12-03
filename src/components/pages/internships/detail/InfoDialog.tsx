@@ -83,7 +83,7 @@ export function RequestInfoDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Annuler
           </Button>
-          <Button onClick={onSubmit} disabled={isPending}>
+          <Button className="cursor-pointer" onClick={onSubmit} disabled={isPending}>
             {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Envoyer la demande
           </Button>
         </DialogFooter>

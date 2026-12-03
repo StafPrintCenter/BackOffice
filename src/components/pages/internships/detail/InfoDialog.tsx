@@ -54,8 +54,7 @@ export function RequestInfoDialog({
               onChange={onMessageChange}
               ariaLabelledBy="request-info-message-label"
               placeholder="Ex : Veuillez nous transmettre votre pièce d'identité..."
-              value={message}
-              onChange={(event) => onMessageChange(event.target.value)}
+              minHeightClassName="min-h-[160px]"
             />
           </div>
           <fieldset className="space-y-2">

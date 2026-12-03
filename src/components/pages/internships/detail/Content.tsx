@@ -114,9 +114,10 @@ export function InternshipRequestContent({
             <Label className="text-xs font-semibold text-muted-foreground">
               Informations demandées au candidat
             </Label>
-            <div className="mt-1 whitespace-pre-wrap rounded-xl border border-violet-500/20 bg-violet-500/5 p-4 text-sm leading-relaxed">
-              {request.infoRequestedMessage}
-            </div>
+            <div
+              className="rich-text-content mt-1 rounded-xl border border-violet-500/20 bg-violet-500/5 p-4 text-sm leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: request.infoRequestedMessage }}
+            />
           </div>
         )}
         {Object.keys(candidateChanges).length > 0 && (

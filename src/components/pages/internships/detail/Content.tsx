@@ -125,7 +125,7 @@ export function InternshipRequestContent({
               Modifications renvoyées par le candidat
             </Label>
             <div className="mt-2 overflow-x-auto rounded-xl border">
-              <table className="w-full min-w-[32rem] text-left text-sm">
+              <table className="w-full min-w-lg text-left text-sm">
                 <thead className="bg-muted/40 text-xs text-muted-foreground">
                   <tr>
                     <th className="px-3 py-2 font-medium">Champ</th>

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useReportDetail } from "@/stores/useCommunityAdminStore";
 import { ResolveReportDialog } from "./ResolveReportDialog";
 import { ReportDetailContent, ReportDetailHeader } from "./";
-import { ReportDetailSidebar } from "./ReportDetailSidebar";
+import { ReportDetailSidebar } from "./Sidebar";
 
 export function ReportDetailPage({ reportId }: { reportId: string }) {
   const { report, isLoading, isError } = useReportDetail(reportId);

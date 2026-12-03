@@ -6,7 +6,7 @@ import { AuthorRoleBadge } from "@/components/pages/community/shared";
 import { formatPostDate } from "@/data/community";
 import { RESOLUTION_LABELS, type APIReport } from "@/data/communityAdmin";
 import { EscalatedBadge, ReportLevelBadge, ReportReasonBadge, ReportStatusBadge, TargetTypeBadge } from ".";
-import { ReportTarget } from "./ReportTarget";
+import { ReportTarget } from "./Target";
 import { ResolveReportDialog } from "./ResolveReportDialog";
 
 export function ReportCard({ report: r }: { report: APIReport }) {

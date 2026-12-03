@@ -15,7 +15,6 @@ export type APITrainingInstructorAssignment = {
 
 export interface AdminTrainingInstructorAssignPayload {
   instructor_id: string;
-  role: TrainingInstructorRole;
 }
 
 export const TRAINING_INSTRUCTOR_ROLE_LABELS: Record<TrainingInstructorRole, string> = {

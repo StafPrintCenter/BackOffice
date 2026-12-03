@@ -7,7 +7,6 @@ import {
   FileText,
   GraduationCap,
   Paperclip,
-  UserCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -118,26 +117,6 @@ export function InternshipRequestContent({
           </div>
         )}
       </section>
-      {(request.reviewedBy || request.reviewedAt) && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-4 text-xs text-muted-foreground">
-          {request.reviewedBy && (
-            <div className="flex items-center gap-1.5">
-              <UserCheck className="h-4 w-4 text-primary" />
-              <span>
-                Traité par : <b className="text-foreground">{request.reviewedBy}</b>
-              </span>
-            </div>
-          )}
-          {request.reviewedAt && (
-            <div className="flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-primary" />
-              <span>
-                Le : <b className="text-foreground">{formatShortDate(request.reviewedAt)}</b>
-              </span>
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 }

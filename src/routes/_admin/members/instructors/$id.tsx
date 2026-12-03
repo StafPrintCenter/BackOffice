@@ -15,7 +15,6 @@ import {
   InstructorStatusBanners,
   InstructorTrainingAssignments,
 } from "@/components/pages/members/instructors/detail";
-import type { TrainingInstructorRole } from "@/data/trainingInstructors";
 import {
   useAdminInstructorDetail,
   useAlertAdminInstructor,
@@ -74,7 +73,11 @@ function InstructorDetail() {
     return (
       <>
         <div className="mb-6">
-          <Button variant="outline" size="sm" onClick={() => navigate({ to: "/members/instructors" })}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => navigate({ to: "/members/instructors" })}
+          >
             <ArrowLeft className="mr-1 h-4 w-4" /> Retour à la liste
           </Button>
         </div>
@@ -86,7 +89,9 @@ function InstructorDetail() {
   }
 
   const assignedTrainingIds = new Set(instructor.trainings.map((training) => training.trainingId));
-  const availableTrainings = allTrainings.filter((training) => !assignedTrainingIds.has(training.id));
+  const availableTrainings = allTrainings.filter(
+    (training) => !assignedTrainingIds.has(training.id),
+  );
   const isEligibleForAssignment =
     instructor.isActive &&
     !instructor.isBlocked &&
@@ -101,8 +106,9 @@ function InstructorDetail() {
           toast.success("Alerte envoyée avec succès");
           setAlertOpen(false);
         },
-        onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors de l'envoi de l'alerte")),
-      }
+        onError: (error) =>
+          toast.error(getApiErrorMessage(error, "Erreur lors de l'envoi de l'alerte")),
+      },
     );
   };
 
@@ -115,7 +121,7 @@ function InstructorDetail() {
           setBlockOpen(false);
         },
         onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors du blocage")),
-      }
+      },
     );
   };
 
@@ -136,7 +142,8 @@ function InstructorDetail() {
   const handleResendInvite = () => {
     resendInviteMutation.mutate(instructor.id, {
       onSuccess: () => toast.success("Invitation renvoyée"),
-      onError: (error) => toast.error(getApiErrorMessage(error, "Erreur lors du renvoi de l'invitation")),
+      onError: (error) =>
+        toast.error(getApiErrorMessage(error, "Erreur lors du renvoi de l'invitation")),
     });
   };
 
@@ -147,10 +154,10 @@ function InstructorDetail() {
     });
   };
 
-  const handleAssignTraining = (trainingId: string, role: TrainingInstructorRole) => {
+  const handleAssignTraining = (trainingId: string) => {
     if (!trainingId) return;
     assignMutation.mutate(
-      { trainingId, payload: { instructor_id: instructor.id, role } },
+      { trainingId, payload: { instructor_id: instructor.id } },
       {
         onSuccess: () => {
           toast.success("Formation assignée");
@@ -158,7 +165,7 @@ function InstructorDetail() {
         },
         onError: (error) =>
           toast.error(error instanceof Error ? error.message : "Erreur lors de l'assignation"),
-      }
+      },
     );
   };
 

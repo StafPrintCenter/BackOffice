@@ -8,3 +8,4 @@ export { ReportTarget } from "./Target";
 export { ResolveReportDialog } from "./ResolveDialog";
 export { ReportDetailContent } from "./Content";
 export { ReportDetailHeader } from "./Header";
+export { ReportDetailSidebar } from "./Sidebar";

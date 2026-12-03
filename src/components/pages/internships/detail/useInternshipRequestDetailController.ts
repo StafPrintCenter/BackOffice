@@ -1,18 +1,8 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/error";
-import {
-  type AdminInternshipRequestStatusPayload,
-  type InternshipEditableField,
-  type InternshipRequestManualStatus,
-} from "@/data/internshipRequests";
-import {
-  useAcceptAdminInternshipRequest,
-  useAdminInternshipRequestDetail,
-  useRejectAdminInternshipRequest,
-  useRequestInfoAdminInternshipRequest,
-  useUpdateAdminInternshipRequestStatus,
-} from "@/stores/useInternshipRequestsStore";
+import type { AdminInternshipRequestStatusPayload, InternshipEditableField, InternshipRequestManualStatus } from "@/data/internshipRequests";
+import { useAcceptAdminInternshipRequest, useAdminInternshipRequestDetail, useRejectAdminInternshipRequest, useRequestInfoAdminInternshipRequest, useUpdateAdminInternshipRequestStatus } from "@/stores/useInternshipRequestsStore";
 import { resolveStorageUrl } from "@/lib/api/file";
 
 function isManualStatus(status?: string): status is InternshipRequestManualStatus {

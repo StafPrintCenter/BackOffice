@@ -48,9 +48,11 @@ export function RequestInfoDialog({
         </DialogHeader>
         <div className="space-y-4 py-2">
           <div>
-            <Label>Message</Label>
-            <Textarea
-              rows={4}
+            <Label id="request-info-message-label">Message</Label>
+            <RichTextEditor
+              value={message}
+              onChange={onMessageChange}
+              ariaLabelledBy="request-info-message-label"
               placeholder="Ex : Veuillez nous transmettre votre pièce d'identité..."
               value={message}
               onChange={(event) => onMessageChange(event.target.value)}

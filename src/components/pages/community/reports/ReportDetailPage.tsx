@@ -4,8 +4,7 @@ import { ArrowLeft, Flag, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useReportDetail } from "@/stores/useCommunityAdminStore";
 import { ResolveReportDialog } from "./ResolveReportDialog";
-import { ReportDetailContent } from "./";
-import { ReportDetailHeader } from "./ReportDetailHeader";
+import { ReportDetailContent, ReportDetailHeader } from "./";
 import { ReportDetailSidebar } from "./ReportDetailSidebar";
 
 export function ReportDetailPage({ reportId }: { reportId: string }) {

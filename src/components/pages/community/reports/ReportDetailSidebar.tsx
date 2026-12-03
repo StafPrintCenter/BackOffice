@@ -1,7 +1,7 @@
 import { UserRound } from "lucide-react";
 import { AuthorRoleBadge } from "@/components/pages/community/shared";
 import type { APIReport } from "@/data/communityAdmin";
-import { ReportStatusBadge } from "./ReportBadges";
+import { ReportStatusBadge } from "./";
 
 export function ReportDetailSidebar({ report }: { report: APIReport }) {
   return (

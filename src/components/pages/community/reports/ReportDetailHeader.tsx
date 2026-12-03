@@ -8,7 +8,7 @@ import {
   ReportReasonBadge,
   ReportStatusBadge,
   TargetTypeBadge,
-} from "./ReportBadges";
+} from "./";
 
 export function ReportDetailHeader({
   report,

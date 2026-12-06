@@ -52,7 +52,7 @@ function buildResourceFormData(payload: AdminResourcePayload): FormData {
     if (value instanceof File) {
       formData.append(key, value);
     } else if (Array.isArray(value)) {
-      formData.append(key, value.join(","));
+      formData.append(key, JSON.stringify(value));
     } else if (value === null) {
       formData.append(key, "");
     } else {

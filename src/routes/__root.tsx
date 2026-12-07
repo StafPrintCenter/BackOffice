@@ -40,9 +40,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { name: "twitter:title", content: PAGE_TITLE },
         { name: "twitter:description", content: PAGE_DESC },
         { name: "twitter:site", content: "@StafPrintCenter" },
-
-        /* Google */
-        // { name: "google-site-verification", content: "OdKxHpVkBSxk0mj4vD4OTmZPdVi5pWzyCu4QPIMHy9A" },
       ],
       links: [
         { rel: "stylesheet", href: appCss },
@@ -52,7 +49,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" },
       ],
       scripts: [
-        // { src: "https://ai.stafprint.com/widget.js", "data-app": "spc-admin", async: true } as { src: string; async: boolean },
+        {
+          src: "https://ai.stafprint.com/widget.js",
+          "data-app": "spc-admin",
+          async: true
+        } as { src: string; async: boolean },
       ],
     };
   },
@@ -78,6 +79,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useSpcPageContext();
 
   return (
     <QueryClientProvider client={queryClient}>
